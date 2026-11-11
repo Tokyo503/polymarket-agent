@@ -149,6 +149,10 @@ def write_md(r):
     a("# Experiment results\n")
     a(f"Data collected {r['collected_at']} from Polymarket's public APIs: {r['n_markets']} resolved Yes/No markets "
       f"(volume >= $10k). Categories: " + ", ".join(f"{c} {n}" for c, n in r["by_category_count"].items()) + ".\n")
+    a("Prices are taken 1 and 7 days before each market's *scheduled* end date, and only if the market was "
+      "still open at that moment. (A first version measured from the actual resolution time; that leaked the "
+      "outcome - a YES that resolves early was observed right before its news - and showed a fake +8-point "
+      "YES edge. It is gone after the fix.)\n")
     a(f"Every return below is per $1 staked, after a 1-cent slippage assumption and the market's real taker fee "
       f"({r['fee_enabled_share']:.0%} of these markets charge one). 95% confidence intervals in brackets.\n")
 

@@ -78,8 +78,7 @@ def fetch_markets(days, max_markets, min_volume, tag_id=None, category=None, end
                 continue
             if outcomes != ["Yes", "No"] or prices not in ([1.0, 0.0], [0.0, 1.0]) or not tokens:
                 continue
-            ref = m.get("closedTime") or m.get("endDate")
-            if not ref:
+            if not m.get("endDate"):
                 continue
             fs = m.get("feeSchedule") or {}
             tags = {(t.get("slug") or "").lower() for t in m.get("tags") or []}
@@ -88,7 +87,8 @@ def fetch_markets(days, max_markets, min_volume, tag_id=None, category=None, end
             out.append({"id": str(m["id"]), "question": m.get("question", ""), "category": cat,
                         "tags": sorted({(t.get("slug") or "").lower() for t in m.get("tags") or []}),
                         "neg_risk": bool(m.get("negRisk")), "volume": float(m.get("volumeNum") or 0),
-                        "start": m.get("startDate"), "resolved_at": ref, "outcome": int(prices[0] == 1.0),
+                        "start": m.get("startDate"), "end_date": m["endDate"],
+                        "closed_at": m.get("closedTime") or m["endDate"], "outcome": int(prices[0] == 1.0),
                         "fee_rate": float(fs.get("rate") or 0) if m.get("feesEnabled") else 0.0,
                         "fee_exp": float(fs.get("exponent") or 1), "yes_token": tokens[0]})
         print(f"  page {pages}: {len(seen)} seen, {len(out)} usable, back to {end_max:%Y-%m-%d}", file=sys.stderr)
@@ -96,20 +96,29 @@ def fetch_markets(days, max_markets, min_volume, tag_id=None, category=None, end
 
 
 def add_prices(m):
+    """Price at fixed horizons before the SCHEDULED end date - never relative to the actual
+    resolution time, which would leak the outcome (a YES that resolves early would be observed
+    just before its news). A horizon only counts if the market was still open then."""
     try:
-        ref = ts(m["resolved_at"])
-        r = requests.get(HISTORY, params={"market": m["yes_token"], "fidelity": 60,
-                                          "startTs": int((ref - timedelta(days=8)).timestamp()),
-                                          "endTs": int(ref.timestamp())}, timeout=30)
-        hist = r.json().get("history", [])
+        if "end_date" not in m:  # older cache entries: look the scheduled end date up
+            g = get_json(f"{GAMMA}/{m['id']}", {})
+            m["end_date"] = g["endDate"]
+            m["closed_at"] = g.get("closedTime") or g["endDate"]
+        end, closed = ts(m["end_date"]), ts(m["closed_at"])
+        hist = get_json(HISTORY, {"market": m["yes_token"], "fidelity": 60,
+                                  "startTs": int((end - timedelta(days=8)).timestamp()),
+                                  "endTs": int(end.timestamp())}).get("history", [])
     except Exception:
         return m
     for label, d in (("p_1d", 1), ("p_7d", 7)):
-        cut = (ref - timedelta(days=d)).timestamp()
-        before = [h["p"] for h in hist if h["t"] <= cut]
-        # require a quote within 12h of the horizon, otherwise the market did not exist yet
-        near = [h for h in hist if cut - 43200 <= h["t"] <= cut]
-        m[label] = before[-1] if before and near else None
+        cut = end - timedelta(days=d)
+        m[label] = None
+        if closed <= cut + timedelta(hours=1):  # already resolved (or about to) at the horizon
+            continue
+        before = [h["p"] for h in hist if h["t"] <= cut.timestamp()]
+        near = [h for h in hist if cut.timestamp() - 43200 <= h["t"] <= cut.timestamp()]
+        if before and near:
+            m[label] = before[-1]
     return m
 
 
@@ -124,9 +133,21 @@ def main():
     ap.add_argument("--min-volume", type=float, default=10000)
     ap.add_argument("--cat-days", type=int, default=240)
     ap.add_argument("--cat-max", type=int, default=1500)
+    ap.add_argument("--reprice", action="store_true", help="recompute horizon prices for the cached markets")
     ap.add_argument("--backfill", help="category name: add older markets of this category to the existing file")
     ap.add_argument("--end-before", help="with --backfill: only markets closing before this date (YYYY-MM-DD)")
     a = ap.parse_args()
+    if a.reprice:
+        data = json.load(open(OUT))
+        with ThreadPoolExecutor(8) as ex:
+            data["markets"] = list(ex.map(add_prices, data["markets"]))
+        data["repriced_at"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
+        with open(OUT, "w") as f:
+            json.dump(data, f)
+        ms = data["markets"]
+        print(f"repriced {len(ms)}: {sum(1 for m in ms if m.get('p_1d') is not None)} with T-1d, "
+              f"{sum(1 for m in ms if m.get('p_7d') is not None)} with T-7d", file=sys.stderr)
+        return
     if a.backfill:
         existing = json.load(open(OUT))
         end = ts(a.end_before + "T00:00:00Z") if a.end_before else None
