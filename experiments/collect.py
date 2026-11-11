@@ -37,10 +37,10 @@ def get_json(url, params, tries=3):
             time.sleep(2 ** i)
 
 
-def fetch_markets(days, max_markets, min_volume, tag_id=None, category=None):
+def fetch_markets(days, max_markets, min_volume, tag_id=None, category=None, end_before=None):
     now = datetime.now(timezone.utc)
     out, seen = [], set()
-    end_max = now - timedelta(days=1)
+    end_max = end_before or now - timedelta(days=1)
     end_min = (now - timedelta(days=days)).strftime("%Y-%m-%dT%H:%M:%SZ")
     pages = 0
     skipped_days = 0
@@ -124,7 +124,24 @@ def main():
     ap.add_argument("--min-volume", type=float, default=10000)
     ap.add_argument("--cat-days", type=int, default=240)
     ap.add_argument("--cat-max", type=int, default=1500)
+    ap.add_argument("--backfill", help="category name: add older markets of this category to the existing file")
+    ap.add_argument("--end-before", help="with --backfill: only markets closing before this date (YYYY-MM-DD)")
     a = ap.parse_args()
+    if a.backfill:
+        existing = json.load(open(OUT))
+        end = ts(a.end_before + "T00:00:00Z") if a.end_before else None
+        new = fetch_markets(a.cat_days, a.cat_max, a.min_volume, tag_id=CATEGORY_TAGS[a.backfill],
+                            category=a.backfill, end_before=end)
+        known = {m["id"] for m in existing["markets"]}
+        new = [m for m in new if m["id"] not in known]
+        print(f"fetching price history for {len(new)} new {a.backfill} markets...", file=sys.stderr)
+        with ThreadPoolExecutor(8) as ex:
+            new = list(ex.map(add_prices, new))
+        existing["markets"] += new
+        with open(OUT, "w") as f:
+            json.dump(existing, f)
+        print(f"saved: added {len(new)} markets", file=sys.stderr)
+        return
     ms = fetch_markets(a.days, a.max, a.min_volume)
     by_id = {m["id"]: m for m in ms}
     # the firehose is mostly daily sports: pull each other category on its own, further back
