@@ -31,6 +31,9 @@ def _parse(m):
         "volume_24h": float(m.get("volume24hr") or 0),
         "closed": bool(m.get("closed")),
         "uma_status": m.get("umaResolutionStatus"),
+        # Taker fee per share = rate * (p * (1 - p)) ** exponent  (docs.polymarket.com/trading/fees)
+        "fee_rate": float((m.get("feeSchedule") or {}).get("rate") or 0) if m.get("feesEnabled") else 0.0,
+        "fee_exp": float((m.get("feeSchedule") or {}).get("exponent") or 1),
         "tags": sorted({(t.get("slug") or "").lower() for t in (m.get("tags") or []) if t.get("slug")}),
     }
 
@@ -65,3 +68,7 @@ def days_to_end(m):
 
 def url(m):
     return f"https://polymarket.com/event/{m.get('event_slug') or m.get('slug')}"
+
+
+def taker_fee_per_share(m, price):
+    return m.get("fee_rate", 0.0) * (price * (1 - price)) ** m.get("fee_exp", 1.0)

@@ -100,7 +100,10 @@ def deep_budget(s):
 def decide(s, m, est):
     """Return a trade dict or None. Buying at the ask, so the spread counts against the edge."""
     p = est["probability"]
-    yes_cost, no_cost = m["best_ask"], 1 - m["best_bid"]
+    yes_px, no_px = m["best_ask"], 1 - m["best_bid"]
+    # all-in cost per share: ask price + Polymarket taker fee
+    yes_cost = yes_px + polymarket.taker_fee_per_share(m, yes_px)
+    no_cost = no_px + polymarket.taker_fee_per_share(m, no_px)
     edge_yes, edge_no = p - yes_cost, (1 - p) - no_cost
     side, price, edge, prob = (("YES", yes_cost, edge_yes, p) if edge_yes >= edge_no
                                else ("NO", no_cost, edge_no, 1 - p))
@@ -112,7 +115,7 @@ def decide(s, m, est):
     if stake < MIN_STAKE:
         return None, edge
     return {"market_id": m["id"], "question": m["question"], "url": polymarket.url(m),
-            "side": side, "entry_price": round(price, 4), "stake": round(stake, 2),
+            "side": side, "entry_price": round(price, 4), "fee_rate": m.get("fee_rate", 0.0), "stake": round(stake, 2),
             "shares": round(stake / price, 4), "est_prob": round(prob, 3), "edge": round(edge, 3),
             "end_date": m["end_date"], "opened_at": ledger.now(),
             "reasoning": est["reasoning"]}, edge
