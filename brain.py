@@ -1,0 +1,99 @@
+"""Claude estimates the true probability of a market, using web search for fresh news."""
+import json
+import os
+import re
+from datetime import datetime, timezone
+
+import anthropic
+
+import config
+
+SYSTEM = """You are a calibrated forecaster working for a small trading agent that pays for every
+one of your calls out of its own balance. If its balance hits zero it is shut down, so wasted
+trades and overconfidence kill it.
+
+For the prediction market you are given:
+1. Search the web for the latest relevant news, data, polls, odds or official statements.
+2. Estimate the probability that the market resolves YES, following its exact resolution rules.
+3. The market price is usually well informed. Only move far from it when you found concrete,
+   recent evidence the market seems to be missing. "No strong evidence" means stay close to the price.
+
+Finish with one JSON object on its own, and nothing after it:
+{"probability": <0..1>, "confidence": "low"|"medium"|"high", "reasoning": "<2-4 sentences citing the key evidence>"}"""
+
+
+def _client():
+    key = os.environ.get("ANTHROPIC_API_KEY")
+    if not key:
+        raise SystemExit("Set ANTHROPIC_API_KEY first (or run with --mock to test without it).")
+    # Explicit base_url: the official API, not whatever the shell environment points at.
+    return anthropic.Anthropic(base_url="https://api.anthropic.com", api_key=key, max_retries=3)
+
+
+def cost_of(usage):
+    c = (usage.input_tokens * config.PRICE_INPUT_PER_MTOK
+         + usage.output_tokens * config.PRICE_OUTPUT_PER_MTOK
+         + (usage.cache_read_input_tokens or 0) * config.PRICE_CACHE_READ_PER_MTOK
+         + (usage.cache_creation_input_tokens or 0) * config.PRICE_CACHE_WRITE_PER_MTOK) / 1e6
+    stu = getattr(usage, "server_tool_use", None)
+    searches = (getattr(stu, "web_search_requests", 0) or 0) if stu else 0
+    return c + searches * config.PRICE_PER_WEB_SEARCH, searches
+
+
+def _extract_json(text):
+    for match in reversed(list(re.finditer(r"\{[^{}]*\"probability\"[^{}]*\}", text, re.S))):
+        try:
+            d = json.loads(match.group(0))
+            p = float(d["probability"])
+            if 0 <= p <= 1:
+                return {"probability": p,
+                        "confidence": str(d.get("confidence", "low")).lower(),
+                        "reasoning": str(d.get("reasoning", ""))[:800]}
+        except (ValueError, KeyError, TypeError):
+            continue
+    return None
+
+
+class ClaudeBrain:
+    def __init__(self):
+        self.client = _client()
+
+    def estimate(self, m):
+        now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+        prompt = (f"Current time: {now}\n\nMarket: {m['question']}\nCloses: {m['end_date']}\n"
+                  f"Current YES price: {m['yes_price']:.3f} (bid {m['best_bid']}, ask {m['best_ask']})\n\n"
+                  f"Resolution rules:\n{m['description']}")
+        messages = [{"role": "user", "content": prompt}]
+        total_cost, total_searches, text = 0.0, 0, ""
+        for _ in range(4):  # resume on pause_turn
+            resp = self.client.beta.messages.create(
+                model=config.MODEL,
+                max_tokens=16000,
+                system=SYSTEM,
+                messages=messages,
+                tools=[{"type": "web_search_20260209", "name": "web_search",
+                        "max_uses": config.WEB_SEARCH_MAX_USES}],
+                output_config={"effort": config.EFFORT},
+                betas=["server-side-fallback-2026-07-01"],
+                fallbacks="default",
+            )
+            c, s = cost_of(resp.usage)
+            total_cost += c
+            total_searches += s
+            text = "".join(b.text for b in resp.content if b.type == "text")
+            if resp.stop_reason == "pause_turn":
+                messages = messages + [{"role": "assistant", "content": resp.content}]
+                continue
+            if resp.stop_reason == "refusal":
+                return None, total_cost, total_searches
+            break
+        return _extract_json(text), total_cost, total_searches
+
+
+class MockBrain:
+    """Pipeline test only: no API calls, no cost, never finds an edge except by construction."""
+
+    def estimate(self, m):
+        p = min(0.99, m["yes_price"] + (0.12 if int(m["id"]) % 5 == 0 else 0.01))
+        return ({"probability": p, "confidence": "medium",
+                 "reasoning": "MOCK estimate for testing the pipeline - not a real forecast."}, 0.0, 0)

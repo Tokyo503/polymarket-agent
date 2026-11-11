@@ -1,0 +1,5 @@
+state.json
+state.mock.json
+*.tmp
+dashboard*.html
+__pycache__/
