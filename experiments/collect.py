@@ -55,6 +55,9 @@ def fetch_markets(days, max_markets, min_volume, tag_id=None, category=None):
                 **({"tag_id": tag_id} if tag_id else {})})
         except requests.RequestException:
             skipped_days += 1
+            if skipped_days > 15:
+                print("  too many server errors; stopping this category", file=sys.stderr)
+                break
             print(f"  server error near {end_max:%Y-%m-%d}; skipping one day back", file=sys.stderr)
             end_max -= timedelta(days=1)
             continue
@@ -62,7 +65,7 @@ def fetch_markets(days, max_markets, min_volume, tag_id=None, category=None):
             break
         page = [m for m in raw if str(m["id"]) not in seen]
         if not page:  # >100 markets share this close time: step past it
-            end_max -= timedelta(minutes=1)
+            end_max -= timedelta(minutes=10)
             continue
         seen |= {str(m["id"]) for m in page}
         end_max = min(ts(m["endDate"]) for m in page if m.get("endDate"))
