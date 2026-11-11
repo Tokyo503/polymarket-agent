@@ -12,12 +12,22 @@ MAX_SPREAD = 0.04
 MIN_DAYS_TO_END = 0.5
 MAX_DAYS_TO_END = 45
 PRICE_RANGE = (0.05, 0.95)       # skip near-certain markets
-ANALYZE_PER_CYCLE = 3            # markets sent to Claude per cycle (controls cost)
+ANALYZE_PER_CYCLE = 2            # markets sent to the deep (expensive) analysis per cycle
+SCREEN_BATCH = 40                # candidates the cheap model ranks per cycle before deep analysis
 REANALYZE_AFTER_HOURS = 24
 
-MODEL = "claude-opus-5-5"
+# --- Market focus (Polymarket tag slugs, e.g. politics, economy, geopolitics, crypto, tech, sports) ---
+INCLUDE_TAGS = []                # empty = every category; override with --focus politics,economy
+EXCLUDE_TAGS = ["games"]         # single sports matches: efficient lines, little edge from news research
+
+# --- Cost control ---
+MODEL = "claude-opus-5-5"        # deep analysis with web search
+SCREEN_MODEL = "claude-haiku-5-5"  # cheap first pass that picks which markets deserve deep analysis
 EFFORT = "medium"
-WEB_SEARCH_MAX_USES = 4
+WEB_SEARCH_MAX_USES = 3
+MAX_API_SPEND_PER_DAY = 5.00     # hard daily cap on thinking costs (USD)
+SURVIVAL_EQUITY_PCT = 0.5        # below 50% of start: survival mode, 1 deep analysis per cycle
+SKIP_SCREEN_SCORE_BELOW = 6      # deep-analyze only markets the screener scores >= this (0-10)
 
 # Pricing (USD) used to charge the agent for its own thinking
 PRICE_INPUT_PER_MTOK = 4.00
@@ -25,6 +35,8 @@ PRICE_OUTPUT_PER_MTOK = 20.00
 PRICE_CACHE_READ_PER_MTOK = 0.20
 PRICE_CACHE_WRITE_PER_MTOK = 5.00
 PRICE_PER_WEB_SEARCH = 0.01
+SCREEN_PRICE_INPUT_PER_MTOK = 0.10
+SCREEN_PRICE_OUTPUT_PER_MTOK = 0.50
 
 CYCLE_MINUTES = 10
 STATE_FILE = "state.json"

@@ -40,7 +40,7 @@ def render(s, mock=False):
         f"<tr><td><a href='{e(a['url'])}'>{e(a['question'])}</a></td><td>{a['yes_price']:.2f}</td>"
         f"<td>{a.get('est_prob', 0):.2f}</td><td>{e(a.get('confidence', '-'))}</td>"
         f"<td>{a.get('edge', 0):+.1%}</td><td>{'✓' if a.get('traded') else ''}</td><td>${a['cost']:.3f}</td></tr>"
-        for a in reversed(s["analyses"][-40:])) or "<tr><td colspan='7'>لا تحليلات بعد</td></tr>"
+        for a in reversed([a for a in s["analyses"] if not a.get("screened_out")][-40:])) or "<tr><td colspan='7'>لا تحليلات بعد</td></tr>"
     log = escape("\n".join(reversed(s["log"][-60:])))
 
     html = f"""<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
@@ -65,6 +65,7 @@ pre{{background:var(--card);border:1px solid var(--line);padding:10px;border-rad
 </style></head><body><main>
 <h1>وكيل Polymarket التجريبي {'(اختبار وهمي)' if mock else ''}</h1>
 <div class="sub">أموال افتراضية فقط · القاعدة: اكسب تكلفتك أو أطفئ نفسك · آخر تحديث {e(ledger.now())}</div>
+<div class="sub">الفئات: {e(', '.join(config.INCLUDE_TAGS) or 'الكل')} · مستبعد: {e(', '.join(config.EXCLUDE_TAGS) or 'لا شيء')}</div>
 {'<div class="warn">بيانات وهمية لاختبار النظام فقط، وليست توقعات حقيقية.</div>' if mock else ''}
 <div class="kpis">
 <div class="k"><span>الحالة</span><b>{status}</b></div>
@@ -72,6 +73,7 @@ pre{{background:var(--card);border:1px solid var(--line);padding:10px;border-rad
 <div class="k"><span>الربح/الخسارة</span><b class="{'pos' if pnl >= 0 else 'neg'}">{pnl:+.2f}</b></div>
 <div class="k"><span>النقد</span><b>${s['cash']:.2f}</b></div>
 <div class="k"><span>تكلفة التفكير (API)</span><b>${s['api_cost_total']:.2f}</b></div>
+<div class="k"><span>إنفاق اليوم / الحد</span><b>${s.get('daily_spend', {}).get(ledger.now()[:10], 0):.2f} / ${config.MAX_API_SPEND_PER_DAY:.0f}</b></div>
 <div class="k"><span>صفقات مغلقة / رابحة</span><b>{len(closed)} / {wins}</b></div>
 </div>
 {_spark(s.get('equity_history', []))}

@@ -3,6 +3,7 @@
     python agent.py              # one cycle
     python agent.py --loop       # a cycle every CYCLE_MINUTES until the agent dies
     python agent.py --mock       # pipeline test with fake estimates and no API calls (separate state file)
+    python agent.py --focus politics,economy   # only these market categories
 """
 import argparse
 import time
@@ -52,8 +53,12 @@ def candidates(s, markets):
     recent = {a["market_id"] for a in s["analyses"]
               if datetime.fromisoformat(a["at"]) > cutoff}
     lo, hi = config.PRICE_RANGE
+    inc, exc = set(config.INCLUDE_TAGS), set(config.EXCLUDE_TAGS)
     out = []
     for m in markets:
+        tags = set(m["tags"])
+        if (inc and not tags & inc) or tags & exc:
+            continue
         d = polymarket.days_to_end(m)
         if (m["id"] in held or m["id"] in recent or d is None
                 or not (config.MIN_DAYS_TO_END <= d <= config.MAX_DAYS_TO_END)
@@ -65,6 +70,31 @@ def candidates(s, markets):
             continue
         out.append(m)
     return out
+
+
+def spent_today(s):
+    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    return s.setdefault("daily_spend", {}).get(today, 0.0)
+
+
+def charge(s, cost, searches=0):
+    """The agent pays for its own thinking."""
+    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    s["cash"] -= cost
+    s["api_cost_total"] += cost
+    s["searches_total"] += searches
+    d = s.setdefault("daily_spend", {})
+    d[today] = d.get(today, 0.0) + cost
+    for k in sorted(d)[:-14]:
+        del d[k]
+
+
+def deep_budget(s):
+    if spent_today(s) >= config.MAX_API_SPEND_PER_DAY:
+        return 0
+    if ledger.equity(s) < config.SURVIVAL_EQUITY_PCT * config.STARTING_BALANCE:
+        return 1
+    return config.ANALYZE_PER_CYCLE
 
 
 def decide(s, m, est):
@@ -100,23 +130,47 @@ def cycle(s, brain):
         log(s, f"cash ${s['cash']:.2f} too low to think; waiting for open positions to settle")
         return
 
+    budget = deep_budget(s)
+    if budget == 0:
+        log(s, f"daily thinking budget ${config.MAX_API_SPEND_PER_DAY:.2f} used up; only tracking positions today")
+        return
+
     markets = polymarket.scan(config.SCAN_LIMIT)
     cands = candidates(s, markets)
-    log(s, f"cycle {s['cycles']}: scanned {len(markets)} binary markets, {len(cands)} pass filters")
+    log(s, f"cycle {s['cycles']}: scanned {len(markets)} binary markets, {len(cands)} pass filters"
+           + (" [survival mode]" if budget < config.ANALYZE_PER_CYCLE else ""))
+    if not cands:
+        return
 
-    for m in cands[:config.ANALYZE_PER_CYCLE]:
-        if s["cash"] < ANALYSIS_RESERVE + MIN_STAKE:
+    batch = cands[:config.SCREEN_BATCH]
+    try:
+        scores, cost = brain.screen(batch)
+    except Exception as e:
+        log(s, f"screening failed: {type(e).__name__}: {e}")
+        return
+    charge(s, cost)
+    picks = sorted((m for m in batch if scores.get(m["id"], 0) >= config.SKIP_SCREEN_SCORE_BELOW),
+                   key=lambda m: -scores[m["id"]])[:budget]
+    now = ledger.now()
+    for m in batch:  # markets the screener rejected are not re-screened for a day
+        if m not in picks:
+            s["analyses"].append({"at": now, "market_id": m["id"], "question": m["question"],
+                                  "url": polymarket.url(m), "yes_price": m["yes_price"],
+                                  "cost": 0.0, "screen_score": scores.get(m["id"], 0), "screened_out": True})
+    log(s, f"screened {len(batch)} markets for ${cost:.4f}; {len(picks)} worth a deep look")
+
+    for m in picks:
+        if s["cash"] < ANALYSIS_RESERVE + MIN_STAKE or spent_today(s) >= config.MAX_API_SPEND_PER_DAY:
             break
         try:
             est, cost, searches = brain.estimate(m)
         except Exception as e:
             log(s, f"analysis failed for '{m['question'][:50]}': {type(e).__name__}: {e}")
             break
-        s["cash"] -= cost
-        s["api_cost_total"] += cost
-        s["searches_total"] += searches
+        charge(s, cost, searches)
         rec = {"at": ledger.now(), "market_id": m["id"], "question": m["question"],
-               "url": polymarket.url(m), "yes_price": m["yes_price"], "cost": round(cost, 4)}
+               "url": polymarket.url(m), "yes_price": m["yes_price"], "cost": round(cost, 4),
+               "screen_score": scores.get(m["id"])}
         if est is None:
             rec["note"] = "no usable estimate"
             s["analyses"].append(rec)
@@ -134,14 +188,20 @@ def cycle(s, brain):
         else:
             log(s, f"pass '{m['question'][:60]}' market {m['yes_price']:.2f} vs mine "
                    f"{est['probability']:.2f} ({est['confidence']}), best edge {edge:+.1%}, cost ${cost:.3f}")
-    s["analyses"] = s["analyses"][-500:]
+    s["analyses"] = s["analyses"][-3000:]
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--loop", action="store_true")
     ap.add_argument("--mock", action="store_true")
+    ap.add_argument("--focus", help="only these Polymarket tags, comma separated, e.g. politics,economy")
+    ap.add_argument("--exclude", help="skip these tags, comma separated (replaces the default)")
     args = ap.parse_args()
+    if args.focus:
+        config.INCLUDE_TAGS = [x.strip().lower() for x in args.focus.split(",") if x.strip()]
+    if args.exclude is not None:
+        config.EXCLUDE_TAGS = [x.strip().lower() for x in args.exclude.split(",") if x.strip()]
     if args.mock:
         from brain import MockBrain
         brain = MockBrain()

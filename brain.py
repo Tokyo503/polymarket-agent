@@ -5,6 +5,7 @@ import re
 from datetime import datetime, timezone
 
 import anthropic
+from pydantic import BaseModel
 
 import config
 
@@ -40,6 +41,28 @@ def cost_of(usage):
     return c + searches * config.PRICE_PER_WEB_SEARCH, searches
 
 
+SCREEN_SYSTEM = """You triage prediction markets for a trading agent that pays for every deep analysis.
+Score each market 0-10 for how likely careful web research could reveal that its price is wrong by
+more than 8 percentage points. Score high when: the outcome depends on checkable facts, schedules,
+data releases, polls or official statements; news may have moved recently; the market is niche.
+Score low when: it is a coin flip, pure sports/game outcome, heavily traded and efficient, or
+depends on unknowable private decisions. Be stingy: most markets deserve 0-4."""
+
+
+class ScreenScore(BaseModel):
+    id: str
+    score: int
+
+
+class ScreenResult(BaseModel):
+    scores: list[ScreenScore]
+
+
+def screen_cost(usage):
+    return (usage.input_tokens * config.SCREEN_PRICE_INPUT_PER_MTOK
+            + usage.output_tokens * config.SCREEN_PRICE_OUTPUT_PER_MTOK) / 1e6
+
+
 def _extract_json(text):
     for match in reversed(list(re.finditer(r"\{[^{}]*\"probability\"[^{}]*\}", text, re.S))):
         try:
@@ -57,6 +80,24 @@ def _extract_json(text):
 class ClaudeBrain:
     def __init__(self):
         self.client = _client()
+
+    def screen(self, markets):
+        """Cheap first pass: returns ({market_id: score}, cost)."""
+        lines = "\n".join(f"{m['id']} | YES {m['yes_price']:.2f} | closes {m['end_date'][:10]} | "
+                          f"{','.join(m['tags'][:4])} | {m['question']}" for m in markets)
+        now = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+        resp = self.client.messages.parse(
+            model=config.SCREEN_MODEL,
+            max_tokens=4000,
+            system=SCREEN_SYSTEM,
+            messages=[{"role": "user", "content": f"Today: {now}\nid | price | closes | tags | question\n{lines}"}],
+            output_config={"effort": "low"},
+            output_format=ScreenResult,
+        )
+        cost = screen_cost(resp.usage)
+        if resp.stop_reason == "refusal" or resp.parsed_output is None:
+            return {}, cost
+        return {s.id: max(0, min(10, s.score)) for s in resp.parsed_output.scores}, cost
 
     def estimate(self, m):
         now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
@@ -92,6 +133,9 @@ class ClaudeBrain:
 
 class MockBrain:
     """Pipeline test only: no API calls, no cost, never finds an edge except by construction."""
+
+    def screen(self, markets):
+        return {m["id"]: (8 if int(m["id"]) % 3 == 0 else 3) for m in markets}, 0.0
 
     def estimate(self, m):
         p = min(0.99, m["yes_price"] + (0.12 if int(m["id"]) % 5 == 0 else 0.01))

@@ -31,6 +31,7 @@ def _parse(m):
         "volume_24h": float(m.get("volume24hr") or 0),
         "closed": bool(m.get("closed")),
         "uma_status": m.get("umaResolutionStatus"),
+        "tags": sorted({(t.get("slug") or "").lower() for t in (m.get("tags") or []) if t.get("slug")}),
     }
 
 
@@ -39,7 +40,7 @@ def scan(limit):
     for offset in range(0, limit, PAGE):
         r = requests.get(GAMMA, params={
             "limit": PAGE, "offset": offset, "active": "true", "closed": "false",
-            "order": "volume24hr", "ascending": "false"}, timeout=30)
+            "order": "volume24hr", "ascending": "false", "include_tag": "true"}, timeout=30)
         r.raise_for_status()
         page = r.json()
         out += [p for p in map(_parse, page) if p]
