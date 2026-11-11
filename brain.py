@@ -99,7 +99,19 @@ class ClaudeBrain:
             return {}, cost
         return {s.id: max(0, min(10, s.score)) for s in resp.parsed_output.scores}, cost
 
-    def estimate(self, m):
+    def estimate(self, m, samples=None):
+        """Median of several independent forecasts. Returns (estimate, cost, searches)."""
+        samples = samples or config.ENSEMBLE_SAMPLES
+        results, cost, searches = [], 0.0, 0
+        for _ in range(samples):
+            est, c, s = self._estimate_once(m)
+            cost += c
+            searches += s
+            if est:
+                results.append(est)
+        return combine(results), cost, searches
+
+    def _estimate_once(self, m):
         now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
         prompt = (f"Current time: {now}\n\nMarket: {m['question']}\nCloses: {m['end_date']}\n"
                   f"Current YES price: {m['yes_price']:.3f} (bid {m['best_bid']}, ask {m['best_ask']})\n\n"
@@ -131,13 +143,36 @@ class ClaudeBrain:
         return _extract_json(text), total_cost, total_searches
 
 
+def combine(results):
+    """Median probability; confidence drops when the samples disagree."""
+    if not results:
+        return None
+    ps = sorted(r["probability"] for r in results)
+    n = len(ps)
+    median = ps[n // 2] if n % 2 else (ps[n // 2 - 1] + ps[n // 2]) / 2
+    rank = {"low": 0, "medium": 1, "high": 2}
+    conf = sorted((rank.get(r["confidence"], 0) for r in results))[n // 2]
+    spread = ps[-1] - ps[0]
+    if spread > 0.15:
+        conf = min(conf, 0)  # samples disagree strongly: don't trust the median
+    elif spread > 0.08:
+        conf = min(conf, 1)
+    closest = min(results, key=lambda r: abs(r["probability"] - median))
+    return {"probability": median, "confidence": ["low", "medium", "high"][conf],
+            "reasoning": closest["reasoning"], "samples": [round(p, 3) for p in
+                                                            (r["probability"] for r in results)],
+            "spread": round(spread, 3)}
+
+
 class MockBrain:
     """Pipeline test only: no API calls, no cost, never finds an edge except by construction."""
 
     def screen(self, markets):
         return {m["id"]: (8 if int(m["id"]) % 3 == 0 else 3) for m in markets}, 0.0
 
-    def estimate(self, m):
-        p = min(0.99, m["yes_price"] + (0.12 if int(m["id"]) % 5 == 0 else 0.01))
-        return ({"probability": p, "confidence": "medium",
-                 "reasoning": "MOCK estimate for testing the pipeline - not a real forecast."}, 0.0, 0)
+    def estimate(self, m, samples=None):
+        base = min(0.99, m["yes_price"] + (0.12 if int(m["id"]) % 5 == 0 else 0.01))
+        res = [{"probability": min(0.99, base + d), "confidence": "medium",
+                "reasoning": "MOCK estimate for testing the pipeline - not a real forecast."}
+               for d in (-0.01, 0.0, 0.02)[:samples or config.ENSEMBLE_SAMPLES]]
+        return combine(res), 0.0, 0

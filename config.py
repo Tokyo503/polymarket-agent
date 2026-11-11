@@ -41,3 +41,14 @@ SCREEN_PRICE_OUTPUT_PER_MTOK = 0.50
 CYCLE_MINUTES = 10
 STATE_FILE = "state.json"
 DASHBOARD_FILE = "dashboard.html"
+
+# --- Sum-of-prices arbitrage (negRisk events) ---
+ARB_ENABLED = True
+ARB_SCAN_EVENTS = 1000
+ARB_MIN_PROFIT_PCT = 0.01        # after fees
+ARB_MAX_DAYS = 60                # capital is locked until resolution
+ARB_MAX_PCT = 0.20               # max share of equity per basket (resolution/dispute risk)
+ARB_MIN_DEPTH_BASKETS = 1        # top-of-book must cover at least this many baskets
+
+# --- Ensemble forecasting (NeurIPS 2024, Halawi et al.: median of several samples is better calibrated) ---
+ENSEMBLE_SAMPLES = 3             # deep-analysis samples per market; median is used. 1 = single call

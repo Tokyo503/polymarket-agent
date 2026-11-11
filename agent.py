@@ -9,6 +9,7 @@ import argparse
 import time
 from datetime import datetime, timedelta, timezone
 
+import arbitrage
 import config
 import dashboard
 import ledger
@@ -20,35 +21,95 @@ MIN_STAKE = 0.50
 ANALYSIS_RESERVE = 0.40   # cash kept aside so the agent can afford its next thought
 
 
+def _resolved(m):
+    """None if still open, else True/False for YES."""
+    if m and m["closed"] and (m["yes_price"] >= 0.99 or m["yes_price"] <= 0.01):
+        return m["yes_price"] >= 0.99
+    return None
+
+
 def settle_and_mark(s):
     still_open = []
     for p in s["positions"]:
+        legs = p["legs"] if p.get("kind") == "arb" else [{"market_id": p["market_id"], "side": p["side"]}]
         try:
-            m = polymarket.get(p["market_id"])
+            ms = [polymarket.get(l["market_id"]) for l in legs]
         except Exception as e:  # network hiccup: keep the position, try next cycle
-            log(s, f"could not refresh {p['market_id']}: {e}")
+            log(s, f"could not refresh {p.get('question', p.get('event'))[:40]}: {e}")
             still_open.append(p)
             continue
-        if m is None:
+        if any(m is None for m in ms):
             still_open.append(p)
             continue
-        yes = m["yes_price"]
-        if m["closed"] and (yes >= 0.99 or yes <= 0.01):
-            won = (yes >= 0.99) == (p["side"] == "YES")
-            payout = p["shares"] if won else 0.0
+        outcomes = [_resolved(m) for m in ms]
+        if all(o is not None for o in outcomes):
+            # per share (or per basket): $1 for every leg whose side won
+            per_share = sum(1.0 for l, o in zip(legs, outcomes) if o == (l["side"] == "YES"))
+            payout = p["shares"] * per_share
             s["cash"] += payout
-            p.update(closed_at=ledger.now(), payout=payout, pnl=payout - p["stake"],
-                     result="WIN" if won else "LOSS")
+            pnl = payout - p["stake"]
+            p.update(closed_at=ledger.now(), payout=round(payout, 4), pnl=round(pnl, 4),
+                     result="WIN" if pnl >= 0 else "LOSS")
             s["closed"].append(p)
-            log(s, f"SETTLED {p['result']} {p['side']} '{p['question'][:60]}' pnl {p['pnl']:+.2f}")
+            log(s, f"SETTLED {p['result']} {p.get('kind', 'bet')} {p['side']} "
+                   f"'{p.get('question', p.get('event', ''))[:60]}' pnl {pnl:+.2f}")
         else:
-            p["mark"] = yes if p["side"] == "YES" else 1 - yes
+            p["mark"] = sum(m["yes_price"] if l["side"] == "YES" else 1 - m["yes_price"]
+                            for l, m in zip(legs, ms))
             still_open.append(p)
     s["positions"] = still_open
 
 
+def run_arbitrage(s):
+    """Free money check: no Claude calls, so it runs even when the thinking budget is spent."""
+    if not config.ARB_ENABLED:
+        return
+    try:
+        opps, st = arbitrage.scan()
+    except Exception as e:
+        log(s, f"arbitrage scan failed: {type(e).__name__}: {e}")
+        return
+    held = {p.get("event_id") for p in s["positions"]}
+    usable = [o for o in opps if o["days_to_end"] <= config.ARB_MAX_DAYS and o["event_id"] not in held
+              and o.get("max_baskets_top_of_book", 0) >= config.ARB_MIN_DEPTH_BASKETS]
+    log(s, f"arbitrage: {st['eligible']} complete multi-outcome events, {len(opps)} gaps, {len(usable)} usable")
+    for o in usable:
+        budget = min(config.ARB_MAX_PCT * ledger.equity(s), s["cash"] - ANALYSIS_RESERVE,
+                     o["max_baskets_top_of_book"] * o["cost"])
+        if budget < MIN_STAKE:
+            break
+        baskets = budget / o["cost"]
+        s["cash"] -= budget
+        s["positions"].append({
+            "kind": "arb", "event_id": o["event_id"], "event": o["event"], "question": o["event"],
+            "url": f"https://polymarket.com/event/{o['slug']}", "side": o["side"],
+            "legs": [{"market_id": l["market_id"], "side": o["side"], "title": l["title"]} for l in o["legs"]],
+            "stake": round(budget, 2), "shares": round(baskets, 4), "entry_price": o["cost"],
+            "edge": o["profit_pct"], "est_prob": None, "end_date": None, "opened_at": ledger.now(),
+            "reasoning": f"Sum-of-prices arbitrage: {o['n_legs']} legs cost {o['cost']:.4f} incl. "
+                         f"{o['fees']:.4f} fees, pay {o['payout']:.0f} at resolution "
+                         f"({o['profit_pct']:+.2%}, {o['days_to_end']} days)."})
+        log(s, f"ARB {o['side']} ${budget:.2f} on '{o['event'][:50]}' locks {o['profit_pct']:+.2%} "
+               f"in {o['days_to_end']}d")
+
+
+def evaluate_forecasts(s, limit=20):
+    """Once analysed markets resolve, score market price vs single sample vs ensemble median (Brier)."""
+    now = datetime.now(timezone.utc)
+    todo = [a for a in s["analyses"] if "est_prob" in a and "outcome" not in a and a.get("end_date")
+            and datetime.fromisoformat(a["end_date"].replace("Z", "+00:00")) < now][:limit]
+    for a in todo:
+        try:
+            o = _resolved(polymarket.get(a["market_id"]))
+        except Exception:
+            continue
+        if o is not None:
+            a["outcome"] = 1 if o else 0
+
+
 def candidates(s, markets):
-    held = {p["market_id"] for p in s["positions"]}
+    held = {p["market_id"] for p in s["positions"] if "market_id" in p}
+    held |= {l["market_id"] for p in s["positions"] for l in p.get("legs", [])}
     cutoff = datetime.now(timezone.utc) - timedelta(hours=config.REANALYZE_AFTER_HOURS)
     recent = {a["market_id"] for a in s["analyses"]
               if datetime.fromisoformat(a["at"]) > cutoff}
@@ -133,6 +194,9 @@ def cycle(s, brain):
         log(s, f"cash ${s['cash']:.2f} too low to think; waiting for open positions to settle")
         return
 
+    evaluate_forecasts(s)
+    run_arbitrage(s)
+
     budget = deep_budget(s)
     if budget == 0:
         log(s, f"daily thinking budget ${config.MAX_API_SPEND_PER_DAY:.2f} used up; only tracking positions today")
@@ -180,7 +244,8 @@ def cycle(s, brain):
             log(s, f"no estimate for '{m['question'][:60]}' (cost ${cost:.3f})")
             continue
         trade, edge = decide(s, m, est)
-        rec.update(est_prob=est["probability"], confidence=est["confidence"],
+        rec.update(est_prob=est["probability"], confidence=est["confidence"], end_date=m["end_date"],
+                   samples=est.get("samples"), spread=est.get("spread"),
                    edge=round(edge, 3), reasoning=est["reasoning"], traded=bool(trade))
         s["analyses"].append(rec)
         if trade:

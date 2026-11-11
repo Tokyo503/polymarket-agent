@@ -3,3 +3,4 @@ state.mock.json
 *.tmp
 dashboard*.html
 __pycache__/
+experiments/data/

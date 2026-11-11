@@ -19,6 +19,19 @@ def _spark(hist):
             f'<polyline points="{pts}" class="line"/></svg>')
 
 
+def scoreboard(s):
+    """Brier score (lower is better) of market price vs first sample vs ensemble median."""
+    done = [a for a in s["analyses"] if "outcome" in a and a.get("samples")]
+    if not done:
+        return None
+    b = lambda p, o: (p - o) ** 2
+    n = len(done)
+    return {"n": n,
+            "market": sum(b(a["yes_price"], a["outcome"]) for a in done) / n,
+            "single": sum(b(a["samples"][0], a["outcome"]) for a in done) / n,
+            "ensemble": sum(b(a["est_prob"], a["outcome"]) for a in done) / n}
+
+
 def render(s, mock=False):
     eq = ledger.equity(s)
     pnl = eq - config.STARTING_BALANCE
@@ -28,7 +41,7 @@ def render(s, mock=False):
     e = lambda x: escape(str(x))
 
     pos_rows = "".join(
-        f"<tr><td><a href='{e(p['url'])}'>{e(p['question'])}</a></td><td>{e(p['side'])}</td>"
+        f"<tr><td><a href='{e(p['url'])}'>{'[مراجحة] ' if p.get('kind') == 'arb' else ''}{e(p['question'])}</a></td><td>{e(p['side'])}</td>"
         f"<td>${p['stake']:.2f}</td><td>{p['entry_price']:.3f}</td><td>{p.get('mark', p['entry_price']):.3f}</td>"
         f"<td>{p['edge']:+.1%}</td></tr><tr class='why'><td colspan='6'>{e(p['reasoning'])}</td></tr>"
         for p in s["positions"]) or "<tr><td colspan='6'>لا صفقات مفتوحة</td></tr>"
@@ -41,6 +54,13 @@ def render(s, mock=False):
         f"<td>{a.get('est_prob', 0):.2f}</td><td>{e(a.get('confidence', '-'))}</td>"
         f"<td>{a.get('edge', 0):+.1%}</td><td>{'✓' if a.get('traded') else ''}</td><td>${a['cost']:.3f}</td></tr>"
         for a in reversed([a for a in s["analyses"] if not a.get("screened_out")][-40:])) or "<tr><td colspan='7'>لا تحليلات بعد</td></tr>"
+    sb = scoreboard(s)
+    score_html = ("<p class='sub'>لا توجد أسواق محللة انتهت بعد. تظهر المقارنة عند حسم أول سوق.</p>" if not sb else
+                  f"<div class='tw'><table><tr><th>الطريقة</th><th>Brier (أقل = أفضل)</th></tr>"
+                  f"<tr><td>سعر السوق</td><td>{sb['market']:.4f}</td></tr>"
+                  f"<tr><td>Claude — عينة واحدة</td><td>{sb['single']:.4f}</td></tr>"
+                  f"<tr><td>Claude — وسيط {config.ENSEMBLE_SAMPLES} عينات</td><td>{sb['ensemble']:.4f}</td></tr>"
+                  f"</table></div><p class='sub'>عدد الأسواق المحسومة: {sb['n']}</p>")
     log = escape("\n".join(reversed(s["log"][-60:])))
 
     html = f"""<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
@@ -80,6 +100,7 @@ pre{{background:var(--card);border:1px solid var(--line);padding:10px;border-rad
 <div class="sub">الخط المتقطع = رأس المال الابتدائي ${config.STARTING_BALANCE:.0f}</div>
 <h2>الصفقات المفتوحة</h2><div class="tw"><table><tr><th>السوق</th><th>الجهة</th><th>المبلغ</th><th>سعر الدخول</th><th>السعر الحالي</th><th>الفرق المتوقع</th></tr>{pos_rows}</table></div>
 <h2>آخر التحليلات</h2><div class="tw"><table><tr><th>السوق</th><th>سعر السوق</th><th>تقدير الوكيل</th><th>الثقة</th><th>أفضل فرق</th><th>تداول</th><th>التكلفة</th></tr>{an_rows}</table></div>
+<h2>مقارنة دقة التوقعات</h2>{score_html}
 <h2>الصفقات المغلقة</h2><div class="tw"><table><tr><th>السوق</th><th>الجهة</th><th>النتيجة</th><th>الربح</th></tr>{closed_rows}</table></div>
 <h2>السجل</h2><pre>{log}</pre>
 </main></body></html>"""
