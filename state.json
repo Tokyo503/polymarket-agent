@@ -4,7 +4,7 @@
  "status": "alive",
  "api_cost_total": 0.0,
  "searches_total": 0,
- "cycles": 2,
+ "cycles": 3,
  "positions": [],
  "closed": [],
  "analyses": [],
@@ -12,7 +12,11 @@
   "2026-11-12T04:45:36+00:00  arbitrage: 101 complete multi-outcome events, 1 gaps, 0 usable",
   "2026-11-12T04:52:37+00:00  arbitrage: 102 complete multi-outcome events, 1 gaps, 0 usable",
   "2026-11-12T04:52:43+00:00  cycle 2: scanned 1618 binary markets, 150 pass filters",
-  "2026-11-12T04:52:44+00:00  screening failed: AuthenticationError: Error code: 401 - {'type': 'error', 'error': {'type': 'authentication_error', 'message': 'Invalid bearer token'}, 'request_id': 'req_011CgxSBJh7svPM5xF87cuiR'}"
+  "2026-11-12T04:52:44+00:00  screening failed: AuthenticationError: Error code: 401 - {'type': 'error', 'error': {'type': 'authentication_error', 'message': 'Invalid bearer token'}, 'request_id': 'req_011CgxSBJh7svPM5xF87cuiR'}",
+  "2026-11-12T04:53:47+00:00  arbitrage: 102 complete multi-outcome events, 1 gaps, 0 usable",
+  "2026-11-12T04:53:48+00:00  cycle 3: scanned 1618 binary markets, 150 pass filters",
+  "2026-11-12T04:53:48+00:00  screening failed: AuthenticationError: Error code: 401 - {'type': 'error', 'error': {'type': 'authentication_error', 'message': 'Invalid bearer token'}, 'request_id': 'req_011CgxSG3gc7YdwG2yMuXTTK'}",
+  "2026-11-12T04:53:48+00:00  the Anthropic API rejected ANTHROPIC_API_KEY: check the secret holds the full sk-ant-api03-... key, with no spaces, and that the key is active and has credit"
  ],
  "equity_history": [
   [
@@ -21,6 +25,10 @@
   ],
   [
    "2026-11-12T04:52:44+00:00",
+   50.0
+  ],
+  [
+   "2026-11-12T04:53:48+00:00",
    50.0
   ]
  ],
