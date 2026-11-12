@@ -271,9 +271,14 @@ def main():
     ap.add_argument("--mock", action="store_true")
     ap.add_argument("--focus", help="only these Polymarket tags, comma separated, e.g. politics,economy")
     ap.add_argument("--exclude", help="skip these tags, comma separated (replaces the default)")
+    ap.add_argument("--profile", help="run one of the agents in profiles.py (own state file and settings)")
     ap.add_argument("--free", action="store_true",
                     help="no Claude calls: arbitrage and position tracking only (automatic without ANTHROPIC_API_KEY)")
     args = ap.parse_args()
+    if args.profile:
+        import profiles
+        profiles.apply(args.profile, config)
+        os.makedirs("state", exist_ok=True)
     if args.focus:
         config.INCLUDE_TAGS = [x.strip().lower() for x in args.focus.split(",") if x.strip()]
     if args.exclude is not None:
@@ -281,7 +286,11 @@ def main():
     if args.mock:
         from brain import MockBrain
         brain = MockBrain()
-        config.STATE_FILE, config.DASHBOARD_FILE = "state.mock.json", "dashboard.mock.html"
+        if args.profile:
+            config.STATE_FILE = config.STATE_FILE.replace(".json", ".mock.json")
+            config.DASHBOARD_FILE = config.DASHBOARD_FILE.replace(".html", ".mock.html")
+        else:
+            config.STATE_FILE, config.DASHBOARD_FILE = "state.mock.json", "dashboard.mock.html"
     elif args.free or not os.environ.get("ANTHROPIC_API_KEY"):
         brain = None
         print("free mode: no ANTHROPIC_API_KEY (or --free), so arbitrage and position tracking only")

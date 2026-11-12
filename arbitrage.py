@@ -39,7 +39,12 @@ def _leg(m):
 
 
 def fetch_events(max_events=None):
+    from polymarket import _cached
     max_events = max_events or config.ARB_SCAN_EVENTS
+    return _cached(f"events_{max_events}", lambda: _fetch_events(max_events))
+
+
+def _fetch_events(max_events):
     out = []
     for offset in range(0, max_events, 100):
         r = requests.get(EVENTS, params={"limit": 100, "offset": offset, "active": "true", "closed": "false",

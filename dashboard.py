@@ -19,6 +19,11 @@ def _spark(hist):
             f'<polyline points="{pts}" class="line"/></svg>')
 
 
+def _avg_cost(s):
+    deep = [a for a in s["analyses"] if "est_prob" in a]
+    return f"${sum(a.get('cost', 0) for a in deep) / len(deep):.3f}" if deep else "—"
+
+
 def scoreboard(s):
     """Brier score (lower is better) of market price vs first sample vs ensemble median."""
     done = [a for a in s["analyses"] if "outcome" in a and a.get("samples")]
@@ -83,7 +88,7 @@ td,th{{border-bottom:1px solid var(--line);padding:6px 8px;text-align:start;vert
 th{{color:var(--mute);font-weight:600}} tr.why td{{color:var(--mute);font-size:12px}} a{{color:var(--acc)}}
 pre{{background:var(--card);border:1px solid var(--line);padding:10px;border-radius:10px;font-size:12px;overflow-x:auto;direction:ltr;text-align:left}}
 </style></head><body><main>
-<h1>وكيل Polymarket التجريبي {'(اختبار وهمي)' if mock else ''}</h1>
+<h1>وكيل Polymarket التجريبي — {e(s.get('profile', 'default'))} {'(اختبار وهمي)' if mock else ''}</h1>
 <div class="sub">أموال افتراضية فقط · القاعدة: اكسب تكلفتك أو أطفئ نفسك · آخر تحديث {e(ledger.now())}</div>
 <div class="sub">الفئات: {e(', '.join(config.INCLUDE_TAGS) or 'الكل')} · مستبعد: {e(', '.join(config.EXCLUDE_TAGS) or 'لا شيء')}</div>
 {'<div class="warn">بيانات وهمية لاختبار النظام فقط، وليست توقعات حقيقية.</div>' if mock else ''}
@@ -95,6 +100,7 @@ pre{{background:var(--card);border:1px solid var(--line);padding:10px;border-rad
 <div class="k"><span>النقد</span><b>${s['cash']:.2f}</b></div>
 <div class="k"><span>تكلفة التفكير (API)</span><b>${s['api_cost_total']:.2f}</b></div>
 <div class="k"><span>إنفاق اليوم / الحد</span><b>${s.get('daily_spend', {}).get(ledger.now()[:10], 0):.2f} / ${config.MAX_API_SPEND_PER_DAY:.0f}</b></div>
+<div class="k"><span>متوسط تكلفة التحليل العميق</span><b>{_avg_cost(s)}</b></div>
 <div class="k"><span>صفقات مغلقة / رابحة</span><b>{len(closed)} / {wins}</b></div>
 </div>
 {_spark(s.get('equity_history', []))}

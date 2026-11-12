@@ -1,15 +1,22 @@
 name: agent-cycle
 
-# One agent cycle per hour. State and dashboard live on the `agent-state` branch,
-# so the code on main stays clean. Add an ANTHROPIC_API_KEY repository secret to
-# switch from free mode (arbitrage + tracking) to full mode (Claude analysis).
+# Every 2 hours: one cycle for each agent in profiles.py (single, ensemble, geo).
+# State and dashboards live on the `agent-state` branch. Once a day (the 18:17 UTC run = 21:17 Riyadh)
+# the comparison report is posted to the "Agent daily report" issue, mentioning the repo owner.
+# Without an ANTHROPIC_API_KEY secret the agents run in free mode (arbitrage + tracking).
 on:
   schedule:
-    - cron: "17 * * * *"
+    - cron: "17 */2 * * *"
   workflow_dispatch:
+    inputs:
+      post_report:
+        description: "Post the daily report now"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
+  issues: write
 
 concurrency:
   group: agent-cycle
@@ -18,7 +25,9 @@ concurrency:
 jobs:
   cycle:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
+    env:
+      SCAN_CACHE_DIR: /tmp/scan-cache
     steps:
       - uses: actions/checkout@v4
 
@@ -32,29 +41,54 @@ jobs:
       - name: Restore state
         run: |
           if git fetch --depth 1 origin agent-state 2>/dev/null; then
-            git show FETCH_HEAD:state.json > state.json
-          else
-            echo "no saved state yet: starting a new life with \$50"
+            git checkout FETCH_HEAD -- state 2>/dev/null || echo "no state/ folder yet"
+            git reset -q
           fi
+          mkdir -p state
 
-      - name: Run one cycle
+      - name: Run every agent
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-        run: python agent.py
+        run: |
+          for p in $(python -c "import profiles; print(' '.join(profiles.PROFILES))"); do
+            echo "::group::agent $p"
+            python agent.py --profile "$p" || echo "::warning::agent $p failed"
+            echo "::endgroup::"
+          done
+          python report.py > state/REPORT.md
+          cat state/REPORT.md >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Save state and dashboard
+      - name: Save state and dashboards
         if: always()
         run: |
-          [ -f state.json ] || exit 0
-          mkdir -p /tmp/out && cp state.json dashboard.html /tmp/out/ 2>/dev/null || true
+          [ -d state ] || exit 0
+          rm -rf /tmp/out && cp -r state /tmp/out
           git config user.name "agent-bot"
           git config user.email "agent-bot@users.noreply.github.com"
           if git fetch --depth 1 origin agent-state 2>/dev/null; then
-            git checkout -q -B agent-state FETCH_HEAD
+            git checkout -q -f -B agent-state FETCH_HEAD
           else
-            git checkout -q --orphan agent-state && git rm -rq --cached . && git clean -fdq -e state.json -e dashboard.html
+            git checkout -q --orphan agent-state && git rm -rqf --cached . && git clean -fdqx
           fi
-          cp /tmp/out/* .
-          git add state.json dashboard.html
+          git rm -q --ignore-unmatch state.json dashboard.html
+          rm -rf state && cp -r /tmp/out state
+          git add -A state
           git diff --cached --quiet || git commit -qm "cycle $(date -u +%Y-%m-%dT%H:%MZ)"
           git push -q origin agent-state
+
+      - name: Post daily report
+        if: ${{ github.event.inputs.post_report == 'true' || github.event_name == 'schedule' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          OWNER: ${{ github.repository_owner }}
+        run: |
+          [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ "$(date -u +%H)" = "18" ] || exit 0
+          title="Agent daily report"
+          num=$(gh api "repos/$REPO/issues?state=open&per_page=100" --jq ".[] | select(.title == \"$title\") | .number" | head -1)
+          if [ -z "$num" ]; then
+            num=$(gh api "repos/$REPO/issues" -f title="$title" \
+              -f body="Daily comparison of the paper-trading agents. Each comment is one day." --jq .number)
+          fi
+          { cat /tmp/out/REPORT.md; echo; echo "@$OWNER"; } > /tmp/comment.md
+          gh api "repos/$REPO/issues/$num/comments" -F body=@/tmp/comment.md --jq .html_url

@@ -4,3 +4,4 @@ state.mock.json
 dashboard*.html
 __pycache__/
 experiments/data/
+state/

@@ -1,5 +1,7 @@
 """Read-only access to Polymarket's public Gamma API. No wallet, no real orders."""
 import json
+import os
+import time
 from datetime import datetime, timezone
 
 import requests
@@ -38,7 +40,27 @@ def _parse(m):
     }
 
 
+def _cached(name, fn, max_age_s=900):
+    """Share one market scan between agents run back to back (set SCAN_CACHE_DIR to enable)."""
+    d = os.environ.get("SCAN_CACHE_DIR")
+    if not d:
+        return fn()
+    os.makedirs(d, exist_ok=True)
+    path = os.path.join(d, name + ".json")
+    if os.path.exists(path) and time.time() - os.path.getmtime(path) < max_age_s:
+        with open(path) as f:
+            return json.load(f)
+    data = fn()
+    with open(path, "w") as f:
+        json.dump(data, f)
+    return data
+
+
 def scan(limit):
+    return _cached(f"markets_{limit}", lambda: _scan(limit))
+
+
+def _scan(limit):
     out = []
     for offset in range(0, limit, PAGE):
         r = requests.get(GAMMA, params={

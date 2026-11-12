@@ -16,7 +16,8 @@ def load():
             return json.load(f)
     return {"created": now(), "cash": config.STARTING_BALANCE, "status": "alive",
             "api_cost_total": 0.0, "searches_total": 0, "cycles": 0,
-            "positions": [], "closed": [], "analyses": [], "log": []}
+            "positions": [], "closed": [], "analyses": [], "log": [],
+            "profile": getattr(config, "PROFILE", "default")}
 
 
 def save(s):
