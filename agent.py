@@ -6,6 +6,7 @@
     python agent.py --focus politics,economy   # only these market categories
 """
 import argparse
+import os
 import time
 from datetime import datetime, timedelta, timezone
 
@@ -196,6 +197,8 @@ def cycle(s, brain):
 
     evaluate_forecasts(s)
     run_arbitrage(s)
+    if brain is None:  # free mode
+        return
 
     budget = deep_budget(s)
     if budget == 0:
@@ -265,6 +268,8 @@ def main():
     ap.add_argument("--mock", action="store_true")
     ap.add_argument("--focus", help="only these Polymarket tags, comma separated, e.g. politics,economy")
     ap.add_argument("--exclude", help="skip these tags, comma separated (replaces the default)")
+    ap.add_argument("--free", action="store_true",
+                    help="no Claude calls: arbitrage and position tracking only (automatic without ANTHROPIC_API_KEY)")
     args = ap.parse_args()
     if args.focus:
         config.INCLUDE_TAGS = [x.strip().lower() for x in args.focus.split(",") if x.strip()]
@@ -274,6 +279,9 @@ def main():
         from brain import MockBrain
         brain = MockBrain()
         config.STATE_FILE, config.DASHBOARD_FILE = "state.mock.json", "dashboard.mock.html"
+    elif args.free or not os.environ.get("ANTHROPIC_API_KEY"):
+        brain = None
+        print("free mode: no ANTHROPIC_API_KEY (or --free), so arbitrage and position tracking only")
     else:
         from brain import ClaudeBrain
         brain = ClaudeBrain()
@@ -289,7 +297,7 @@ def main():
             s.setdefault("equity_history", []).append([ledger.now(), round(ledger.equity(s), 4)])
             s["equity_history"] = s["equity_history"][-2000:]
             ledger.save(s)
-            dashboard.render(s, mock=args.mock)
+            dashboard.render(s, mock=args.mock, free=brain is None)
         print(f"equity ${ledger.equity(s):.2f}  cash ${s['cash']:.2f}  api spent ${s['api_cost_total']:.2f}")
         if not args.loop or s["status"] == "dead":
             return

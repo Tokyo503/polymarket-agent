@@ -30,8 +30,17 @@ python agent.py --loop     # كل 10 دقائق حتى يموت الوكيل
 python agent.py --mock     # اختبار النظام بدون API (بيانات وهمية)
 python agent.py --loop --focus politics,economy   # فئات محددة فقط
 python agent.py --loop --exclude ""               # بدون استبعاد أي فئة
+python agent.py --free                            # بدون Claude: مراجحة ومتابعة فقط
 ```
 افتح `dashboard.html` لترى الرصيد والصفقات وسبب كل قرار. الحالة محفوظة في `state.json` (احذفه لتبدأ "حياة" جديدة).
+
+## التشغيل التلقائي على GitHub (بدون جهازك)
+الملف `.github/workflows/agent.yml` يشغّل دورة كل ساعة ويحفظ `state.json` و`dashboard.html` في فرع `agent-state`.
+- **بدون مفتاح:** وضع مجاني (المراجحة ومتابعة الصفقات فقط).
+- **مع مفتاح:** أضِف سرًّا باسم `ANTHROPIC_API_KEY` من Settings ← Secrets and variables ← Actions، فيتحول تلقائيًا إلى الوضع الكامل.
+- **لوحة المتابعة:** نزّل `dashboard.html` من فرع `agent-state` وافتحه.
+- **التكلفة:** الدورة تستهلك نحو دقيقتين من دقائق Actions، أي قرابة 1,500 دقيقة شهريًا (المجاني للمستودعات الخاصة 2,000).
+- **الإيقاف:** صفحة Actions ← agent-cycle ← Disable workflow.
 
 ## التجارب
 ```bash

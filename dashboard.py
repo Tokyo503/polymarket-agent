@@ -32,7 +32,7 @@ def scoreboard(s):
             "ensemble": sum(b(a["est_prob"], a["outcome"]) for a in done) / n}
 
 
-def render(s, mock=False):
+def render(s, mock=False, free=False):
     eq = ledger.equity(s)
     pnl = eq - config.STARTING_BALANCE
     closed = s["closed"]
@@ -87,6 +87,7 @@ pre{{background:var(--card);border:1px solid var(--line);padding:10px;border-rad
 <div class="sub">أموال افتراضية فقط · القاعدة: اكسب تكلفتك أو أطفئ نفسك · آخر تحديث {e(ledger.now())}</div>
 <div class="sub">الفئات: {e(', '.join(config.INCLUDE_TAGS) or 'الكل')} · مستبعد: {e(', '.join(config.EXCLUDE_TAGS) or 'لا شيء')}</div>
 {'<div class="warn">بيانات وهمية لاختبار النظام فقط، وليست توقعات حقيقية.</div>' if mock else ''}
+{'<div class="warn">الوضع المجاني: بدون مفتاح Claude، يعمل الوكيل على المراجحة ومتابعة الصفقات فقط.</div>' if free else ''}
 <div class="kpis">
 <div class="k"><span>الحالة</span><b>{status}</b></div>
 <div class="k"><span>القيمة الإجمالية</span><b>${eq:.2f}</b></div>
