@@ -1,13 +1,274 @@
 {
  "created": "2026-11-12T05:11:06+00:00",
- "cash": 50.0,
+ "cash": 49.9994546,
  "status": "alive",
- "api_cost_total": 0.0,
+ "api_cost_total": 0.0005454,
  "searches_total": 0,
- "cycles": 2,
+ "cycles": 3,
  "positions": [],
  "closed": [],
- "analyses": [],
+ "analyses": [
+  {
+   "at": "2026-11-12T05:18:46+00:00",
+   "market_id": "4906128",
+   "question": "US announces end of Iranian blockade by November 30, 2026?",
+   "url": "https://polymarket.com/event/us-announces-end-of-iranian-blockade-byptptpt-20260713152715080",
+   "yes_price": 0.105,
+   "cost": 0.0,
+   "screen_score": 5,
+   "screened_out": true
+  },
+  {
+   "at": "2026-11-12T05:18:46+00:00",
+   "market_id": "6947942",
+   "question": "Russia x Ukraine energy ceasefire agreement by November 30, 2026?",
+   "url": "https://polymarket.com/event/russia-x-ukraine-energy-ceasefire-agreement-by",
+   "yes_price": 0.155,
+   "cost": 0.0,
+   "screen_score": 4,
+   "screened_out": true
+  },
+  {
+   "at": "2026-11-12T05:18:46+00:00",
+   "market_id": "6367369",
+   "question": "Israel x Iran ceasefire continues through December 15?",
+   "url": "https://polymarket.com/event/israel-x-iran-ceasefire-continues-throughptptpt-20260716224448963",
+   "yes_price": 0.795,
+   "cost": 0.0,
+   "screen_score": 3,
+   "screened_out": true
+  },
+  {
+   "at": "2026-11-12T05:18:46+00:00",
+   "market_id": "3902370",
+   "question": "Israel x Iran ceasefire continues through November 30?",
+   "url": "https://polymarket.com/event/israel-x-iran-ceasefire-continues-throughptptpt-20260716224448963",
+   "yes_price": 0.855,
+   "cost": 0.0,
+   "screen_score": 3,
+   "screened_out": true
+  },
+  {
+   "at": "2026-11-12T05:18:46+00:00",
+   "market_id": "6831495",
+   "question": "US x Iran Effective Ceasefire by November 22?",
+   "url": "https://polymarket.com/event/us-x-iran-effective-ceasefire-begins-by-2-week-pause-20261108",
+   "yes_price": 0.635,
+   "cost": 0.0,
+   "screen_score": 5,
+   "screened_out": true
+  },
+  {
+   "at": "2026-11-12T05:18:46+00:00",
+   "market_id": "6440135",
+   "question": "Will Trump speak to Volodymyr Zelenskyy by November 30?",
+   "url": "https://polymarket.com/event/who-will-trump-speak-to-by-november-30-2026",
+   "yes_price": 0.56,
+   "cost": 0.0,
+   "screen_score": 4,
+   "screened_out": true
+  },
+  {
+   "at": "2026-11-12T05:18:46+00:00",
+   "market_id": "5087226",
+   "question": "US-Iran Hormuz Agreement by November 30?",
+   "url": "https://polymarket.com/event/us-iran-hormuz-agreement-byptptpt-20260803235957575",
+   "yes_price": 0.105,
+   "cost": 0.0,
+   "screen_score": 4,
+   "screened_out": true
+  },
+  {
+   "at": "2026-11-12T05:18:46+00:00",
+   "market_id": "5190565",
+   "question": "Next US-Iran senior diplomatic meeting by November 30, 2026?",
+   "url": "https://polymarket.com/event/next-us-iran-senior-diplomatic-meeting-byptptpt",
+   "yes_price": 0.175,
+   "cost": 0.0,
+   "screen_score": 5,
+   "screened_out": true
+  },
+  {
+   "at": "2026-11-12T05:18:46+00:00",
+   "market_id": "6908163",
+   "question": "Israel x Iran ceasefire continues through November 20?",
+   "url": "https://polymarket.com/event/israel-x-iran-ceasefire-continues-throughptptpt-20260716224448963",
+   "yes_price": 0.94,
+   "cost": 0.0,
+   "screen_score": 2,
+   "screened_out": true
+  },
+  {
+   "at": "2026-11-12T05:18:46+00:00",
+   "market_id": "6831494",
+   "question": "US x Iran Effective Ceasefire by November 15?",
+   "url": "https://polymarket.com/event/us-x-iran-effective-ceasefire-begins-by-2-week-pause-20261108",
+   "yes_price": 0.52,
+   "cost": 0.0,
+   "screen_score": 5,
+   "screened_out": true
+  },
+  {
+   "at": "2026-11-12T05:18:46+00:00",
+   "market_id": "6367372",
+   "question": "Israel x Iran ceasefire continues through November 22?",
+   "url": "https://polymarket.com/event/israel-x-iran-ceasefire-continues-throughptptpt-20260716224448963",
+   "yes_price": 0.915,
+   "cost": 0.0,
+   "screen_score": 2,
+   "screened_out": true
+  },
+  {
+   "at": "2026-11-12T05:18:46+00:00",
+   "market_id": "6831496",
+   "question": "US x Iran Effective Ceasefire by November 30?",
+   "url": "https://polymarket.com/event/us-x-iran-effective-ceasefire-begins-by-2-week-pause-20261108",
+   "yes_price": 0.67,
+   "cost": 0.0,
+   "screen_score": 5,
+   "screened_out": true
+  },
+  {
+   "at": "2026-11-12T05:18:46+00:00",
+   "market_id": "5375147",
+   "question": "Iran-Oman Hormuz Agreement by November 30?",
+   "url": "https://polymarket.com/event/iran-oman-hormuz-management-agreement-byptptpt-20260804222725871",
+   "yes_price": 0.125,
+   "cost": 0.0,
+   "screen_score": 4,
+   "screened_out": true
+  },
+  {
+   "at": "2026-11-12T05:18:46+00:00",
+   "market_id": "6281141",
+   "question": "Iran full airspace closure by November 30, 2026?",
+   "url": "https://polymarket.com/event/iran-full-airspace-closure-byptptpt-20260625195253028",
+   "yes_price": 0.105,
+   "cost": 0.0,
+   "screen_score": 3,
+   "screened_out": true
+  },
+  {
+   "at": "2026-11-12T05:18:46+00:00",
+   "market_id": "814613",
+   "question": "Will the Democratic Progressive Party (DPP) win the most head of local government elections in the 2026 Taiwan local elections?",
+   "url": "https://polymarket.com/event/2026-taiwanese-local-elections-party-winner",
+   "yes_price": 0.3655,
+   "cost": 0.0,
+   "screen_score": 5,
+   "screened_out": true
+  },
+  {
+   "at": "2026-11-12T05:18:46+00:00",
+   "market_id": "5714365",
+   "question": "US imports Russian diesel by November 30?",
+   "url": "https://polymarket.com/event/us-imports-russian-diesel-by-october-31",
+   "yes_price": 0.073,
+   "cost": 0.0,
+   "screen_score": 4,
+   "screened_out": true
+  },
+  {
+   "at": "2026-11-12T05:18:46+00:00",
+   "market_id": "5401796",
+   "question": "Military action against Saudi Oil Pipeline (East-West) by November 30?",
+   "url": "https://polymarket.com/event/military-action-against-saudi-oil-pipeline-east-west-byptptpt",
+   "yes_price": 0.88,
+   "cost": 0.0,
+   "screen_score": 4,
+   "screened_out": true
+  },
+  {
+   "at": "2026-11-12T05:18:46+00:00",
+   "market_id": "6907990",
+   "question": "US announces end of Iranian blockade by December 15, 2026?",
+   "url": "https://polymarket.com/event/us-announces-end-of-iranian-blockade-byptptpt-20260713152715080",
+   "yes_price": 0.21,
+   "cost": 0.0,
+   "screen_score": 5,
+   "screened_out": true
+  },
+  {
+   "at": "2026-11-12T05:18:46+00:00",
+   "market_id": "814612",
+   "question": "Will Kuomintang (KMT) win the most head of local government elections in the 2026 Taiwan local elections?",
+   "url": "https://polymarket.com/event/2026-taiwanese-local-elections-party-winner",
+   "yes_price": 0.645,
+   "cost": 0.0,
+   "screen_score": 5,
+   "screened_out": true
+  },
+  {
+   "at": "2026-11-12T05:18:46+00:00",
+   "market_id": "6018064",
+   "question": "Houthis capture Taiz city by November 30?",
+   "url": "https://polymarket.com/event/houthis-capture-taiz-byptptpt-castle",
+   "yes_price": 0.115,
+   "cost": 0.0,
+   "screen_score": 3,
+   "screened_out": true
+  },
+  {
+   "at": "2026-11-12T05:18:46+00:00",
+   "market_id": "6401310",
+   "question": "Major airlines suspend Ben Gurion flights by November 30, 2026?",
+   "url": "https://polymarket.com/event/major-airlines-suspend-ben-gurion-flights-byptptpt",
+   "yes_price": 0.085,
+   "cost": 0.0,
+   "screen_score": 3,
+   "screened_out": true
+  },
+  {
+   "at": "2026-11-12T05:18:46+00:00",
+   "market_id": "6919842",
+   "question": "Will the Xi and Takaichi handshake last 2–6 seconds during the summit?",
+   "url": "https://polymarket.com/event/how-long-will-xi-and-takaichi-shake-hands-20261118",
+   "yes_price": 0.37,
+   "cost": 0.0,
+   "screen_score": 3,
+   "screened_out": true
+  },
+  {
+   "at": "2026-11-12T05:18:46+00:00",
+   "market_id": "4959105",
+   "question": "Trump meets with Putin by November 30?",
+   "url": "https://polymarket.com/event/trump-meets-with-putin-by",
+   "yes_price": 0.945,
+   "cost": 0.0,
+   "screen_score": 4,
+   "screened_out": true
+  },
+  {
+   "at": "2026-11-12T05:18:46+00:00",
+   "market_id": "6947982",
+   "question": "Will Trump and Xi hug at APEC?",
+   "url": "https://polymarket.com/event/will-trump-and-xi-hug-at-apec",
+   "yes_price": 0.053,
+   "cost": 0.0,
+   "screen_score": 2,
+   "screened_out": true
+  },
+  {
+   "at": "2026-11-12T05:18:46+00:00",
+   "market_id": "6617851",
+   "question": "Israeli airspace closed by November 30, 2026?",
+   "url": "https://polymarket.com/event/israeli-airspace-closed-by",
+   "yes_price": 0.095,
+   "cost": 0.0,
+   "screen_score": 3,
+   "screened_out": true
+  },
+  {
+   "at": "2026-11-12T05:18:46+00:00",
+   "market_id": "6947999",
+   "question": "Will the Trump and Xi handshake last 2–6 seconds at APEC?",
+   "url": "https://polymarket.com/event/how-long-will-trump-and-xi-shake-hands-at-apec",
+   "yes_price": 0.305,
+   "cost": 0.0,
+   "screen_score": 3,
+   "screened_out": true
+  }
+ ],
  "log": [
   "2026-11-12T05:11:07+00:00  arbitrage: 106 complete multi-outcome events, 0 gaps, 0 usable",
   "2026-11-12T05:11:07+00:00  cycle 1: scanned 1630 binary markets, 26 pass filters",
@@ -16,10 +277,15 @@
   "2026-11-12T05:13:03+00:00  arbitrage: 104 complete multi-outcome events, 0 gaps, 0 usable",
   "2026-11-12T05:13:03+00:00  cycle 2: scanned 1624 binary markets, 26 pass filters",
   "2026-11-12T05:13:03+00:00  screening failed: AuthenticationError: Error code: 401 - {'type': 'error', 'error': {'type': 'authentication_error', 'message': 'invalid x-api-key'}, 'request_id': 'req_011CgxTjDT6vaYcoo1sBJvyr'}",
-  "2026-11-12T05:13:03+00:00  the Anthropic API rejected ANTHROPIC_API_KEY: check the secret holds the full sk-ant-api03-... key, with no spaces, and that the key is active and has credit"
+  "2026-11-12T05:13:03+00:00  the Anthropic API rejected ANTHROPIC_API_KEY: check the secret holds the full sk-ant-api03-... key, with no spaces, and that the key is active and has credit",
+  "2026-11-12T05:18:43+00:00  arbitrage: 105 complete multi-outcome events, 0 gaps, 0 usable",
+  "2026-11-12T05:18:43+00:00  cycle 3: scanned 1630 binary markets, 26 pass filters",
+  "2026-11-12T05:18:46+00:00  screened 26 markets for $0.0005; 0 worth a deep look"
  ],
  "profile": "geo",
- "daily_spend": {},
+ "daily_spend": {
+  "2026-11-12": 0.0005454
+ },
  "equity_history": [
   [
    "2026-11-12T05:11:07+00:00",
@@ -28,6 +294,10 @@
   [
    "2026-11-12T05:13:03+00:00",
    50.0
+  ],
+  [
+   "2026-11-12T05:18:46+00:00",
+   49.9995
   ]
  ]
 }
