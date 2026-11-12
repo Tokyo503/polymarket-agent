@@ -25,11 +25,11 @@ Finish with one JSON object on its own, and nothing after it:
 
 def _client():
     key = (os.environ.get("ANTHROPIC_API_KEY") or "").strip().strip('"').strip("'")
-    if key and not key.startswith("sk-ant-api"):
+    if key and (not key.startswith("sk-ant-") or len(key) < 60):
         # never print the key itself; its shape is enough to diagnose a wrong paste
         print(f"warning: ANTHROPIC_API_KEY does not look like an API key "
-              f"(starts with {key[:7]!r}..., length {len(key)}); expected 'sk-ant-api03-...' from "
-              f"console.anthropic.com/settings/keys")
+              f"(starts with {key[:7]!r}..., length {len(key)}); expected the full sk-ant-... key (100+ "
+              f"characters) shown once when it is created at console.anthropic.com/settings/keys")
     if not key:
         raise SystemExit("Set ANTHROPIC_API_KEY first (or run with --mock to test without it).")
     # Explicit base_url: the official API, not whatever the shell environment points at.
