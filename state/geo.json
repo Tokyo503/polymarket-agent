@@ -1,10 +1,10 @@
 {
  "created": "2026-11-12T05:11:06+00:00",
- "cash": 48.9099367,
+ "cash": 48.61235430000001,
  "status": "alive",
- "api_cost_total": 1.0900633,
- "searches_total": 18,
- "cycles": 10,
+ "api_cost_total": 1.3876456999999998,
+ "searches_total": 24,
+ "cycles": 11,
  "positions": [],
  "closed": [],
  "analyses": [
@@ -761,6 +761,44 @@
    "edge": 0.01,
    "reasoning": "The last confirmed US strike was the 'minor' Qeshm island strike on Nov 7. If nothing has happened since, a 14-day quiet period would finish around Nov 21, and a later strike would only restart the clock as long as the new period begins by Nov 30. Against that, Trump has threatened to 'destroy' Iran and US forces are reported ready to resume major combat. Search limits stopped me from checking for strikes after Nov 7, so I stay near the market price.",
    "traded": false
+  },
+  {
+   "at": "2026-11-14T22:26:58+00:00",
+   "market_id": "6440126",
+   "question": "Will Trump meet with Mark Carney by November 30, 2026?",
+   "url": "https://polymarket.com/event/who-will-trump-meet-with-by-november-30-2026",
+   "yes_price": 0.8505,
+   "cost": 0.1332,
+   "screen_score": 6,
+   "est_prob": 0.8,
+   "confidence": "low",
+   "end_date": "2026-12-01T04:59:00Z",
+   "samples": [
+    0.8
+   ],
+   "spread": 0.0,
+   "edge": 0.034,
+   "reasoning": "The search tool hit its usage limit, so I found no recent evidence for or against a scheduled Trump-Carney meeting before November 30. The 0.85 price suggests traders expect a specific event, but the one meeting I know of where both would likely be present, the G20 in Miami, is in mid-December, after the deadline. With about 16 days left and an in-person meeting required, I put the probability slightly below the market price.",
+   "traded": false
+  },
+  {
+   "at": "2026-11-14T22:27:15+00:00",
+   "market_id": "5238401",
+   "question": "Will there be 2 US aircraft carriers in CENTCOM on November 30, 2026?",
+   "url": "https://polymarket.com/event/how-many-us-aircraft-carriers-in-centcom-on-november-30",
+   "yes_price": 0.225,
+   "cost": 0.1643,
+   "screen_score": 6,
+   "est_prob": 0.21,
+   "confidence": "low",
+   "end_date": "2026-12-01T04:59:00Z",
+   "samples": [
+    0.21
+   ],
+   "spread": 0.0,
+   "edge": 0.01,
+   "reasoning": "The web search hit a tool-use limit and returned nothing, so I have no recent evidence on where US carriers are or are being sent. With no information the market is missing, I stay near the 0.225 price. I shade it down slightly because having two CVNs in CENTCOM together is usually a short-lived surge rather than the normal posture.",
+   "traded": false
   }
  ],
  "log": [
@@ -799,13 +837,18 @@
   "2026-11-14T16:40:02+00:00  cycle 10: scanned 1420 binary markets, 18 pass filters",
   "2026-11-14T16:40:04+00:00  screened 18 markets for $0.0003; 2 worth a deep look",
   "2026-11-14T16:40:23+00:00  pass 'US x Iran Effective Ceasefire by November 22?' market 0.55 vs mine 0.54 (low), best edge +0.0%, cost $0.141",
-  "2026-11-14T16:40:56+00:00  pass 'US x Iran Effective Ceasefire by November 30?' market 0.66 vs mine 0.64 (low), best edge +1.0%, cost $0.270"
+  "2026-11-14T16:40:56+00:00  pass 'US x Iran Effective Ceasefire by November 30?' market 0.66 vs mine 0.64 (low), best edge +1.0%, cost $0.270",
+  "2026-11-14T22:26:38+00:00  arbitrage: 92 complete multi-outcome events, 1 gaps, 0 usable",
+  "2026-11-14T22:26:38+00:00  cycle 11: scanned 1380 binary markets, 2 pass filters",
+  "2026-11-14T22:26:40+00:00  screened 2 markets for $0.0001; 2 worth a deep look",
+  "2026-11-14T22:26:58+00:00  pass 'Will Trump meet with Mark Carney by November 30, 2026?' market 0.85 vs mine 0.80 (low), best edge +3.4%, cost $0.133",
+  "2026-11-14T22:27:15+00:00  pass 'Will there be 2 US aircraft carriers in CENTCOM on November ' market 0.23 vs mine 0.21 (low), best edge +1.0%, cost $0.164"
  ],
  "profile": "geo",
  "daily_spend": {
   "2026-11-12": 0.0006219,
   "2026-11-13": 0.5419807000000001,
-  "2026-11-14": 0.5474607
+  "2026-11-14": 0.8450431
  },
  "equity_history": [
   [
@@ -847,6 +890,10 @@
   [
    "2026-11-14T16:40:56+00:00",
    48.9099
+  ],
+  [
+   "2026-11-14T22:27:15+00:00",
+   48.6124
   ]
  ]
 }

@@ -1,10 +1,10 @@
 {
  "created": "2026-11-12T05:11:03+00:00",
- "cash": 44.163488999999984,
+ "cash": 43.255730599999985,
  "status": "alive",
- "api_cost_total": 5.836511,
- "searches_total": 99,
- "cycles": 10,
+ "api_cost_total": 6.7442694,
+ "searches_total": 117,
+ "cycles": 11,
  "positions": [],
  "closed": [],
  "analyses": [
@@ -2507,7 +2507,8 @@
    "spread": 0.03,
    "edge": 0.024,
    "reasoning": "The nationwide ground stop began at 2:54 p.m. CT on Nov 13. Reports blame a crash after a software update to L3Harris's ATC telecom network, and DHS calls it just a telecommunications outage. The FAA's estimated end was 10 p.m. CT, some flights are reportedly being allowed out, and about 16 hours remain before the deadline. The main risks are a longer fix or the stop being eased without a clear official end; I couldn't confirm updates after about 6:45 p.m. ET.",
-   "traded": false
+   "traded": false,
+   "outcome": 1
   },
   {
    "at": "2026-11-14T08:58:07+00:00",
@@ -3330,6 +3331,428 @@
    "edge": 0.01,
    "reasoning": "I couldn't get current news: the first search failed on a parsing error and the tool limit blocked every search after that. The only thing I confirmed is that a US–Israel war with Iran began on 28 Feb 2026. A price of 0.66 suggests a recent strike or ongoing risk, and a new 14-day quiet period only has to start by 30 Nov, which helps YES. With no concrete evidence the market is wrong, I stay near the price and shade slightly lower because the rules are unclear about whether the period must finish before the market closes.",
    "traded": false
+  },
+  {
+   "at": "2026-11-14T22:24:44+00:00",
+   "market_id": "4397033",
+   "question": "Will Bilibili Gaming win Worlds 2026?",
+   "url": "https://polymarket.com/event/worlds-2026-winner",
+   "yes_price": 0.445,
+   "cost": 0.0,
+   "screen_score": 3,
+   "screened_out": true
+  },
+  {
+   "at": "2026-11-14T22:24:44+00:00",
+   "market_id": "6507386",
+   "question": "Will Bitcoin dip to $62,500 in November?",
+   "url": "https://polymarket.com/event/what-price-will-bitcoin-hit-in-november-2026",
+   "yes_price": 0.815,
+   "cost": 0.0,
+   "screen_score": 4,
+   "screened_out": true
+  },
+  {
+   "at": "2026-11-14T22:24:44+00:00",
+   "market_id": "6507388",
+   "question": "Will Bitcoin dip to $60,000 in November?",
+   "url": "https://polymarket.com/event/what-price-will-bitcoin-hit-in-november-2026",
+   "yes_price": 0.545,
+   "cost": 0.0,
+   "screen_score": 4,
+   "screened_out": true
+  },
+  {
+   "at": "2026-11-14T22:24:44+00:00",
+   "market_id": "7019142",
+   "question": "Will Bitcoin dip to $58,000 November 9-15?",
+   "url": "https://polymarket.com/event/what-price-will-bitcoin-hit-november-9-15-2026",
+   "yes_price": 0.066,
+   "cost": 0.0,
+   "screen_score": 5,
+   "screened_out": true
+  },
+  {
+   "at": "2026-11-14T22:24:44+00:00",
+   "market_id": "6940083",
+   "question": "Will Bitcoin reach $75,000 in November?",
+   "url": "https://polymarket.com/event/what-price-will-bitcoin-hit-in-november-2026",
+   "yes_price": 0.09,
+   "cost": 0.0,
+   "screen_score": 3,
+   "screened_out": true
+  },
+  {
+   "at": "2026-11-14T22:24:44+00:00",
+   "market_id": "6281141",
+   "question": "Iran full airspace closure by November 30, 2026?",
+   "url": "https://polymarket.com/event/iran-full-airspace-closure-byptptpt-20260625195253028",
+   "yes_price": 0.105,
+   "cost": 0.0,
+   "screen_score": 5,
+   "screened_out": true
+  },
+  {
+   "at": "2026-11-14T22:24:44+00:00",
+   "market_id": "6771176",
+   "question": "Will Elon Musk post 200-219 tweets from November 10 to November 17, 2026?",
+   "url": "https://polymarket.com/event/elon-musk-of-tweets-november-10-november-17-2026",
+   "yes_price": 0.078,
+   "cost": 0.0,
+   "screen_score": 5,
+   "screened_out": true
+  },
+  {
+   "at": "2026-11-14T22:24:44+00:00",
+   "market_id": "6891302",
+   "question": "Will Ethereum dip to $1,600 November 9-15?",
+   "url": "https://polymarket.com/event/what-price-will-ethereum-hit-november-9-15-2026",
+   "yes_price": 0.11,
+   "cost": 0.0,
+   "screen_score": 5,
+   "screened_out": true
+  },
+  {
+   "at": "2026-11-14T22:24:44+00:00",
+   "market_id": "7043499",
+   "question": "Will Bitcoin reach $67,500 in November?",
+   "url": "https://polymarket.com/event/what-price-will-bitcoin-hit-in-november-2026",
+   "yes_price": 0.55,
+   "cost": 0.0,
+   "screen_score": 3,
+   "screened_out": true
+  },
+  {
+   "at": "2026-11-14T22:24:44+00:00",
+   "market_id": "6507428",
+   "question": "Will Ethereum dip to $1,300 in November?",
+   "url": "https://polymarket.com/event/what-price-will-ethereum-hit-in-november-2026",
+   "yes_price": 0.097,
+   "cost": 0.0,
+   "screen_score": 3,
+   "screened_out": true
+  },
+  {
+   "at": "2026-11-14T22:24:44+00:00",
+   "market_id": "5420004",
+   "question": "Will Luka Mesec win the 2026 Ljubljana mayoral election?",
+   "url": "https://polymarket.com/event/ljubljana-mayoral-election-winner-2026",
+   "yes_price": 0.265,
+   "cost": 0.0,
+   "screen_score": 5,
+   "screened_out": true
+  },
+  {
+   "at": "2026-11-14T22:24:44+00:00",
+   "market_id": "7018485",
+   "question": "Will the price of Bitcoin be above $70,000 on November 20?",
+   "url": "https://polymarket.com/event/bitcoin-above-on-november-20-2026",
+   "yes_price": 0.085,
+   "cost": 0.0,
+   "screen_score": 4,
+   "screened_out": true
+  },
+  {
+   "at": "2026-11-14T22:24:44+00:00",
+   "market_id": "6771178",
+   "question": "Will Elon Musk post 220-239 tweets from November 10 to November 17, 2026?",
+   "url": "https://polymarket.com/event/elon-musk-of-tweets-november-10-november-17-2026",
+   "yes_price": 0.155,
+   "cost": 0.0,
+   "screen_score": 5,
+   "screened_out": true
+  },
+  {
+   "at": "2026-11-14T22:24:44+00:00",
+   "market_id": "6507425",
+   "question": "Will Ethereum dip to $1,600 in November?",
+   "url": "https://polymarket.com/event/what-price-will-ethereum-hit-in-november-2026",
+   "yes_price": 0.488,
+   "cost": 0.0,
+   "screen_score": 3,
+   "screened_out": true
+  },
+  {
+   "at": "2026-11-14T22:24:44+00:00",
+   "market_id": "7044097",
+   "question": "Will Bitcoin reach $68,000 November 9-15?",
+   "url": "https://polymarket.com/event/what-price-will-bitcoin-hit-november-9-15-2026",
+   "yes_price": 0.11,
+   "cost": 0.0,
+   "screen_score": 5,
+   "screened_out": true
+  },
+  {
+   "at": "2026-11-14T22:24:44+00:00",
+   "market_id": "6771183",
+   "question": "Will Elon Musk post 260-279 tweets from November 10 to November 17, 2026?",
+   "url": "https://polymarket.com/event/elon-musk-of-tweets-november-10-november-17-2026",
+   "yes_price": 0.2335,
+   "cost": 0.0,
+   "screen_score": 5,
+   "screened_out": true
+  },
+  {
+   "at": "2026-11-14T22:24:44+00:00",
+   "market_id": "3580994",
+   "question": "Will Lee Shu-chuan win the next New Taipei Mayor election?",
+   "url": "https://polymarket.com/event/new-taipei-mayor-election-winner-20260813125857200",
+   "yes_price": 0.395,
+   "cost": 0.0,
+   "screen_score": 4,
+   "screened_out": true
+  },
+  {
+   "at": "2026-11-14T22:24:44+00:00",
+   "market_id": "6771180",
+   "question": "Will Elon Musk post 240-259 tweets from November 10 to November 17, 2026?",
+   "url": "https://polymarket.com/event/elon-musk-of-tweets-november-10-november-17-2026",
+   "yes_price": 0.235,
+   "cost": 0.0,
+   "screen_score": 5,
+   "screened_out": true
+  },
+  {
+   "at": "2026-11-14T22:24:44+00:00",
+   "market_id": "6907990",
+   "question": "US announces end of Iranian blockade by December 15, 2026?",
+   "url": "https://polymarket.com/event/us-announces-end-of-iranian-blockade-byptptpt-20260713152715080",
+   "yes_price": 0.105,
+   "cost": 0.0,
+   "screen_score": 5,
+   "screened_out": true
+  },
+  {
+   "at": "2026-11-14T22:24:44+00:00",
+   "market_id": "6991122",
+   "question": "Will Elon Musk post 90-114 tweets from November 14 to November 16, 2026?",
+   "url": "https://polymarket.com/event/elon-musk-of-tweets-november-14-november-16-2026",
+   "yes_price": 0.23,
+   "cost": 0.0,
+   "screen_score": 5,
+   "screened_out": true
+  },
+  {
+   "at": "2026-11-14T22:24:44+00:00",
+   "market_id": "6873117",
+   "question": "Will the price of Ethereum be above $1,700 on November 15?",
+   "url": "https://polymarket.com/event/ethereum-above-on-november-15-2026",
+   "yes_price": 0.8275,
+   "cost": 0.0,
+   "screen_score": 4,
+   "screened_out": true
+  },
+  {
+   "at": "2026-11-14T22:24:44+00:00",
+   "market_id": "6268047",
+   "question": "Will Anthropic IPO by November 19, 2026?",
+   "url": "https://polymarket.com/event/anthropic-ipo-by",
+   "yes_price": 0.9315,
+   "cost": 0.0,
+   "screen_score": 6,
+   "screened_out": true
+  },
+  {
+   "at": "2026-11-14T22:24:44+00:00",
+   "market_id": "7018483",
+   "question": "Will the price of Bitcoin be above $68,000 on November 20?",
+   "url": "https://polymarket.com/event/bitcoin-above-on-november-20-2026",
+   "yes_price": 0.19,
+   "cost": 0.0,
+   "screen_score": 4,
+   "screened_out": true
+  },
+  {
+   "at": "2026-11-14T22:24:44+00:00",
+   "market_id": "6771186",
+   "question": "Will Elon Musk post 280-299 tweets from November 10 to November 17, 2026?",
+   "url": "https://polymarket.com/event/elon-musk-of-tweets-november-10-november-17-2026",
+   "yes_price": 0.154,
+   "cost": 0.0,
+   "screen_score": 5,
+   "screened_out": true
+  },
+  {
+   "at": "2026-11-14T22:24:44+00:00",
+   "market_id": "7043500",
+   "question": "Will Bitcoin dip to $52,500 in November?",
+   "url": "https://polymarket.com/event/what-price-will-bitcoin-hit-in-november-2026",
+   "yes_price": 0.125,
+   "cost": 0.0,
+   "screen_score": 3,
+   "screened_out": true
+  },
+  {
+   "at": "2026-11-14T22:24:44+00:00",
+   "market_id": "6991120",
+   "question": "Will Elon Musk post 40-64 tweets from November 14 to November 16, 2026?",
+   "url": "https://polymarket.com/event/elon-musk-of-tweets-november-14-november-16-2026",
+   "yes_price": 0.235,
+   "cost": 0.0,
+   "screen_score": 5,
+   "screened_out": true
+  },
+  {
+   "at": "2026-11-14T22:24:44+00:00",
+   "market_id": "7018479",
+   "question": "Will the price of Bitcoin be above $64,000 on November 20?",
+   "url": "https://polymarket.com/event/bitcoin-above-on-november-20-2026",
+   "yes_price": 0.52,
+   "cost": 0.0,
+   "screen_score": 3,
+   "screened_out": true
+  },
+  {
+   "at": "2026-11-14T22:24:44+00:00",
+   "market_id": "6990895",
+   "question": "Will the price of Ethereum be above $1,500 on November 19?",
+   "url": "https://polymarket.com/event/ethereum-above-on-november-19-2026",
+   "yes_price": 0.945,
+   "cost": 0.0,
+   "screen_score": 4,
+   "screened_out": true
+  },
+  {
+   "at": "2026-11-14T22:24:44+00:00",
+   "market_id": "6935922",
+   "question": "Will the price of Bitcoin be above $70,000 on November 17?",
+   "url": "https://polymarket.com/event/bitcoin-above-on-november-17-2026",
+   "yes_price": 0.055,
+   "cost": 0.0,
+   "screen_score": 4,
+   "screened_out": true
+  },
+  {
+   "at": "2026-11-14T22:24:44+00:00",
+   "market_id": "6935831",
+   "question": "Will the price of Ethereum be above $1,700 on November 17?",
+   "url": "https://polymarket.com/event/ethereum-above-on-november-17-2026",
+   "yes_price": 0.6975,
+   "cost": 0.0,
+   "screen_score": 4,
+   "screened_out": true
+  },
+  {
+   "at": "2026-11-14T22:24:44+00:00",
+   "market_id": "6909153",
+   "question": "Will the price of Ethereum be above $1,800 on November 16?",
+   "url": "https://polymarket.com/event/ethereum-above-on-november-16-2026",
+   "yes_price": 0.356,
+   "cost": 0.0,
+   "screen_score": 4,
+   "screened_out": true
+  },
+  {
+   "at": "2026-11-14T22:24:44+00:00",
+   "market_id": "6909888",
+   "question": "Will Solana reach $90 in November?",
+   "url": "https://polymarket.com/event/what-price-will-solana-hit-in-november-2026",
+   "yes_price": 0.095,
+   "cost": 0.0,
+   "screen_score": 3,
+   "screened_out": true
+  },
+  {
+   "at": "2026-11-14T22:24:44+00:00",
+   "market_id": "6967620",
+   "question": "Will the price of Bitcoin be above $64,000 on November 18?",
+   "url": "https://polymarket.com/event/bitcoin-above-on-november-18-2026",
+   "yes_price": 0.5285,
+   "cost": 0.0,
+   "screen_score": 3,
+   "screened_out": true
+  },
+  {
+   "at": "2026-11-14T22:24:44+00:00",
+   "market_id": "6440126",
+   "question": "Will Trump meet with Mark Carney by November 30, 2026?",
+   "url": "https://polymarket.com/event/who-will-trump-meet-with-by-november-30-2026",
+   "yes_price": 0.8505,
+   "cost": 0.0,
+   "screen_score": 5,
+   "screened_out": true
+  },
+  {
+   "at": "2026-11-14T22:24:44+00:00",
+   "market_id": "3581449",
+   "question": "Will Ko Chih-en win the next Kaohsiung Mayor election?",
+   "url": "https://polymarket.com/event/kaohsiung-mayor-election-winner-20260813125857600",
+   "yes_price": 0.152,
+   "cost": 0.0,
+   "screen_score": 4,
+   "screened_out": true
+  },
+  {
+   "at": "2026-11-14T22:24:44+00:00",
+   "market_id": "6017460",
+   "question": "Will GPT Astra 6.1+ be released between November 16 and November 22, 2026?",
+   "url": "https://polymarket.com/event/when-will-gpt-astra-6pt1-be-released-20261020",
+   "yes_price": 0.439,
+   "cost": 0.0,
+   "screen_score": 6,
+   "screened_out": true
+  },
+  {
+   "at": "2026-11-14T22:24:44+00:00",
+   "market_id": "6921888",
+   "question": "Will Elon Musk post 240-259 tweets from November 13 to November 20, 2026?",
+   "url": "https://polymarket.com/event/elon-musk-of-tweets-november-13-november-20-2026",
+   "yes_price": 0.085,
+   "cost": 0.0,
+   "screen_score": 5,
+   "screened_out": true
+  },
+  {
+   "at": "2026-11-14T22:24:44+00:00",
+   "market_id": "6909146",
+   "question": "Will the price of Ethereum be above $1,700 on November 16?",
+   "url": "https://polymarket.com/event/ethereum-above-on-november-16-2026",
+   "yes_price": 0.7195,
+   "cost": 0.0,
+   "screen_score": 4,
+   "screened_out": true
+  },
+  {
+   "at": "2026-11-14T22:25:37+00:00",
+   "market_id": "5971398",
+   "question": "Next Astra Model (6.1+) released by November 30, 2026?",
+   "url": "https://polymarket.com/event/gpt-astra-6pt1-released-byptptpt",
+   "yes_price": 0.8755,
+   "cost": 0.4469,
+   "screen_score": 6,
+   "est_prob": 0.86,
+   "confidence": "low",
+   "end_date": "2026-12-01T04:59:00Z",
+   "samples": [
+    0.85,
+    0.86,
+    0.86
+   ],
+   "spread": 0.01,
+   "edge": 0.008,
+   "reasoning": "The web search failed, so I found no direct evidence about a GPT Astra 6.1+ release or announcement. The market price of 0.875 with about 16 days left suggests traders expect a near-term public launch, and I have nothing concrete to contradict it. I shade slightly below the price because the strict public-access and naming rules and possible launch delays add some downside risk.",
+   "traded": false
+  },
+  {
+   "at": "2026-11-14T22:26:36+00:00",
+   "market_id": "5420002",
+   "question": "Will Zoran Janković win the 2026 Ljubljana mayoral election?",
+   "url": "https://polymarket.com/event/ljubljana-mayoral-election-winner-2026",
+   "yes_price": 0.74,
+   "cost": 0.4603,
+   "screen_score": 6,
+   "est_prob": 0.73,
+   "confidence": "low",
+   "end_date": "2026-11-16T04:59:00Z",
+   "samples": [
+    0.73,
+    0.74,
+    0.73
+   ],
+   "spread": 0.01,
+   "edge": -0.008,
+   "reasoning": "Janković has won every Ljubljana mayoral election since 2006, usually in the first round, so he is a strong favourite if he is running. Search failed, so I couldn't check his candidacy, polls or any late developments such as his age, legal issues or a stronger challenger. With no new evidence, I'm staying near the 0.74 market price.",
+   "traded": false
   }
  ],
  "log": [
@@ -3375,13 +3798,18 @@
   "2026-11-14T16:37:49+00:00  cycle 10: scanned 1420 binary markets, 61 pass filters",
   "2026-11-14T16:37:51+00:00  screened 40 markets for $0.0006; 2 worth a deep look",
   "2026-11-14T16:38:48+00:00  pass 'US x Iran Effective Ceasefire by November 22?' market 0.55 vs mine 0.53 (low), best edge +1.0%, cost $0.451",
-  "2026-11-14T16:40:00+00:00  pass 'US x Iran Effective Ceasefire by November 30?' market 0.66 vs mine 0.64 (low), best edge +1.0%, cost $0.586"
+  "2026-11-14T16:40:00+00:00  pass 'US x Iran Effective Ceasefire by November 30?' market 0.66 vs mine 0.64 (low), best edge +1.0%, cost $0.586",
+  "2026-11-14T22:24:41+00:00  arbitrage: 92 complete multi-outcome events, 1 gaps, 0 usable",
+  "2026-11-14T22:24:41+00:00  cycle 11: scanned 1380 binary markets, 72 pass filters",
+  "2026-11-14T22:24:44+00:00  screened 40 markets for $0.0006; 2 worth a deep look",
+  "2026-11-14T22:25:37+00:00  pass 'Next Astra Model (6.1+) released by November 30, 2026?' market 0.88 vs mine 0.86 (low), best edge +0.8%, cost $0.447",
+  "2026-11-14T22:26:36+00:00  pass 'Will Zoran Janković win the 2026 Ljubljana mayoral election?' market 0.74 vs mine 0.73 (low), best edge -0.8%, cost $0.460"
  ],
  "profile": "ensemble",
  "daily_spend": {
   "2026-11-12": 2.094754,
   "2026-11-13": 1.9865483,
-  "2026-11-14": 1.7552086999999998
+  "2026-11-14": 2.6629671
  },
  "equity_history": [
   [
@@ -3423,6 +3851,10 @@
   [
    "2026-11-14T16:40:00+00:00",
    44.1635
+  ],
+  [
+   "2026-11-14T22:26:36+00:00",
+   43.2557
   ]
  ]
 }
