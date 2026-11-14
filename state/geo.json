@@ -1,10 +1,10 @@
 {
  "created": "2026-11-12T05:11:06+00:00",
- "cash": 49.321147700000004,
+ "cash": 48.9099367,
  "status": "alive",
- "api_cost_total": 0.6788523,
- "searches_total": 12,
- "cycles": 9,
+ "api_cost_total": 1.0900633,
+ "searches_total": 18,
+ "cycles": 10,
  "positions": [],
  "closed": [],
  "analyses": [
@@ -563,6 +563,204 @@
    "edge": 0.0,
    "reasoning": "Web search was unavailable, so I couldn't verify recent developments. The US-Houthi ceasefire has held since May 2025 based on my information, and only about 16 days remain, which supports YES. The tail risks are the ceasefire breaking down or a US counterterrorism strike on AQAP in Yemen, which would also count. With no new evidence, I'm staying close to the market price of 0.905.",
    "traded": false
+  },
+  {
+   "at": "2026-11-14T16:40:04+00:00",
+   "market_id": "4906128",
+   "question": "US announces end of Iranian blockade by November 30, 2026?",
+   "url": "https://polymarket.com/event/us-announces-end-of-iranian-blockade-byptptpt-20260713152715080",
+   "yes_price": 0.065,
+   "cost": 0.0,
+   "screen_score": 5,
+   "screened_out": true
+  },
+  {
+   "at": "2026-11-14T16:40:04+00:00",
+   "market_id": "3902370",
+   "question": "Israel x Iran ceasefire continues through November 30?",
+   "url": "https://polymarket.com/event/israel-x-iran-ceasefire-continues-throughptptpt-20260716224448963",
+   "yes_price": 0.865,
+   "cost": 0.0,
+   "screen_score": 3,
+   "screened_out": true
+  },
+  {
+   "at": "2026-11-14T16:40:04+00:00",
+   "market_id": "6281141",
+   "question": "Iran full airspace closure by November 30, 2026?",
+   "url": "https://polymarket.com/event/iran-full-airspace-closure-byptptpt-20260625195253028",
+   "yes_price": 0.085,
+   "cost": 0.0,
+   "screen_score": 4,
+   "screened_out": true
+  },
+  {
+   "at": "2026-11-14T16:40:04+00:00",
+   "market_id": "6367372",
+   "question": "Israel x Iran ceasefire continues through November 22?",
+   "url": "https://polymarket.com/event/israel-x-iran-ceasefire-continues-throughptptpt-20260716224448963",
+   "yes_price": 0.915,
+   "cost": 0.0,
+   "screen_score": 2,
+   "screened_out": true
+  },
+  {
+   "at": "2026-11-14T16:40:04+00:00",
+   "market_id": "6367369",
+   "question": "Israel x Iran ceasefire continues through December 15?",
+   "url": "https://polymarket.com/event/israel-x-iran-ceasefire-continues-throughptptpt-20260716224448963",
+   "yes_price": 0.775,
+   "cost": 0.0,
+   "screen_score": 3,
+   "screened_out": true
+  },
+  {
+   "at": "2026-11-14T16:40:04+00:00",
+   "market_id": "6831494",
+   "question": "US x Iran Effective Ceasefire by November 15?",
+   "url": "https://polymarket.com/event/us-x-iran-effective-ceasefire-begins-by-2-week-pause-20261108",
+   "yes_price": 0.385,
+   "cost": 0.0,
+   "screen_score": 5,
+   "screened_out": true
+  },
+  {
+   "at": "2026-11-14T16:40:04+00:00",
+   "market_id": "6617851",
+   "question": "Israeli airspace closed by November 30, 2026?",
+   "url": "https://polymarket.com/event/israeli-airspace-closed-by",
+   "yes_price": 0.085,
+   "cost": 0.0,
+   "screen_score": 4,
+   "screened_out": true
+  },
+  {
+   "at": "2026-11-14T16:40:04+00:00",
+   "market_id": "6947942",
+   "question": "Russia x Ukraine energy ceasefire agreement by November 30, 2026?",
+   "url": "https://polymarket.com/event/russia-x-ukraine-energy-ceasefire-agreement-by",
+   "yes_price": 0.065,
+   "cost": 0.0,
+   "screen_score": 4,
+   "screened_out": true
+  },
+  {
+   "at": "2026-11-14T16:40:04+00:00",
+   "market_id": "5087226",
+   "question": "US-Iran Hormuz Agreement by November 30?",
+   "url": "https://polymarket.com/event/us-iran-hormuz-agreement-byptptpt-20260803235957575",
+   "yes_price": 0.075,
+   "cost": 0.0,
+   "screen_score": 4,
+   "screened_out": true
+  },
+  {
+   "at": "2026-11-14T16:40:04+00:00",
+   "market_id": "5714365",
+   "question": "US imports Russian diesel by November 30?",
+   "url": "https://polymarket.com/event/us-imports-russian-diesel-by-october-31",
+   "yes_price": 0.0705,
+   "cost": 0.0,
+   "screen_score": 5,
+   "screened_out": true
+  },
+  {
+   "at": "2026-11-14T16:40:04+00:00",
+   "market_id": "6018064",
+   "question": "Houthis capture Taiz city by November 30?",
+   "url": "https://polymarket.com/event/houthis-capture-taiz-byptptpt-castle",
+   "yes_price": 0.075,
+   "cost": 0.0,
+   "screen_score": 4,
+   "screened_out": true
+  },
+  {
+   "at": "2026-11-14T16:40:04+00:00",
+   "market_id": "5190565",
+   "question": "Next US-Iran senior diplomatic meeting by November 30, 2026?",
+   "url": "https://polymarket.com/event/next-us-iran-senior-diplomatic-meeting-byptptpt",
+   "yes_price": 0.075,
+   "cost": 0.0,
+   "screen_score": 4,
+   "screened_out": true
+  },
+  {
+   "at": "2026-11-14T16:40:04+00:00",
+   "market_id": "6907990",
+   "question": "US announces end of Iranian blockade by December 15, 2026?",
+   "url": "https://polymarket.com/event/us-announces-end-of-iranian-blockade-byptptpt-20260713152715080",
+   "yes_price": 0.125,
+   "cost": 0.0,
+   "screen_score": 4,
+   "screened_out": true
+  },
+  {
+   "at": "2026-11-14T16:40:04+00:00",
+   "market_id": "5375147",
+   "question": "Iran-Oman Hormuz Agreement by November 30?",
+   "url": "https://polymarket.com/event/iran-oman-hormuz-management-agreement-byptptpt-20260804222725871",
+   "yes_price": 0.085,
+   "cost": 0.0,
+   "screen_score": 4,
+   "screened_out": true
+  },
+  {
+   "at": "2026-11-14T16:40:04+00:00",
+   "market_id": "814612",
+   "question": "Will Kuomintang (KMT) win the most head of local government elections in the 2026 Taiwan local elections?",
+   "url": "https://polymarket.com/event/2026-taiwanese-local-elections-party-winner",
+   "yes_price": 0.685,
+   "cost": 0.0,
+   "screen_score": 3,
+   "screened_out": true
+  },
+  {
+   "at": "2026-11-14T16:40:04+00:00",
+   "market_id": "6440113",
+   "question": "Will Trump meet with Kim Jong Un by November 30, 2026?",
+   "url": "https://polymarket.com/event/who-will-trump-meet-with-by-november-30-2026",
+   "yes_price": 0.051,
+   "cost": 0.0,
+   "screen_score": 2,
+   "screened_out": true
+  },
+  {
+   "at": "2026-11-14T16:40:23+00:00",
+   "market_id": "6831495",
+   "question": "US x Iran Effective Ceasefire by November 22?",
+   "url": "https://polymarket.com/event/us-x-iran-effective-ceasefire-begins-by-2-week-pause-20261108",
+   "yes_price": 0.545,
+   "cost": 0.1407,
+   "screen_score": 6,
+   "est_prob": 0.54,
+   "confidence": "low",
+   "end_date": "2026-11-22T20:29:00Z",
+   "samples": [
+    0.54
+   ],
+   "spread": 0.0,
+   "edge": 0.0,
+   "reasoning": "The search tool hit its usage limit, so I found no recent news on US strikes or ceasefire talks. YES requires no qualifying US strike on Iran from about Nov 21 through early December. The 0.545 price likely reflects ongoing hostilities or tension, and with no new evidence I stay at the market price.",
+   "traded": false
+  },
+  {
+   "at": "2026-11-14T16:40:56+00:00",
+   "market_id": "6831496",
+   "question": "US x Iran Effective Ceasefire by November 30?",
+   "url": "https://polymarket.com/event/us-x-iran-effective-ceasefire-begins-by-2-week-pause-20261108",
+   "yes_price": 0.66,
+   "cost": 0.2702,
+   "screen_score": 6,
+   "est_prob": 0.64,
+   "confidence": "low",
+   "end_date": "2026-11-30T20:29:00Z",
+   "samples": [
+    0.64
+   ],
+   "spread": 0.0,
+   "edge": 0.01,
+   "reasoning": "The last confirmed US strike was the 'minor' Qeshm island strike on Nov 7. If nothing has happened since, a 14-day quiet period would finish around Nov 21, and a later strike would only restart the clock as long as the new period begins by Nov 30. Against that, Trump has threatened to 'destroy' Iran and US forces are reported ready to resume major combat. Search limits stopped me from checking for strikes after Nov 7, so I stay near the market price.",
+   "traded": false
   }
  ],
  "log": [
@@ -596,13 +794,18 @@
   "2026-11-14T08:58:09+00:00  arbitrage: 108 complete multi-outcome events, 2 gaps, 0 usable",
   "2026-11-14T08:58:09+00:00  cycle 9: scanned 1673 binary markets, 2 pass filters",
   "2026-11-14T08:58:11+00:00  screened 2 markets for $0.0001; 1 worth a deep look",
-  "2026-11-14T08:58:28+00:00  pass 'US x Yemen ceasefire continues through November 30?' market 0.91 vs mine 0.90 (low), best edge +0.0%, cost $0.136"
+  "2026-11-14T08:58:28+00:00  pass 'US x Yemen ceasefire continues through November 30?' market 0.91 vs mine 0.90 (low), best edge +0.0%, cost $0.136",
+  "2026-11-14T16:40:02+00:00  arbitrage: 116 complete multi-outcome events, 1 gaps, 0 usable",
+  "2026-11-14T16:40:02+00:00  cycle 10: scanned 1420 binary markets, 18 pass filters",
+  "2026-11-14T16:40:04+00:00  screened 18 markets for $0.0003; 2 worth a deep look",
+  "2026-11-14T16:40:23+00:00  pass 'US x Iran Effective Ceasefire by November 22?' market 0.55 vs mine 0.54 (low), best edge +0.0%, cost $0.141",
+  "2026-11-14T16:40:56+00:00  pass 'US x Iran Effective Ceasefire by November 30?' market 0.66 vs mine 0.64 (low), best edge +1.0%, cost $0.270"
  ],
  "profile": "geo",
  "daily_spend": {
   "2026-11-12": 0.0006219,
   "2026-11-13": 0.5419807000000001,
-  "2026-11-14": 0.1362497
+  "2026-11-14": 0.5474607
  },
  "equity_history": [
   [
@@ -640,6 +843,10 @@
   [
    "2026-11-14T08:58:28+00:00",
    49.3211
+  ],
+  [
+   "2026-11-14T16:40:56+00:00",
+   48.9099
   ]
  ]
 }

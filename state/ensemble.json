@@ -1,10 +1,10 @@
 {
  "created": "2026-11-12T05:11:03+00:00",
- "cash": 45.200515199999984,
+ "cash": 44.163488999999984,
  "status": "alive",
- "api_cost_total": 4.7994848,
- "searches_total": 81,
- "cycles": 9,
+ "api_cost_total": 5.836511,
+ "searches_total": 99,
+ "cycles": 10,
  "positions": [],
  "closed": [],
  "analyses": [
@@ -2908,6 +2908,428 @@
    "cost": 0.0,
    "screen_score": 3,
    "screened_out": true
+  },
+  {
+   "at": "2026-11-14T16:37:51+00:00",
+   "market_id": "3215009",
+   "question": "Will the Fed increase interest rates by 50+ bps after the December 2026 meeting?",
+   "url": "https://polymarket.com/event/fed-decision-in-december-20260729232808632",
+   "yes_price": 0.0915,
+   "cost": 0.0,
+   "screen_score": 3,
+   "screened_out": true
+  },
+  {
+   "at": "2026-11-14T16:37:51+00:00",
+   "market_id": "3215008",
+   "question": "Will the Fed increase interest rates by 25 bps after the December 2026 meeting?",
+   "url": "https://polymarket.com/event/fed-decision-in-december-20260729232808632",
+   "yes_price": 0.875,
+   "cost": 0.0,
+   "screen_score": 2,
+   "screened_out": true
+  },
+  {
+   "at": "2026-11-14T16:37:51+00:00",
+   "market_id": "6507392",
+   "question": "Will Bitcoin dip to $55,000 in November?",
+   "url": "https://polymarket.com/event/what-price-will-bitcoin-hit-in-november-2026",
+   "yes_price": 0.1475,
+   "cost": 0.0,
+   "screen_score": 5,
+   "screened_out": true
+  },
+  {
+   "at": "2026-11-14T16:37:51+00:00",
+   "market_id": "6891213",
+   "question": "Will Bitcoin dip to $64,000 November 9-15?",
+   "url": "https://polymarket.com/event/what-price-will-bitcoin-hit-november-9-15-2026",
+   "yes_price": 0.5865,
+   "cost": 0.0,
+   "screen_score": 5,
+   "screened_out": true
+  },
+  {
+   "at": "2026-11-14T16:37:51+00:00",
+   "market_id": "6891215",
+   "question": "Will Bitcoin dip to $62,000 November 9-15?",
+   "url": "https://polymarket.com/event/what-price-will-bitcoin-hit-november-9-15-2026",
+   "yes_price": 0.222,
+   "cost": 0.0,
+   "screen_score": 5,
+   "screened_out": true
+  },
+  {
+   "at": "2026-11-14T16:37:51+00:00",
+   "market_id": "4906128",
+   "question": "US announces end of Iranian blockade by November 30, 2026?",
+   "url": "https://polymarket.com/event/us-announces-end-of-iranian-blockade-byptptpt-20260713152715080",
+   "yes_price": 0.065,
+   "cost": 0.0,
+   "screen_score": 6,
+   "screened_out": true
+  },
+  {
+   "at": "2026-11-14T16:37:51+00:00",
+   "market_id": "3580932",
+   "question": "Will Chiang Wan-an win the next Taipei Mayor election?",
+   "url": "https://polymarket.com/event/taipei-mayor-election-winner-20260813125857100",
+   "yes_price": 0.655,
+   "cost": 0.0,
+   "screen_score": 5,
+   "screened_out": true
+  },
+  {
+   "at": "2026-11-14T16:37:51+00:00",
+   "market_id": "3902370",
+   "question": "Israel x Iran ceasefire continues through November 30?",
+   "url": "https://polymarket.com/event/israel-x-iran-ceasefire-continues-throughptptpt-20260716224448963",
+   "yes_price": 0.865,
+   "cost": 0.0,
+   "screen_score": 6,
+   "screened_out": true
+  },
+  {
+   "at": "2026-11-14T16:37:51+00:00",
+   "market_id": "6367372",
+   "question": "Israel x Iran ceasefire continues through November 22?",
+   "url": "https://polymarket.com/event/israel-x-iran-ceasefire-continues-throughptptpt-20260716224448963",
+   "yes_price": 0.915,
+   "cost": 0.0,
+   "screen_score": 6,
+   "screened_out": true
+  },
+  {
+   "at": "2026-11-14T16:37:51+00:00",
+   "market_id": "5211896",
+   "question": "Pete Hegseth out as Secretary of Defense by November 30?",
+   "url": "https://polymarket.com/event/pete-hegseth-out-as-secretary-of-defense-by-november-30-20261001003401433",
+   "yes_price": 0.052,
+   "cost": 0.0,
+   "screen_score": 5,
+   "screened_out": true
+  },
+  {
+   "at": "2026-11-14T16:37:51+00:00",
+   "market_id": "6891218",
+   "question": "Will Bitcoin dip to $60,000 November 9-15?",
+   "url": "https://polymarket.com/event/what-price-will-bitcoin-hit-november-9-15-2026",
+   "yes_price": 0.0695,
+   "cost": 0.0,
+   "screen_score": 5,
+   "screened_out": true
+  },
+  {
+   "at": "2026-11-14T16:37:51+00:00",
+   "market_id": "6873186",
+   "question": "Will the price of Bitcoin be above $68,000 on November 15?",
+   "url": "https://polymarket.com/event/bitcoin-above-on-november-15-2026",
+   "yes_price": 0.056,
+   "cost": 0.0,
+   "screen_score": 5,
+   "screened_out": true
+  },
+  {
+   "at": "2026-11-14T16:37:51+00:00",
+   "market_id": "6507423",
+   "question": "Will Ethereum dip to $1,800 in November?",
+   "url": "https://polymarket.com/event/what-price-will-ethereum-hit-in-november-2026",
+   "yes_price": 0.905,
+   "cost": 0.0,
+   "screen_score": 5,
+   "screened_out": true
+  },
+  {
+   "at": "2026-11-14T16:37:51+00:00",
+   "market_id": "3580933",
+   "question": "Will Puma Shen win the next Taipei Mayor election?",
+   "url": "https://polymarket.com/event/taipei-mayor-election-winner-20260813125857100",
+   "yes_price": 0.3495,
+   "cost": 0.0,
+   "screen_score": 5,
+   "screened_out": true
+  },
+  {
+   "at": "2026-11-14T16:37:51+00:00",
+   "market_id": "7030573",
+   "question": "Will Bitcoin dip to $63,000 on November 14?",
+   "url": "https://polymarket.com/event/what-price-will-bitcoin-hit-on-november-14-2026",
+   "yes_price": 0.1615,
+   "cost": 0.0,
+   "screen_score": 4,
+   "screened_out": true
+  },
+  {
+   "at": "2026-11-14T16:37:51+00:00",
+   "market_id": "6367369",
+   "question": "Israel x Iran ceasefire continues through December 15?",
+   "url": "https://polymarket.com/event/israel-x-iran-ceasefire-continues-throughptptpt-20260716224448963",
+   "yes_price": 0.775,
+   "cost": 0.0,
+   "screen_score": 5,
+   "screened_out": true
+  },
+  {
+   "at": "2026-11-14T16:37:51+00:00",
+   "market_id": "6721888",
+   "question": "Will Ethereum reach $2,300 in November?",
+   "url": "https://polymarket.com/event/what-price-will-ethereum-hit-in-november-2026",
+   "yes_price": 0.075,
+   "cost": 0.0,
+   "screen_score": 4,
+   "screened_out": true
+  },
+  {
+   "at": "2026-11-14T16:37:51+00:00",
+   "market_id": "6831494",
+   "question": "US x Iran Effective Ceasefire by November 15?",
+   "url": "https://polymarket.com/event/us-x-iran-effective-ceasefire-begins-by-2-week-pause-20261108",
+   "yes_price": 0.385,
+   "cost": 0.0,
+   "screen_score": 7,
+   "screened_out": true
+  },
+  {
+   "at": "2026-11-14T16:37:51+00:00",
+   "market_id": "3580995",
+   "question": "Will Su Chiao-hui win the next New Taipei Mayor election?",
+   "url": "https://polymarket.com/event/new-taipei-mayor-election-winner-20260813125857200",
+   "yes_price": 0.615,
+   "cost": 0.0,
+   "screen_score": 5,
+   "screened_out": true
+  },
+  {
+   "at": "2026-11-14T16:37:51+00:00",
+   "market_id": "7018476",
+   "question": "Will the price of Bitcoin be above $58,000 on November 20?",
+   "url": "https://polymarket.com/event/bitcoin-above-on-november-20-2026",
+   "yes_price": 0.9265,
+   "cost": 0.0,
+   "screen_score": 4,
+   "screened_out": true
+  },
+  {
+   "at": "2026-11-14T16:37:51+00:00",
+   "market_id": "6873119",
+   "question": "Will the price of Ethereum be above $1,800 on November 15?",
+   "url": "https://polymarket.com/event/ethereum-above-on-november-15-2026",
+   "yes_price": 0.652,
+   "cost": 0.0,
+   "screen_score": 4,
+   "screened_out": true
+  },
+  {
+   "at": "2026-11-14T16:37:51+00:00",
+   "market_id": "2695686",
+   "question": "Will Alberto Núñez Feijóo be the next Prime Minister of Spain?",
+   "url": "https://polymarket.com/event/next-prime-minister-of-spain-20260625005215443",
+   "yes_price": 0.85,
+   "cost": 0.0,
+   "screen_score": 3,
+   "screened_out": true
+  },
+  {
+   "at": "2026-11-14T16:37:51+00:00",
+   "market_id": "7030577",
+   "question": "Will Bitcoin dip to $62,000 on November 14?",
+   "url": "https://polymarket.com/event/what-price-will-bitcoin-hit-on-november-14-2026",
+   "yes_price": 0.0555,
+   "cost": 0.0,
+   "screen_score": 4,
+   "screened_out": true
+  },
+  {
+   "at": "2026-11-14T16:37:51+00:00",
+   "market_id": "6891291",
+   "question": "Will Ethereum dip to $1,700 November 9-15?",
+   "url": "https://polymarket.com/event/what-price-will-ethereum-hit-november-9-15-2026",
+   "yes_price": 0.181,
+   "cost": 0.0,
+   "screen_score": 4,
+   "screened_out": true
+  },
+  {
+   "at": "2026-11-14T16:37:51+00:00",
+   "market_id": "4664662",
+   "question": "Will Google have the best AI model at the end of November 2026?",
+   "url": "https://polymarket.com/event/which-company-has-the-best-ai-model-end-of-november",
+   "yes_price": 0.88,
+   "cost": 0.0,
+   "screen_score": 6,
+   "screened_out": true
+  },
+  {
+   "at": "2026-11-14T16:37:51+00:00",
+   "market_id": "6947942",
+   "question": "Russia x Ukraine energy ceasefire agreement by November 30, 2026?",
+   "url": "https://polymarket.com/event/russia-x-ukraine-energy-ceasefire-agreement-by",
+   "yes_price": 0.065,
+   "cost": 0.0,
+   "screen_score": 6,
+   "screened_out": true
+  },
+  {
+   "at": "2026-11-14T16:37:51+00:00",
+   "market_id": "2695678",
+   "question": "Will Pedro Sánchez be the next Prime Minister of Spain?",
+   "url": "https://polymarket.com/event/next-prime-minister-of-spain-20260625005215443",
+   "yes_price": 0.1135,
+   "cost": 0.0,
+   "screen_score": 3,
+   "screened_out": true
+  },
+  {
+   "at": "2026-11-14T16:37:51+00:00",
+   "market_id": "6990900",
+   "question": "Will the price of Ethereum be above $1,600 on November 19?",
+   "url": "https://polymarket.com/event/ethereum-above-on-november-19-2026",
+   "yes_price": 0.917,
+   "cost": 0.0,
+   "screen_score": 4,
+   "screened_out": true
+  },
+  {
+   "at": "2026-11-14T16:37:51+00:00",
+   "market_id": "5087226",
+   "question": "US-Iran Hormuz Agreement by November 30?",
+   "url": "https://polymarket.com/event/us-iran-hormuz-agreement-byptptpt-20260803235957575",
+   "yes_price": 0.075,
+   "cost": 0.0,
+   "screen_score": 6,
+   "screened_out": true
+  },
+  {
+   "at": "2026-11-14T16:37:51+00:00",
+   "market_id": "4664660",
+   "question": "Will Anthropic have the best AI model at the end of November 2026?",
+   "url": "https://polymarket.com/event/which-company-has-the-best-ai-model-end-of-november",
+   "yes_price": 0.1,
+   "cost": 0.0,
+   "screen_score": 5,
+   "screened_out": true
+  },
+  {
+   "at": "2026-11-14T16:37:51+00:00",
+   "market_id": "6891463",
+   "question": "Will Solana dip to $70 November 9-15?",
+   "url": "https://polymarket.com/event/what-price-will-solana-hit-november-9-15-2026",
+   "yes_price": 0.4335,
+   "cost": 0.0,
+   "screen_score": 5,
+   "screened_out": true
+  },
+  {
+   "at": "2026-11-14T16:37:51+00:00",
+   "market_id": "6990956",
+   "question": "Will the price of Bitcoin be above $62,000 on November 19?",
+   "url": "https://polymarket.com/event/bitcoin-above-on-november-19-2026",
+   "yes_price": 0.8,
+   "cost": 0.0,
+   "screen_score": 4,
+   "screened_out": true
+  },
+  {
+   "at": "2026-11-14T16:37:51+00:00",
+   "market_id": "6507427",
+   "question": "Will Ethereum dip to $1,400 in November?",
+   "url": "https://polymarket.com/event/what-price-will-ethereum-hit-in-november-2026",
+   "yes_price": 0.102,
+   "cost": 0.0,
+   "screen_score": 4,
+   "screened_out": true
+  },
+  {
+   "at": "2026-11-14T16:37:51+00:00",
+   "market_id": "6908111",
+   "question": "Will Rory McIlroy win the 2026 DP World Tour Championship?",
+   "url": "https://polymarket.com/event/dpwt-2026-dp-world-tour-championship-winner",
+   "yes_price": 0.115,
+   "cost": 0.0,
+   "screen_score": 2,
+   "screened_out": true
+  },
+  {
+   "at": "2026-11-14T16:37:51+00:00",
+   "market_id": "4397296",
+   "question": "Will Xun win Worlds 2026 Finals MVP?",
+   "url": "https://polymarket.com/event/worlds-2026-finals-mvp",
+   "yes_price": 0.093,
+   "cost": 0.0,
+   "screen_score": 3,
+   "screened_out": true
+  },
+  {
+   "at": "2026-11-14T16:37:51+00:00",
+   "market_id": "6018064",
+   "question": "Houthis capture Taiz city by November 30?",
+   "url": "https://polymarket.com/event/houthis-capture-taiz-byptptpt-castle",
+   "yes_price": 0.075,
+   "cost": 0.0,
+   "screen_score": 5,
+   "screened_out": true
+  },
+  {
+   "at": "2026-11-14T16:37:51+00:00",
+   "market_id": "5190565",
+   "question": "Next US-Iran senior diplomatic meeting by November 30, 2026?",
+   "url": "https://polymarket.com/event/next-us-iran-senior-diplomatic-meeting-byptptpt",
+   "yes_price": 0.075,
+   "cost": 0.0,
+   "screen_score": 6,
+   "screened_out": true
+  },
+  {
+   "at": "2026-11-14T16:37:51+00:00",
+   "market_id": "6873190",
+   "question": "Will the price of Ethereum be less than $1,800 on November 15?",
+   "url": "https://polymarket.com/event/ethereum-price-on-november-15-2026",
+   "yes_price": 0.3565,
+   "cost": 0.0,
+   "screen_score": 4,
+   "screened_out": true
+  },
+  {
+   "at": "2026-11-14T16:38:48+00:00",
+   "market_id": "6831495",
+   "question": "US x Iran Effective Ceasefire by November 22?",
+   "url": "https://polymarket.com/event/us-x-iran-effective-ceasefire-begins-by-2-week-pause-20261108",
+   "yes_price": 0.545,
+   "cost": 0.4509,
+   "screen_score": 7,
+   "est_prob": 0.53,
+   "confidence": "low",
+   "end_date": "2026-11-22T20:29:00Z",
+   "samples": [
+    0.53,
+    0.54,
+    0.53
+   ],
+   "spread": 0.01,
+   "edge": 0.01,
+   "reasoning": "The search tool hit its usage limit, so I found no news on whether the US is still striking Iran or on any ceasefire talks. To resolve YES, the last qualifying US strike has to happen early enough that a 14-day strike-free window starts by November 22. With no evidence either way, I stay near the market price of 0.545, shaded down slightly for the risk of a strike before then.",
+   "traded": false
+  },
+  {
+   "at": "2026-11-14T16:40:00+00:00",
+   "market_id": "6831496",
+   "question": "US x Iran Effective Ceasefire by November 30?",
+   "url": "https://polymarket.com/event/us-x-iran-effective-ceasefire-begins-by-2-week-pause-20261108",
+   "yes_price": 0.66,
+   "cost": 0.5856,
+   "screen_score": 7,
+   "est_prob": 0.64,
+   "confidence": "low",
+   "end_date": "2026-11-30T20:29:00Z",
+   "samples": [
+    0.63,
+    0.64,
+    0.64
+   ],
+   "spread": 0.01,
+   "edge": 0.01,
+   "reasoning": "I couldn't get current news: the first search failed on a parsing error and the tool limit blocked every search after that. The only thing I confirmed is that a US–Israel war with Iran began on 28 Feb 2026. A price of 0.66 suggests a recent strike or ongoing risk, and a new 14-day quiet period only has to start by 30 Nov, which helps YES. With no concrete evidence the market is wrong, I stay near the price and shade slightly lower because the rules are unclear about whether the period must finish before the market closes.",
+   "traded": false
   }
  ],
  "log": [
@@ -2948,13 +3370,18 @@
   "2026-11-14T00:56:04+00:00  pass 'Will the FAA's nationwide ground stop be lifted by November ' market 0.82 vs mine 0.86 (medium), best edge +2.4%, cost $0.717",
   "2026-11-14T08:58:04+00:00  arbitrage: 108 complete multi-outcome events, 2 gaps, 0 usable",
   "2026-11-14T08:58:04+00:00  cycle 9: scanned 1673 binary markets, 78 pass filters",
-  "2026-11-14T08:58:07+00:00  screened 40 markets for $0.0006; 0 worth a deep look"
+  "2026-11-14T08:58:07+00:00  screened 40 markets for $0.0006; 0 worth a deep look",
+  "2026-11-14T16:37:49+00:00  arbitrage: 116 complete multi-outcome events, 1 gaps, 0 usable",
+  "2026-11-14T16:37:49+00:00  cycle 10: scanned 1420 binary markets, 61 pass filters",
+  "2026-11-14T16:37:51+00:00  screened 40 markets for $0.0006; 2 worth a deep look",
+  "2026-11-14T16:38:48+00:00  pass 'US x Iran Effective Ceasefire by November 22?' market 0.55 vs mine 0.53 (low), best edge +1.0%, cost $0.451",
+  "2026-11-14T16:40:00+00:00  pass 'US x Iran Effective Ceasefire by November 30?' market 0.66 vs mine 0.64 (low), best edge +1.0%, cost $0.586"
  ],
  "profile": "ensemble",
  "daily_spend": {
   "2026-11-12": 2.094754,
   "2026-11-13": 1.9865483,
-  "2026-11-14": 0.7181825000000001
+  "2026-11-14": 1.7552086999999998
  },
  "equity_history": [
   [
@@ -2992,6 +3419,10 @@
   [
    "2026-11-14T08:58:07+00:00",
    45.2005
+  ],
+  [
+   "2026-11-14T16:40:00+00:00",
+   44.1635
   ]
  ]
 }

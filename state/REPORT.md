@@ -1,19 +1,19 @@
-## تقرير الوكلاء اليومي — 2026-11-14 08:58 UTC
+## تقرير الوكلاء اليومي — 2026-11-14 16:40 UTC
 
 | | **ensemble** | **geo** | **single** |
 |---|---|---|---|
 | الحالة | يعمل | يعمل | يعمل |
-| القيمة الإجمالية | $45.20 | $49.32 | $48.68 |
-| الربح/الخسارة | -4.80$ | -0.68$ | -1.32$ |
+| القيمة الإجمالية | $44.16 | $48.91 | $48.23 |
+| الربح/الخسارة | -5.84$ | -1.09$ | -1.77$ |
 | صفقات مفتوحة (منها مراجحة) | 0 (0) | 0 (0) | 0 (0) |
 | صفقات جديدة آخر 24 ساعة | 0 | 0 | 0 |
 | مغلقة / رابحة | 0 / 0 | 0 / 0 | 0 / 0 |
-| تكلفة Claude اليوم | $0.72 | $0.14 | $0.31 |
-| تكلفة Claude الإجمالية | $4.80 | $0.68 | $1.32 |
-| تحليلات عميقة | 9 | 4 | 7 |
-| متوسط تكلفة التحليل العميق | $0.53 | $0.17 | $0.19 |
-| معدل الإنفاق اليومي (آخر 3 أيام) | $1.60 | $0.23 | $0.44 |
-| أيام متبقية بهذا المعدل | 28 | 218 | 111 |
+| تكلفة Claude اليوم | $1.76 | $0.55 | $0.76 |
+| تكلفة Claude الإجمالية | $5.84 | $1.09 | $1.77 |
+| تحليلات عميقة | 11 | 6 | 9 |
+| متوسط تكلفة التحليل العميق | $0.53 | $0.18 | $0.20 |
+| معدل الإنفاق اليومي (آخر 3 أيام) | $1.95 | $0.36 | $0.59 |
+| أيام متبقية بهذا المعدل | 23 | 135 | 82 |
 
 ### دقة التوقعات (Brier، الأقل أفضل)
 - **ensemble** (2 سوقًا محسومًا): السوق 0.1649 · عينة واحدة 0.1812 · الوسيط 0.1858
@@ -27,7 +27,5 @@
 ### آخر الأخطاء
 - `geo`:  screening failed: AuthenticationError: Error code: 401 - {'type': 'error', 'error': {'type': 'authentication_error', 'message': 'invalid x-api-key'}, 'request_id': 'req_011CgxTjDT6vaYcoo1sBJvyr'}
 - `geo`:  the Anthropic API rejected ANTHROPIC_API_KEY: check the secret holds the full sk-ant-api03-... key, with no spaces, and that the key is active and has credit
-- `single`:  screening failed: AuthenticationError: Error code: 401 - {'type': 'error', 'error': {'type': 'authentication_error', 'message': 'invalid x-api-key'}, 'request_id': 'req_011CgxTiupTQAkNRer5V5dhY'}
-- `single`:  the Anthropic API rejected ANTHROPIC_API_KEY: check the secret holds the full sk-ant-api03-... key, with no spaces, and that the key is active and has credit
 
 أموال افتراضية فقط. اللوحات التفصيلية: ملفات `state/*.html` في فرع `agent-state`.
