@@ -111,9 +111,19 @@ def evaluate_forecasts(s, limit=20):
 def candidates(s, markets):
     held = {p["market_id"] for p in s["positions"] if "market_id" in p}
     held |= {l["market_id"] for p in s["positions"] for l in p.get("legs", [])}
-    cutoff = datetime.now(timezone.utc) - timedelta(hours=config.REANALYZE_AFTER_HOURS)
-    recent = {a["market_id"] for a in s["analyses"]
-              if datetime.fromisoformat(a["at"]) > cutoff}
+    now = datetime.now(timezone.utc)
+    screen_cutoff = now - timedelta(hours=config.REANALYZE_AFTER_HOURS)
+    deep_cutoff = now - timedelta(days=config.REANALYZE_MAX_DAYS)
+    # screened-out markets: skip for a day. Deep-analysed markets: skip until the price
+    # moves REANALYZE_MIN_MOVE from where it was at the last analysis (or the memory expires).
+    recent, last_deep_price = set(), {}
+    for a in s["analyses"]:
+        at = datetime.fromisoformat(a["at"])
+        if a.get("screened_out"):
+            if at > screen_cutoff:
+                recent.add(a["market_id"])
+        elif at > deep_cutoff:
+            last_deep_price[a["market_id"]] = a["yes_price"]
     lo, hi = config.PRICE_RANGE
     inc, exc = set(config.INCLUDE_TAGS), set(config.EXCLUDE_TAGS)
     out = []
@@ -122,6 +132,9 @@ def candidates(s, markets):
         if (inc and not tags & inc) or tags & exc:
             continue
         d = polymarket.days_to_end(m)
+        last = last_deep_price.get(m["id"])
+        if last is not None and abs(m["yes_price"] - last) < config.REANALYZE_MIN_MOVE:
+            continue
         if (m["id"] in held or m["id"] in recent or d is None
                 or not (config.MIN_DAYS_TO_END <= d <= config.MAX_DAYS_TO_END)
                 or not (lo <= m["yes_price"] <= hi)

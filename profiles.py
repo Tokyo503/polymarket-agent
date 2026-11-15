@@ -10,8 +10,10 @@ PROFILES = {
         "ENSEMBLE_SAMPLES": 1,
     },
     "ensemble": {
-        "about": "وسيط 3 تحليلات مستقلة لكل سوق",
+        "about": "وسيط 3 تحليلات مستقلة لكل سوق (مقلَّص: سوق واحد لكل دورة وحد 1.50$ يوميًا)",
         "ENSEMBLE_SAMPLES": 3,
+        "ANALYZE_PER_CYCLE": 1,
+        "MAX_API_SPEND_PER_DAY": 1.50,
     },
     "geo": {
         "about": "الجيوسياسة فقط: أسواق بلا رسوم، تحليل واحد لكل سوق",
@@ -19,11 +21,16 @@ PROFILES = {
         "INCLUDE_TAGS": ["geopolitics"],
         "EXCLUDE_TAGS": [],
     },
+    "blind": {
+        "about": "أعمى: يقدّر الاحتمال دون أن يرى سعر السوق، تحليل واحد لكل سوق",
+        "ENSEMBLE_SAMPLES": 1,
+        "BLIND": True,
+    },
 }
 
 # Applies to every profile unless the profile sets its own value.
 COMMON = {
-    "MAX_API_SPEND_PER_DAY": 3.00,   # 3 agents x $3 = at most $9/day in total
+    "MAX_API_SPEND_PER_DAY": 3.00,   # single, geo, blind $3 each + ensemble $1.50 = at most $10.50/day
 }
 
 

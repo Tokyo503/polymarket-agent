@@ -46,6 +46,21 @@ def cost_of(usage):
     return c + searches * config.PRICE_PER_WEB_SEARCH, searches
 
 
+# Blind mode: Claude never sees the market price, so it cannot anchor on it.
+SYSTEM_BLIND = """You are a calibrated forecaster working for a small trading agent that pays for every
+one of your calls out of its own balance. If its balance hits zero it is shut down, so
+overconfidence kills it.
+
+For the question you are given:
+1. Search the web for the latest relevant news, data, polls, base rates or official statements.
+   Do not look up prediction-market or betting prices for this question: form your own view.
+2. Estimate the probability that it resolves YES, following its exact resolution rules.
+3. Start from a base rate for this kind of event, then adjust for the specific evidence.
+
+Finish with one JSON object on its own, and nothing after it:
+{"probability": <0..1>, "confidence": "low"|"medium"|"high", "reasoning": "<2-4 sentences citing the key evidence>"}"""
+
+
 SCREEN_SYSTEM = """You triage prediction markets for a trading agent that pays for every deep analysis.
 Score each market 0-10 for how likely careful web research could reveal that its price is wrong by
 more than 8 percentage points. Score high when: the outcome depends on checkable facts, schedules,
@@ -118,16 +133,18 @@ class ClaudeBrain:
 
     def _estimate_once(self, m):
         now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
-        prompt = (f"Current time: {now}\n\nMarket: {m['question']}\nCloses: {m['end_date']}\n"
-                  f"Current YES price: {m['yes_price']:.3f} (bid {m['best_bid']}, ask {m['best_ask']})\n\n"
-                  f"Resolution rules:\n{m['description']}")
+        blind = getattr(config, "BLIND", False)
+        price_line = ("" if blind else
+                      f"Current YES price: {m['yes_price']:.3f} (bid {m['best_bid']}, ask {m['best_ask']})\n")
+        prompt = (f"Current time: {now}\n\nQuestion: {m['question']}\nCloses: {m['end_date']}\n"
+                  f"{price_line}\nResolution rules:\n{m['description']}")
         messages = [{"role": "user", "content": prompt}]
         total_cost, total_searches, text = 0.0, 0, ""
         for _ in range(4):  # resume on pause_turn
             resp = self.client.beta.messages.create(
                 model=config.MODEL,
                 max_tokens=16000,
-                system=SYSTEM,
+                system=SYSTEM_BLIND if blind else SYSTEM,
                 messages=messages,
                 tools=[{"type": "web_search_20260209", "name": "web_search",
                         "max_uses": config.WEB_SEARCH_MAX_USES}],

@@ -14,7 +14,9 @@ MAX_DAYS_TO_END = 45
 PRICE_RANGE = (0.05, 0.95)       # skip near-certain markets
 ANALYZE_PER_CYCLE = 2            # markets sent to the deep (expensive) analysis per cycle
 SCREEN_BATCH = 40                # candidates the cheap model ranks per cycle before deep analysis
-REANALYZE_AFTER_HOURS = 24
+REANALYZE_AFTER_HOURS = 24       # markets the screener rejected come back after a day
+REANALYZE_MIN_MOVE = 0.05        # a deep-analysed market is analysed again only after the price moves 5pt
+REANALYZE_MAX_DAYS = 14          # ...or after two weeks
 
 # --- Market focus (Polymarket tag slugs, e.g. politics, economy, geopolitics, crypto, tech, sports) ---
 INCLUDE_TAGS = []                # empty = every category; override with --focus politics,economy
@@ -52,3 +54,6 @@ ARB_MIN_DEPTH_BASKETS = 1        # top-of-book must cover at least this many bas
 
 # --- Ensemble forecasting (NeurIPS 2024, Halawi et al.: median of several samples is better calibrated) ---
 ENSEMBLE_SAMPLES = 3             # deep-analysis samples per market; median is used. 1 = single call
+
+# --- Blind forecasting: Claude does not see the market price (set per profile) ---
+BLIND = False
