@@ -28,6 +28,10 @@ PROFILES = {
     },
 }
 
+# Agents the workflow runs. The others keep their saved state as history.
+ACTIVE = ["single", "blind"]
+RETIRED_ON = {"ensemble": "2026-11-15", "geo": "2026-11-15"}
+
 # Applies to every profile unless the profile sets its own value.
 COMMON = {
     "MAX_API_SPEND_PER_DAY": 3.00,   # single, geo, blind $3 each + ensemble $1.50 = at most $10.50/day

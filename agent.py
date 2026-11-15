@@ -230,6 +230,9 @@ def cycle(s, brain):
         scores, cost = brain.screen(batch)
     except Exception as e:
         log(s, f"screening failed: {type(e).__name__}: {e}")
+        if "credit balance" in str(e):
+            log(s, "the Anthropic account is out of credit: top up at console.anthropic.com/settings/billing "
+                   "(arbitrage and position tracking keep running meanwhile)")
         if type(e).__name__ == "AuthenticationError":
             log(s, "the Anthropic API rejected ANTHROPIC_API_KEY: check the secret holds the full "
                    "sk-ant-api03-... key, with no spaces, and that the key is active and has credit")

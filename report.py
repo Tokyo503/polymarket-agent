@@ -53,8 +53,12 @@ def build():
             states[os.path.basename(path).split(".")[0]] = json.load(f)
     if not states:
         return "No agent state yet."
+    retired = {n: s for n, s in states.items() if n not in profiles.ACTIVE}
+    states = {n: s for n, s in states.items() if n in profiles.ACTIVE or n not in profiles.PROFILES}
     st = {n: stats(s) for n, s in states.items()}
     names = list(st)
+    if not names:
+        return "No active agent state yet."
     now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     L = [f"## تقرير الوكلاء اليومي — {now}", ""]
     alive = {"alive": "يعمل", "dead": "أطفأ نفسه"}
@@ -97,6 +101,14 @@ def build():
         L.append("### آخر الأخطاء")
         for n, e in errs[-4:]:
             L.append(f"- `{n}`: {e[26:][:220]}")
+    if retired:
+        L.append("")
+        L.append("### وكلاء متوقفون (النتيجة النهائية)")
+        for n, s in retired.items():
+            x = stats(s)
+            L.append(f"- **{n}** (أُوقف {profiles.RETIRED_ON.get(n, '')}): {money(x['equity'])} "
+                     f"({x['pnl']:+.2f}$)، {x['deep']} تحليلًا، {x['closed'] + x['open']} صفقات، "
+                     f"تكلفة Claude {money(x['api_total'])}")
     L.append("")
     L.append("أموال افتراضية فقط. اللوحات التفصيلية: ملفات `state/*.html` في فرع `agent-state`.")
     return "\n".join(L)

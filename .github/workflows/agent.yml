@@ -1,6 +1,6 @@
 name: agent-cycle
 
-# Hourly schedule: one cycle for each agent in profiles.py (single, ensemble, geo).
+# Hourly schedule: one cycle for each active agent in profiles.py (profiles.ACTIVE).
 # GitHub delays and drops scheduled runs under load (about 3-4 of 12 two-hourly runs a day
 # actually ran), so the schedule is hourly; each agent's daily cap keeps the Claude cost bounded.
 # State and dashboards live on the `agent-state` branch. The first run after 18:00 UTC
@@ -52,7 +52,7 @@ jobs:
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: |
-          for p in $(python -c "import profiles; print(' '.join(profiles.PROFILES))"); do
+          for p in $(python -c "import profiles; print(' '.join(profiles.ACTIVE))"); do
             echo "::group::agent $p"
             python agent.py --profile "$p" || echo "::warning::agent $p failed"
             echo "::endgroup::"
