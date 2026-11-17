@@ -4,7 +4,7 @@
  "status": "alive",
  "api_cost_total": 2.4925182,
  "searches_total": 39,
- "cycles": 21,
+ "cycles": 22,
  "positions": [
   {
    "kind": "arb",
@@ -58,7 +58,7 @@
    "end_date": null,
    "opened_at": "2026-11-17T04:37:42+00:00",
    "reasoning": "Sum-of-prices arbitrage: 7 legs cost 0.9532 incl. 0.0132 fees, pay 1 at resolution (+4.91%, 55.0 days).",
-   "mark": 0.901
+   "mark": 0.9575
   }
  ],
  "closed": [],
@@ -1708,7 +1708,8 @@
    "spread": 0.0,
    "edge": 0.0,
    "reasoning": "Every web search failed because the tool hit its usage limit, so I have no recent news on US-Iran strikes or ceasefire talks. The market price of 0.365 is the best information available. With no concrete evidence to move away from it, I am staying close to it.",
-   "traded": false
+   "traded": false,
+   "outcome": 0
   },
   {
    "at": "2026-11-13T19:41:48+00:00",
@@ -4271,7 +4272,11 @@
   "2026-11-17T14:35:06+00:00  arbitrage: 128 complete multi-outcome events, 0 gaps, 0 usable",
   "2026-11-17T14:35:11+00:00  cycle 21: scanned 1702 binary markets, 257 pass filters",
   "2026-11-17T14:35:12+00:00  screening failed: BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011Ch8fe3SeSnieyqmDb9mo1'}",
-  "2026-11-17T14:35:12+00:00  the Anthropic account is out of credit: top up at console.anthropic.com/settings/billing (arbitrage and position tracking keep running meanwhile)"
+  "2026-11-17T14:35:12+00:00  the Anthropic account is out of credit: top up at console.anthropic.com/settings/billing (arbitrage and position tracking keep running meanwhile)",
+  "2026-11-17T22:57:36+00:00  arbitrage: 117 complete multi-outcome events, 1 gaps, 0 usable",
+  "2026-11-17T22:57:42+00:00  cycle 22: scanned 1613 binary markets, 260 pass filters",
+  "2026-11-17T22:57:42+00:00  screening failed: BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011Ch9KxYmBSPZHJnvjf3Xpx'}",
+  "2026-11-17T22:57:42+00:00  the Anthropic account is out of credit: top up at console.anthropic.com/settings/billing (arbitrage and position tracking keep running meanwhile)"
  ],
  "profile": "single",
  "daily_spend": {
@@ -4364,6 +4369,10 @@
   [
    "2026-11-17T14:35:12+00:00",
    47.2099
+  ],
+  [
+   "2026-11-17T22:57:42+00:00",
+   47.532
   ]
  ]
 }
