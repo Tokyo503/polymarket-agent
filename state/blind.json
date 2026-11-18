@@ -4,7 +4,7 @@
  "status": "alive",
  "api_cost_total": 0.0,
  "searches_total": 0,
- "cycles": 12,
+ "cycles": 13,
  "positions": [
   {
    "kind": "arb",
@@ -58,7 +58,7 @@
    "end_date": null,
    "opened_at": "2026-11-17T04:37:47+00:00",
    "reasoning": "Sum-of-prices arbitrage: 7 legs cost 0.9532 incl. 0.0132 fees, pay 1 at resolution (+4.91%, 55.0 days).",
-   "mark": 0.961
+   "mark": 1.0085
   }
  ],
  "closed": [],
@@ -111,7 +111,11 @@
   "2026-11-18T14:11:32+00:00  arbitrage: 140 complete multi-outcome events, 0 gaps, 0 usable",
   "2026-11-18T14:11:32+00:00  cycle 12: scanned 1704 binary markets, 269 pass filters",
   "2026-11-18T14:11:32+00:00  screening failed: BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChAXeLYs9pj5YqE18ZM9E'}",
-  "2026-11-18T14:11:32+00:00  the Anthropic account is out of credit: top up at console.anthropic.com/settings/billing (arbitrage and position tracking keep running meanwhile)"
+  "2026-11-18T14:11:32+00:00  the Anthropic account is out of credit: top up at console.anthropic.com/settings/billing (arbitrage and position tracking keep running meanwhile)",
+  "2026-11-18T22:04:32+00:00  arbitrage: 130 complete multi-outcome events, 0 gaps, 0 usable",
+  "2026-11-18T22:04:32+00:00  cycle 13: scanned 1593 binary markets, 252 pass filters",
+  "2026-11-18T22:04:33+00:00  screening failed: BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011ChB9iNffYv2fQo78Nky4n'}",
+  "2026-11-18T22:04:33+00:00  the Anthropic account is out of credit: top up at console.anthropic.com/settings/billing (arbitrage and position tracking keep running meanwhile)"
  ],
  "profile": "blind",
  "daily_spend": {},
@@ -163,6 +167,10 @@
   [
    "2026-11-18T14:11:32+00:00",
    50.0445
+  ],
+  [
+   "2026-11-18T22:04:33+00:00",
+   50.3152
   ]
  ]
 }
