@@ -1,35 +1,30 @@
-## تقرير الوكلاء اليومي — 2026-11-19 03:38 UTC
+## تقرير الوكلاء اليومي — 2026-11-19 09:28 UTC
 
-| | **blind** | **single** |
-|---|---|---|
-| الحالة | يعمل | يعمل |
-| القيمة الإجمالية | $50.26 | $47.77 |
-| الربح/الخسارة | +0.26$ | -2.23$ |
-| صفقات مفتوحة (منها مراجحة) | 1 (1) | 1 (1) |
-| صفقات جديدة آخر 24 ساعة | 0 | 0 |
-| مغلقة / رابحة | 0 / 0 | 0 / 0 |
-| تكلفة Claude اليوم | $0.00 | $0.00 |
-| تكلفة Claude الإجمالية | $0.00 | $2.49 |
-| تحليلات عميقة | 0 | 13 |
-| متوسط تكلفة التحليل العميق | — | $0.19 |
-| معدل الإنفاق اليومي (آخر 3 أيام) | $0.00 | $0.70 |
-| أيام متبقية بهذا المعدل | — | 60 |
+| | **arb** |
+|---|---|
+| الحالة | يعمل |
+| القيمة الإجمالية | $50.00 |
+| الربح/الخسارة | +0.00$ |
+| صفقات مفتوحة (منها مراجحة) | 0 (0) |
+| صفقات جديدة آخر 24 ساعة | 0 |
+| مغلقة / رابحة | 0 / 0 |
+| تكلفة Claude اليوم | $0.00 |
+| تكلفة Claude الإجمالية | $0.00 |
+| تحليلات عميقة | 0 |
+| متوسط تكلفة التحليل العميق | — |
+| معدل الإنفاق اليومي (آخر 3 أيام) | $0.00 |
+| أيام متبقية بهذا المعدل | — |
 
 ### دقة التوقعات (Brier، الأقل أفضل)
-- **single** (4 سوقًا محسومًا): السوق 0.1234 · عينة واحدة 0.1330 · الوسيط 0.1330
+- لم يُحسم بعد أي سوق حلله الوكلاء.
 
 ### الإعدادات
-- **blind**: أعمى: يقدّر الاحتمال دون أن يرى سعر السوق، تحليل واحد لكل سوق
-- **single**: تحليل واحد من Claude لكل سوق (الأرخص)
+- **arb**: مجاني بالكامل: صيد المراجحة فقط، بدون Claude
 
-### آخر الأخطاء
-- `blind`:  screening failed: BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to u
-- `blind`:  screening failed: BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to u
-- `single`:  screening failed: BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to u
-- `single`:  screening failed: BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to u
-
-### وكلاء متوقفون (النتيجة النهائية)
+### وكلاء متوقفون (يكملون تسوية صفقاتهم المفتوحة فقط)
+- **blind** (أُوقف 2026-11-19): $50.57 (+0.57$)، 0 تحليلًا، 1 صفقات، تكلفة Claude $0.00
 - **ensemble** (أُوقف 2026-11-15): $42.82 (-7.18$)، 14 تحليلًا، 0 صفقات، تكلفة Claude $7.18
 - **geo** (أُوقف 2026-11-15): $48.61 (-1.39$)، 8 تحليلًا، 0 صفقات، تكلفة Claude $1.39
+- **single** (أُوقف 2026-11-19): $48.08 (-1.92$)، 13 تحليلًا، 1 صفقات، تكلفة Claude $2.49
 
 أموال افتراضية فقط. اللوحات التفصيلية: ملفات `state/*.html` في فرع `agent-state`.
