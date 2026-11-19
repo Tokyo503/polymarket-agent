@@ -71,7 +71,11 @@ def run_arbitrage(s):
         log(s, f"arbitrage scan failed: {type(e).__name__}: {e}")
         return
     held = {p.get("event_id") for p in s["positions"]}
+    def annualized(o):
+        return (1 + o["profit_pct"]) ** (365 / max(o["days_to_end"], 1)) - 1
+
     usable = [o for o in opps if o["days_to_end"] <= config.ARB_MAX_DAYS and o["event_id"] not in held
+              and annualized(o) >= config.ARB_MIN_ANNUALIZED
               and o.get("max_baskets_top_of_book", 0) >= config.ARB_MIN_DEPTH_BASKETS]
     log(s, f"arbitrage: {st['eligible']} complete multi-outcome events, {len(opps)} gaps, {len(usable)} usable")
     for o in usable:
@@ -288,6 +292,8 @@ def main():
     ap.add_argument("--focus", help="only these Polymarket tags, comma separated, e.g. politics,economy")
     ap.add_argument("--exclude", help="skip these tags, comma separated (replaces the default)")
     ap.add_argument("--profile", help="run one of the agents in profiles.py (own state file and settings)")
+    ap.add_argument("--settle-only", action="store_true",
+                    help="only settle and re-price open positions (for retired agents)")
     ap.add_argument("--free", action="store_true",
                     help="no Claude calls: arbitrage and position tracking only (automatic without ANTHROPIC_API_KEY)")
     args = ap.parse_args()
@@ -307,7 +313,7 @@ def main():
             config.DASHBOARD_FILE = config.DASHBOARD_FILE.replace(".html", ".mock.html")
         else:
             config.STATE_FILE, config.DASHBOARD_FILE = "state.mock.json", "dashboard.mock.html"
-    elif args.free or not os.environ.get("ANTHROPIC_API_KEY"):
+    elif args.free or getattr(config, "FREE", False) or not os.environ.get("ANTHROPIC_API_KEY"):
         brain = None
         print("free mode: no ANTHROPIC_API_KEY (or --free), so arbitrage and position tracking only")
     else:
@@ -320,7 +326,10 @@ def main():
             print("Agent is shut down. Delete state.json to start a new life.")
             return
         try:
-            cycle(s, brain)
+            if args.settle_only:
+                settle_and_mark(s)
+            else:
+                cycle(s, brain)
         finally:
             s.setdefault("equity_history", []).append([ledger.now(), round(ledger.equity(s), 4)])
             s["equity_history"] = s["equity_history"][-2000:]

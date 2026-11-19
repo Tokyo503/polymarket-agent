@@ -57,6 +57,12 @@ jobs:
             python agent.py --profile "$p" || echo "::warning::agent $p failed"
             echo "::endgroup::"
           done
+          # retired agents still settle the positions they hold
+          for p in $(python -c "import profiles; print(' '.join(profiles.RETIRED_ON))"); do
+            if [ -f "state/$p.json" ] && python -c "import json,sys; sys.exit(0 if json.load(open('state/$p.json'))['positions'] else 1)"; then
+              python agent.py --profile "$p" --settle-only || echo "::warning::settling $p failed"
+            fi
+          done
           python report.py > state/REPORT.md
           cat state/REPORT.md >> "$GITHUB_STEP_SUMMARY"
 

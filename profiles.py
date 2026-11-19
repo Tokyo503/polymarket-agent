@@ -26,11 +26,15 @@ PROFILES = {
         "ENSEMBLE_SAMPLES": 1,
         "BLIND": True,
     },
+    "arb": {
+        "about": "مجاني بالكامل: صيد المراجحة فقط، بدون Claude",
+        "FREE": True,
+    },
 }
 
 # Agents the workflow runs. The others keep their saved state as history.
-ACTIVE = ["single", "blind"]
-RETIRED_ON = {"ensemble": "2026-11-15", "geo": "2026-11-15"}
+ACTIVE = ["arb"]
+RETIRED_ON = {"ensemble": "2026-11-15", "geo": "2026-11-15", "single": "2026-11-19", "blind": "2026-11-19"}
 
 # Applies to every profile unless the profile sets its own value.
 COMMON = {

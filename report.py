@@ -103,7 +103,7 @@ def build():
             L.append(f"- `{n}`: {e[26:][:220]}")
     if retired:
         L.append("")
-        L.append("### وكلاء متوقفون (النتيجة النهائية)")
+        L.append("### وكلاء متوقفون (يكملون تسوية صفقاتهم المفتوحة فقط)")
         for n, s in retired.items():
             x = stats(s)
             L.append(f"- **{n}** (أُوقف {profiles.RETIRED_ON.get(n, '')}): {money(x['equity'])} "

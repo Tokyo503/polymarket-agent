@@ -7,7 +7,7 @@ If the all-in cost is below the payout, the basket locks in a profit at resoluti
 (barring disputes or rule surprises - which is why baskets are size-capped).
 """
 import json
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 import requests
 
@@ -44,17 +44,40 @@ def fetch_events(max_events=None):
     return _cached(f"events_{max_events}", lambda: _fetch_events(max_events))
 
 
+def _get_events(params):
+    r = requests.get(EVENTS, params={"limit": 100, "active": "true", "closed": "false", **params}, timeout=30)
+    r.raise_for_status()
+    return r.json()
+
+
 def _fetch_events(max_events):
-    out = []
-    for offset in range(0, max_events, 100):
-        r = requests.get(EVENTS, params={"limit": 100, "offset": offset, "active": "true", "closed": "false",
-                                         "order": "volume24hr", "ascending": "false"}, timeout=30)
-        r.raise_for_status()
-        page = r.json()
-        out += page
+    """Union of (a) the biggest events by 24h volume and (b) every event resolving within
+    ARB_MAX_DAYS, paged by end date (the API rejects offsets past ~2000)."""
+    by_id = {}
+    for offset in range(0, 2000, 100):                      # (a)
+        page = _get_events({"offset": offset, "order": "volume24hr", "ascending": "false"})
+        by_id.update((str(e["id"]), e) for e in page)
         if len(page) < 100:
             break
-    return out
+    now = datetime.now(timezone.utc)                       # (b)
+    end_max = (now + timedelta(days=config.ARB_MAX_DAYS)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    cursor, seen = now - timedelta(days=1), set()
+    for _ in range(max(1, max_events // 100)):
+        page = _get_events({"order": "endDate", "ascending": "true", "end_date_max": end_max,
+                            "end_date_min": cursor.strftime("%Y-%m-%dT%H:%M:%SZ"),
+                            "exclude_tag_id": config.ARB_EXCLUDE_TAG_IDS})
+        if not page:
+            break
+        new = [e for e in page if str(e["id"]) not in seen]
+        if not new:  # more than 100 events share this end date: step past it
+            cursor += timedelta(minutes=10)
+            continue
+        seen |= {str(e["id"]) for e in new}
+        by_id.update((str(e["id"]), e) for e in new)
+        if len(page) < 100:
+            break
+        cursor = max(datetime.fromisoformat(e["endDate"].replace("Z", "+00:00")) for e in new if e.get("endDate"))
+    return list(by_id.values())
 
 
 def eligible(e):

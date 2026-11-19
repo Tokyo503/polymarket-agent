@@ -46,9 +46,12 @@ DASHBOARD_FILE = "dashboard.html"
 
 # --- Sum-of-prices arbitrage (negRisk events) ---
 ARB_ENABLED = True
-ARB_SCAN_EVENTS = 1000
+ARB_SCAN_EVENTS = 8000          # cap; in practice every event resolving within ARB_MAX_DAYS
 ARB_MIN_PROFIT_PCT = 0.01        # after fees
-ARB_MAX_DAYS = 60                # capital is locked until resolution
+ARB_MAX_DAYS = 90                # capital is locked until resolution
+ARB_EXCLUDE_TAG_IDS = [100639, 102127]  # single sports games and crypto up-or-down: floods of short
+                                 # binary markets that crowd out the multi-outcome events
+ARB_MIN_ANNUALIZED = 0.15        # and the lock must pay at least 15% a year (e.g. 1% needs <= 24 days)
 ARB_MAX_PCT = 0.20               # max share of equity per basket (resolution/dispute risk)
 ARB_MIN_DEPTH_BASKETS = 1        # top-of-book must cover at least this many baskets
 
