@@ -4,13 +4,14 @@
  "status": "alive",
  "api_cost_total": 0.0,
  "searches_total": 0,
- "cycles": 2,
+ "cycles": 3,
  "positions": [],
  "closed": [],
  "analyses": [],
  "log": [
   "2026-11-19T09:28:56+00:00  arbitrage: 364 complete multi-outcome events, 2 gaps, 0 usable",
-  "2026-11-19T09:38:59+00:00  arbitrage: 685 multi-outcome events + 246 ladders (4325 pairs), 4 gaps >= 0%, 0 usable"
+  "2026-11-19T09:38:59+00:00  arbitrage: 685 multi-outcome events + 246 ladders (4325 pairs), 4 gaps >= 0%, 0 usable",
+  "2026-11-19T09:39:55+00:00  arbitrage: 683 multi-outcome events + 242 ladders (4244 pairs), 4 gaps >= 0%, 0 usable"
  ],
  "profile": "arb",
  "equity_history": [
@@ -20,6 +21,10 @@
   ],
   [
    "2026-11-19T09:38:59+00:00",
+   50.0
+  ],
+  [
+   "2026-11-19T09:39:55+00:00",
    50.0
   ]
  ]
