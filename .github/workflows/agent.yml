@@ -1,15 +1,14 @@
 name: agent-cycle
 
 # One cycle for each active agent in profiles.py (profiles.ACTIVE).
-# GitHub delays and drops scheduled runs under load (only 3-6 of 24 hourly runs a day ran), so
-# the main clock is an external free cron service (cron-job.org) calling workflow_dispatch every
-# 30 minutes - see README. The schedule below is only a fallback every 3 hours.
+# Hourly schedule. GitHub delays and drops scheduled runs under load (only 3-6 of 24 a day ran);
+# an external trigger (README, optional) can make it regular.
 # State and dashboards live on the `agent-state` branch. The first run after 18:00 UTC
 # (21:00 Riyadh) that finds no report from the last 20 hours posts the comparison report to the "Agent daily report" issue, mentioning the repo owner.
 # Without an ANTHROPIC_API_KEY secret the agents run in free mode (arbitrage + tracking).
 on:
   schedule:
-    - cron: "17 */3 * * *"
+    - cron: "17 * * * *"
   workflow_dispatch:
     inputs:
       post_report:

@@ -63,7 +63,8 @@ python agent.py --free                            # بدون Claude: مراجح�
 `.github/workflows/agent.yml` يشغّل الوكيل ويحفظ ملفات `state/` في فرع `agent-state`، وينشر التقرير اليومي في Issue
 بعنوان "Agent daily report" (أول تشغيل بعد 21:00 بتوقيت الرياض).
 
-جداول GitHub المجانية تُسقط معظم التشغيلات، لذلك الساعة الأساسية خدمة مجانية خارجية، والجدول الداخلي احتياطي كل 3 ساعات:
+الجدول الحالي كل ساعة، لكن جداول GitHub المجانية تُسقط كثيرًا منها (تصل عادةً 4–8 تشغيلات يوميًا).
+**اختياري** لتشغيل منتظم كل 30 دقيقة: خدمة مجانية خارجية تستدعي GitHub (عندها غيّر الجدول الداخلي إلى كل 3 ساعات):
 1. أنشئ token من https://github.com/settings/personal-access-tokens/new
    - Repository access: Only select repositories ← `polymarket-agent`
    - Permissions ← Actions: **Read and write**
@@ -73,7 +74,7 @@ python agent.py --free                            # بدون Claude: مراجح�
    - Headers: `Authorization: Bearer <التوكن>` و`Accept: application/vnd.github+json`
    - Body: `{"ref":"main"}`
    - النجاح يعني استجابة 204.
-- **الدقائق:** نحو 56 تشغيلًا يوميًا × دقيقة ≈ 1,700 دقيقة شهريًا من أصل 2,000 مجانية.
+- **الدقائق:** مع المشغّل الخارجي نحو 56 تشغيلًا يوميًا × دقيقة ≈ 1,700 دقيقة شهريًا من أصل 2,000 مجانية.
 - **الإيقاف:** أوقف المهمة في cron-job.org، ومن Actions ← agent-cycle ← Disable workflow.
 
 ## التجارب
