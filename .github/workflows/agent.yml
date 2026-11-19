@@ -31,6 +31,7 @@ jobs:
     timeout-minutes: 30
     env:
       SCAN_CACHE_DIR: /tmp/scan-cache
+      ARB_UNIVERSE_FILE: /tmp/universe/universe.json
     steps:
       - uses: actions/checkout@v4
 
@@ -56,7 +57,7 @@ jobs:
       # The arbitrage universe (3+ MB, rebuilt daily) lives in the Actions cache, not in git.
       - uses: actions/cache@v4
         with:
-          path: state/cache/universe.json
+          path: /tmp/universe/universe.json
           key: universe-${{ steps.day.outputs.day }}
           restore-keys: universe-
 
@@ -82,7 +83,7 @@ jobs:
         if: always()
         run: |
           [ -d state ] || exit 0
-          rm -rf /tmp/out && cp -r state /tmp/out && rm -f /tmp/out/cache/universe.json
+          rm -rf /tmp/out && cp -r state /tmp/out
           git config user.name "agent-bot"
           git config user.email "agent-bot@users.noreply.github.com"
           if git fetch --depth 1 origin agent-state 2>/dev/null; then

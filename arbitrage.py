@@ -89,7 +89,7 @@ def _fetch_events(max_events):
     return list(by_id.values())
 
 
-UNIVERSE_FILE = os.path.join("state", "cache", "universe.json")
+UNIVERSE_FILE = os.environ.get("ARB_UNIVERSE_FILE") or os.path.join("state", "cache", "universe.json")
 MONTHS = "January|February|March|April|May|June|July|August|September|October|November|December"
 DATE_RE = re.compile(rf"\b({MONTHS})\s+\d{{1,2}}(?:,\s*\d{{4}})?", re.I)
 NUM_RE = re.compile(r"[$€£]?\d[\d,]*(?:\.\d+)?\s?(?:[kmbt](?![a-z])|%)?", re.I)
