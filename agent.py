@@ -14,6 +14,7 @@ import arbitrage
 import config
 import dashboard
 import ledger
+import opportunity_log
 import polymarket
 from ledger import log
 
@@ -66,18 +67,32 @@ def run_arbitrage(s):
     if not config.ARB_ENABLED:
         return
     try:
-        opps, st = arbitrage.scan()
+        opps, st = arbitrage.scan(min_profit_pct=0.0)
     except Exception as e:
         log(s, f"arbitrage scan failed: {type(e).__name__}: {e}")
         return
-    held = {p.get("event_id") for p in s["positions"]}
+
     def annualized(o):
         return (1 + o["profit_pct"]) ** (365 / max(o["days_to_end"], 1)) - 1
 
-    usable = [o for o in opps if o["days_to_end"] <= config.ARB_MAX_DAYS and o["event_id"] not in held
+    held = {p.get("arb_key") or p.get("event_id") for p in s["positions"]}
+    held_markets = {l["market_id"] for p in s["positions"] for l in p.get("legs", [])}
+    usable, suspicious = [], []
+    for o in opps:
+        if o["profit_pct"] > config.ARB_MAX_PROFIT_PCT:
+            suspicious.append(o)
+        elif (o["profit_pct"] >= config.ARB_MIN_PROFIT_PCT and 0 < o["days_to_end"] <= config.ARB_MAX_DAYS
               and annualized(o) >= config.ARB_MIN_ANNUALIZED
-              and o.get("max_baskets_top_of_book", 0) >= config.ARB_MIN_DEPTH_BASKETS]
-    log(s, f"arbitrage: {st['eligible']} complete multi-outcome events, {len(opps)} gaps, {len(usable)} usable")
+              and o["max_baskets_top_of_book"] >= config.ARB_MIN_DEPTH_BASKETS
+              and o["key"] not in held and o["event_id"] not in held
+              and not held_markets & {l["market_id"] for l in o["legs"]}):
+            usable.append(o)
+    opportunity_log.record(opps, {o["key"] for o in usable})
+    log(s, f"arbitrage: {st['negrisk']} multi-outcome events + {st['ladders']} ladders "
+           f"({st['ladder_pairs']} pairs), {len(opps)} gaps >= 0%, {len(usable)} usable")
+    for o in suspicious[:3]:
+        log(s, f"SUSPICIOUS gap {o['profit_pct']:+.1%} on '{o['event'][:50]}' ({o['kind']}): not traded, "
+               f"likely a parsing or rules surprise")
     for o in usable:
         budget = min(config.ARB_MAX_PCT * ledger.equity(s), s["cash"] - ANALYSIS_RESERVE,
                      o["max_baskets_top_of_book"] * o["cost"])
@@ -85,16 +100,19 @@ def run_arbitrage(s):
             break
         baskets = budget / o["cost"]
         s["cash"] -= budget
+        what = ("Sum-of-prices arbitrage" if o["kind"] == "negrisk" else
+                "Ladder arbitrage (" + " + ".join(f"{l['side']} {l['title']}" for l in o["legs"]) + ")")
         s["positions"].append({
-            "kind": "arb", "event_id": o["event_id"], "event": o["event"], "question": o["event"],
+            "kind": "arb", "arb_kind": o["kind"], "arb_key": o["key"], "event_id": o["event_id"],
+            "event": o["event"], "question": o["event"],
             "url": f"https://polymarket.com/event/{o['slug']}", "side": o["side"],
-            "legs": [{"market_id": l["market_id"], "side": o["side"], "title": l["title"]} for l in o["legs"]],
+            "legs": [{"market_id": l["market_id"], "side": l["side"], "title": l["title"]} for l in o["legs"]],
             "stake": round(budget, 2), "shares": round(baskets, 4), "entry_price": o["cost"],
             "edge": o["profit_pct"], "est_prob": None, "end_date": None, "opened_at": ledger.now(),
-            "reasoning": f"Sum-of-prices arbitrage: {o['n_legs']} legs cost {o['cost']:.4f} incl. "
-                         f"{o['fees']:.4f} fees, pay {o['payout']:.0f} at resolution "
+            "reasoning": f"{what}: {o['n_legs']} legs cost {o['cost']:.4f} incl. {o['fees']:.4f} fees, "
+                         f"pay at least {o['payout']:.0f} at resolution "
                          f"({o['profit_pct']:+.2%}, {o['days_to_end']} days)."})
-        log(s, f"ARB {o['side']} ${budget:.2f} on '{o['event'][:50]}' locks {o['profit_pct']:+.2%} "
+        log(s, f"ARB {o['kind']} ${budget:.2f} on '{o['event'][:50]}' locks {o['profit_pct']:+.2%} "
                f"in {o['days_to_end']}d")
 
 

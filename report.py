@@ -10,6 +10,7 @@ from datetime import datetime, timedelta, timezone
 import config
 import profiles
 from dashboard import scoreboard
+import opportunity_log
 
 
 def stats(s):
@@ -91,6 +92,20 @@ def build():
                      f"عينة واحدة {sc['single']:.4f} · الوسيط {sc['ensemble']:.4f}")
     if not any_score:
         L.append("- لم يُحسم بعد أي سوق حلله الوكلاء.")
+    L.append("")
+    op = opportunity_log.summary(7)
+    L.append("### فرص المراجحة (آخر 7 أيام)")
+    if op["scans"]:
+        gap = "—" if op["median_scan_gap_h"] is None else f"{op['median_scan_gap_h']:.1f} ساعة"
+        L.append(f"- فحوصات: {op['scans']} (الفاصل المعتاد بينها {gap})")
+        L.append(f"- فرص رُصدت ثم اختفت: {op['closed']} (منها صالحة للتداول {op['usable_closed']})، "
+                 f"ومفتوحة الآن: {op['open_now']} (صالحة {op['usable_open_now']})")
+        L.append(f"- حسب النوع: مجموع أسعار {op['by_kind']['negrisk']} · تسلسل تواريخ/عتبات {op['by_kind']['ladder']}")
+        if op["closed"]:
+            L.append(f"- عمر الفرصة المعتاد: بين {op['median_life_min_h']:.1f} و{op['median_life_max_h']:.1f} ساعة "
+                     f"({op['seen_once']} منها ظهرت في فحص واحد فقط)")
+    else:
+        L.append("- لا فحوصات مسجلة بعد.")
     L.append("")
     L.append("### الإعدادات")
     for n in names:

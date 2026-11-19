@@ -1,14 +1,15 @@
 name: agent-cycle
 
-# Hourly schedule: one cycle for each active agent in profiles.py (profiles.ACTIVE).
-# GitHub delays and drops scheduled runs under load (about 3-4 of 12 two-hourly runs a day
-# actually ran), so the schedule is hourly; each agent's daily cap keeps the Claude cost bounded.
+# One cycle for each active agent in profiles.py (profiles.ACTIVE).
+# GitHub delays and drops scheduled runs under load (only 3-6 of 24 hourly runs a day ran), so
+# the main clock is an external free cron service (cron-job.org) calling workflow_dispatch every
+# 30 minutes - see README. The schedule below is only a fallback every 3 hours.
 # State and dashboards live on the `agent-state` branch. The first run after 18:00 UTC
 # (21:00 Riyadh) that finds no report from the last 20 hours posts the comparison report to the "Agent daily report" issue, mentioning the repo owner.
 # Without an ANTHROPIC_API_KEY secret the agents run in free mode (arbitrage + tracking).
 on:
   schedule:
-    - cron: "17 * * * *"
+    - cron: "17 */3 * * *"
   workflow_dispatch:
     inputs:
       post_report:
@@ -48,6 +49,17 @@ jobs:
           fi
           mkdir -p state
 
+      - name: Day stamp
+        id: day
+        run: echo "day=$(date -u +%Y-%m-%d)" >> "$GITHUB_OUTPUT"
+
+      # The arbitrage universe (3+ MB, rebuilt daily) lives in the Actions cache, not in git.
+      - uses: actions/cache@v4
+        with:
+          path: state/cache/universe.json
+          key: universe-${{ steps.day.outputs.day }}
+          restore-keys: universe-
+
       - name: Run every agent
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
@@ -70,7 +82,7 @@ jobs:
         if: always()
         run: |
           [ -d state ] || exit 0
-          rm -rf /tmp/out && cp -r state /tmp/out
+          rm -rf /tmp/out && cp -r state /tmp/out && rm -f /tmp/out/cache/universe.json
           git config user.name "agent-bot"
           git config user.email "agent-bot@users.noreply.github.com"
           if git fetch --depth 1 origin agent-state 2>/dev/null; then

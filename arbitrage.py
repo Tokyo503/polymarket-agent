@@ -1,12 +1,21 @@
-"""Sum-of-prices arbitrage in multi-outcome (negRisk) events. No AI, no API cost.
+"""Riskless-basket arbitrage on Polymarket. No AI, no API cost.
 
-In a negRisk event exactly one outcome resolves YES. So:
-  * buy YES on every outcome: costs sum(ask_i) + fees, pays exactly $1
-  * buy NO  on every outcome: costs sum(1 - bid_i) + fees, pays exactly $(n - 1)
-If the all-in cost is below the payout, the basket locks in a profit at resolution
+1. Sum of prices, in multi-outcome (negRisk) events where exactly one outcome resolves YES:
+   * buy YES on every outcome: costs sum(ask_i) + fees, pays exactly $1
+   * buy NO  on every outcome: costs sum(1 - bid_i) + fees, pays exactly $(n - 1)
+2. Ladders: markets that differ only in a date or a threshold must be ordered.
+   "X by Nov 15" can never be likelier than "X by Nov 30"; "BTC reaches 95k" never likelier
+   than "BTC reaches 90k". If the market prices the stricter one higher, buy YES on the looser
+   one and NO on the stricter one: at least one leg always pays $1 (sometimes both).
+If the all-in cost is below the guaranteed payout, the basket locks in a profit at resolution
 (barring disputes or rule surprises - which is why baskets are size-capped).
+
+The list of candidate groups (the "universe") changes slowly, so it is rebuilt at most once
+a day; every run only re-prices it from the CLOB order books.
 """
 import json
+import os
+import re
 from datetime import datetime, timedelta, timezone
 
 import requests
@@ -80,8 +89,97 @@ def _fetch_events(max_events):
     return list(by_id.values())
 
 
-def eligible(e):
-    """Only complete, plain negRisk events: every outcome listed, open and tradable."""
+UNIVERSE_FILE = os.path.join("state", "cache", "universe.json")
+MONTHS = "January|February|March|April|May|June|July|August|September|October|November|December"
+DATE_RE = re.compile(rf"\b({MONTHS})\s+\d{{1,2}}(?:,\s*\d{{4}})?", re.I)
+NUM_RE = re.compile(r"[$€£]?\d[\d,]*(?:\.\d+)?\s?(?:[kmbt](?![a-z])|%)?", re.I)
+UP_WORDS = ("above", "over ", "greater", "more than", "reach", "hit ", "at least", "exceed", "↑", "higher")
+DOWN_WORDS = ("below", "under ", "less than", "dip", "fall", "drop", "↓", "lower")
+
+
+def _template(question):
+    return NUM_RE.sub("<N>", DATE_RE.sub("<D>", question)).strip().lower()
+
+
+def _parse_date(text, market_end):
+    """Date named in the title, with the year taken from the market's own end date (titles often
+    omit it). The result must sit within 3 days of that end date, or the leg is rejected."""
+    m = DATE_RE.search(text or "")
+    if not m or not market_end:
+        return None
+    try:
+        end = datetime.fromisoformat(market_end.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    s = re.sub(r",\s*\d{4}$", "", m.group(0)).strip()
+    for year in (end.year, end.year - 1, end.year + 1):
+        try:
+            d = datetime.strptime(f"{s} {year}", "%B %d %Y").replace(tzinfo=timezone.utc)
+        except ValueError:
+            return None
+        if abs((d - end).total_seconds()) <= 3 * 86400:
+            return d.timestamp()
+    return None
+
+
+def _parse_num(text):
+    m = NUM_RE.search((text or "").replace("↑", "").replace("↓", ""))
+    if not m:
+        return None
+    s = m.group(0).lower().replace(",", "").replace("$", "").replace("€", "").replace("£", "").strip()
+    mult = {"k": 1e3, "m": 1e6, "b": 1e9, "t": 1e12}.get(s[-1:], 1)
+    try:
+        return float(s.rstrip("kmbt%").strip()) * mult
+    except ValueError:
+        return None
+
+
+def _ladder_groups(e):
+    """Groups of markets in one event that differ only by a date or a number, with direction:
+    +1 = probability must rise with the value, -1 = must fall."""
+    ms = [m for m in e.get("markets") or [] if m.get("active") and not m.get("closed")]
+    groups = {}
+    for m in ms:
+        groups.setdefault(_template(m.get("question", "")), []).append(m)
+    out = []
+    for tmpl, members in groups.items():
+        if len(members) < 2 or ("<d>" in tmpl) == ("<n>" in tmpl):
+            continue  # need exactly one kind of varying part
+        kind = "date" if "<d>" in tmpl else "number"
+        if kind == "date":
+            if " by <d>" in tmpl or "before <d>" in tmpl:
+                direction = 1
+            elif "through <d>" in tmpl or "until <d>" in tmpl:
+                direction = -1
+            else:
+                continue  # "on <date>" style questions are not cumulative
+            vals = [_parse_date(m.get("groupItemTitle") or m["question"], m.get("endDate")) or
+                    _parse_date(m["question"], m.get("endDate")) for m in members]
+        else:
+            if tmpl.count("<n>") != 1:
+                continue
+            words = tmpl + " " + " ".join((m.get("groupItemTitle") or "") for m in members)
+            up, down = any(w in words for w in UP_WORDS), any(w in words for w in DOWN_WORDS)
+            if up == down:
+                continue
+            direction = -1 if up else 1
+            vals = [_parse_num(m.get("groupItemTitle") or "") or _parse_num(m["question"]) for m in members]
+        legs = []
+        for m, v in zip(members, vals):
+            leg = _leg(m)
+            if leg is None or v is None:
+                break
+            leg["value"] = v
+            leg["end"] = m.get("endDate")
+            legs.append(leg)
+        else:
+            if len({l["value"] for l in legs}) == len(legs):
+                out.append({"kind": "ladder", "direction": direction, "value_kind": kind,
+                            "template": tmpl, "legs": sorted(legs, key=lambda l: l["value"])})
+    return out
+
+
+def _negrisk_group(e):
     if not e.get("negRisk") or e.get("negRiskAugmented"):
         return None
     ms = e.get("markets") or []
@@ -89,77 +187,141 @@ def eligible(e):
                           for m in ms):
         return None
     legs = [_leg(m) for m in ms]
-    if any(l is None or l["bid"] is None or l["ask"] is None for l in legs):
+    if any(l is None for l in legs):
         return None
-    end = e.get("endDate")
+    return {"kind": "negrisk", "legs": legs}
+
+
+def build_universe(max_events=None):
+    groups = []
+    for e in fetch_events(max_events):
+        base = {"event_id": str(e["id"]), "event": e.get("title", ""), "slug": e.get("slug", ""),
+                "end": e.get("endDate")}
+        g = _negrisk_group(e)
+        if g:
+            groups.append({**base, **g})
+        elif not e.get("negRisk"):
+            groups += [{**base, **lg} for lg in _ladder_groups(e)]
+    return {"built_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "groups": groups}
+
+
+def load_universe(max_age_hours=None, force=False):
+    max_age_hours = config.ARB_UNIVERSE_MAX_AGE_H if max_age_hours is None else max_age_hours
+    if not force and os.path.exists(UNIVERSE_FILE):
+        with open(UNIVERSE_FILE) as f:
+            u = json.load(f)
+        age = datetime.now(timezone.utc) - datetime.fromisoformat(u["built_at"])
+        if age < timedelta(hours=max_age_hours):
+            return u
+    u = build_universe()
+    os.makedirs(os.path.dirname(UNIVERSE_FILE), exist_ok=True)
+    with open(UNIVERSE_FILE, "w") as f:
+        json.dump(u, f)
+    return u
+
+
+def fetch_books(token_ids):
+    """Best bid/ask with sizes for each YES token, straight from the CLOB (500 per request)."""
+    out = {}
+    ids = list(dict.fromkeys(token_ids))
+    for i in range(0, len(ids), 500):
+        r = requests.post(BOOKS, json=[{"token_id": t} for t in ids[i:i + 500]], timeout=30)
+        r.raise_for_status()
+        for b in r.json():
+            bids = [(float(x["price"]), float(x["size"])) for x in b.get("bids", [])]
+            asks = [(float(x["price"]), float(x["size"])) for x in b.get("asks", [])]
+            out[b["asset_id"]] = {"bid": max(bids) if bids else None, "ask": min(asks) if asks else None}
+    return out
+
+
+def _days(end):
     try:
-        days = (datetime.fromisoformat(end.replace("Z", "+00:00")) - datetime.now(timezone.utc)).total_seconds() / 86400
+        return (datetime.fromisoformat(end.replace("Z", "+00:00")) - datetime.now(timezone.utc)).total_seconds() / 86400
     except (AttributeError, ValueError):
         return None
-    return legs, days
 
 
-def quote(legs, side):
-    """All-in cost per basket, payout, and per-leg prices for one side, from top-of-book quotes."""
-    n = len(legs)
-    if side == "YES":
-        prices = [l["ask"] for l in legs]
-        payout = 1.0
-    else:
-        prices = [1 - l["bid"] for l in legs]
-        payout = n - 1.0
-    fees = sum(taker_fee_per_share(l, p) for l, p in zip(legs, prices))
-    cost = sum(prices) + fees
-    return cost, payout, prices, fees
+def _negrisk_opps(g, books):
+    q = [books.get(l["yes_token"]) for l in g["legs"]]
+    if any(b is None or b["bid"] is None or b["ask"] is None for b in q):
+        return []
+    n, out = len(g["legs"]), []
+    for side in ("YES", "NO"):
+        if side == "YES":
+            prices = [b["ask"][0] for b in q]
+            sizes = [b["ask"][1] for b in q]
+            payout = 1.0
+        else:
+            prices = [1 - b["bid"][0] for b in q]
+            sizes = [b["bid"][1] for b in q]
+            payout = n - 1.0
+        fees = sum(taker_fee_per_share(l, p) for l, p in zip(g["legs"], prices))
+        cost = sum(prices) + fees
+        out.append({"key": f"nr:{g['event_id']}:{side}", "kind": "negrisk", "side": side, "cost": cost,
+                    "fees": fees, "payout": payout, "depth": min(sizes),
+                    "legs": [{"market_id": l["market_id"], "title": l["title"], "side": side, "price": p}
+                             for l, p in zip(g["legs"], prices)],
+                    "days_to_end": _days(g.get("end"))})
+    return out
 
 
-def _book_depth(token_ids):
-    """Best ask (price, size) for each token from the CLOB order book."""
-    r = requests.post(BOOKS, json=[{"token_id": t} for t in token_ids], timeout=30)
-    r.raise_for_status()
-    depth = {}
-    for b in r.json():
-        asks = [(float(a["price"]), float(a["size"])) for a in b.get("asks", [])]
-        depth[b["asset_id"]] = min(asks) if asks else (None, 0.0)
-    return depth
-
-
-def scan(min_profit_pct=None, check_depth=True, max_events=None):
-    min_profit_pct = config.ARB_MIN_PROFIT_PCT if min_profit_pct is None else min_profit_pct
-    found, stats = [], {"events": 0, "eligible": 0}
-    for e in fetch_events(max_events):
-        stats["events"] += 1
-        el = eligible(e)
-        if not el:
-            continue
-        legs, days = el
-        stats["eligible"] += 1
-        for side in ("YES", "NO"):
-            cost, payout, prices, fees = quote(legs, side)
-            profit_pct = (payout - cost) / cost
-            if profit_pct < min_profit_pct:
+def _ladder_opps(g, books):
+    """For each pair where the looser leg (B) must be at least as likely as the stricter (A):
+    buy YES on B at its ask and NO on A at 1 - A's bid; worth >= $1 whatever happens."""
+    legs, out = g["legs"], []
+    for i in range(len(legs)):
+        for j in range(i + 1, len(legs)):
+            lo, hi = legs[i], legs[j]
+            strict, loose = (lo, hi) if g["direction"] == 1 else (hi, lo)
+            bs, bl = books.get(strict["yes_token"]), books.get(loose["yes_token"])
+            if not bs or not bl or bs["bid"] is None or bl["ask"] is None:
                 continue
-            opp = {"event_id": str(e["id"]), "event": e.get("title", ""), "slug": e.get("slug", ""),
-                   "side": side, "n_legs": len(legs), "cost": round(cost, 4), "fees": round(fees, 4),
-                   "payout": payout, "profit_pct": round(profit_pct, 4), "days_to_end": round(days, 1),
-                   "legs": [{"market_id": l["market_id"], "title": l["title"], "price": round(p, 4)}
-                            for l, p in zip(legs, prices)]}
-            if check_depth:
-                toks = [l["yes_token"] if side == "YES" else l["no_token"] for l in legs]
-                try:
-                    depth = _book_depth(toks)
-                except Exception:
-                    depth = {}
-                sizes = [depth.get(t, (None, 0.0))[1] for t in toks]
-                opp["max_baskets_top_of_book"] = round(min(sizes), 2) if sizes else 0.0
-            found.append(opp)
+            p_yes, p_no = bl["ask"][0], 1 - bs["bid"][0]
+            if p_yes + p_no >= 1.0:  # quick reject before fees
+                continue
+            fees = taker_fee_per_share(loose, p_yes) + taker_fee_per_share(strict, p_no)
+            ends = [d for d in (_days(strict.get("end")), _days(loose.get("end"))) if d is not None]
+            out.append({"key": f"ld:{strict['market_id']}:{loose['market_id']}", "kind": "ladder",
+                        "side": "MIX", "cost": p_yes + p_no + fees, "fees": fees, "payout": 1.0,
+                        "depth": min(bl["ask"][1], bs["bid"][1]),
+                        "legs": [{"market_id": loose["market_id"], "title": loose["title"], "side": "YES",
+                                  "price": p_yes},
+                                 {"market_id": strict["market_id"], "title": strict["title"], "side": "NO",
+                                  "price": p_no}],
+                        "days_to_end": max(ends) if ends else None})
+    return out
+
+
+def scan(min_profit_pct=None, check_depth=True, max_events=None, universe=None):
+    """Price every group in the universe and return baskets whose cost is below the guaranteed payout."""
+    min_profit_pct = config.ARB_MIN_PROFIT_PCT if min_profit_pct is None else min_profit_pct
+    u = universe or load_universe()
+    groups = u["groups"]
+    books = fetch_books([l["yes_token"] for g in groups for l in g["legs"]])
+    found = []
+    for g in groups:
+        opps = _negrisk_opps(g, books) if g["kind"] == "negrisk" else _ladder_opps(g, books)
+        for o in opps:
+            profit_pct = (o["payout"] - o["cost"]) / o["cost"]
+            if profit_pct < min_profit_pct or o["days_to_end"] is None:
+                continue
+            o.update(event_id=g["event_id"], event=g["event"], slug=g["slug"], n_legs=len(o["legs"]),
+                     profit_pct=round(profit_pct, 4), cost=round(o["cost"], 4), fees=round(o["fees"], 4),
+                     days_to_end=round(o["days_to_end"], 1), max_baskets_top_of_book=round(o.pop("depth"), 2))
+            found.append(o)
     found.sort(key=lambda o: -o["profit_pct"])
+    stats = {"groups": len(groups), "negrisk": sum(1 for g in groups if g["kind"] == "negrisk"),
+             "ladders": sum(1 for g in groups if g["kind"] == "ladder"),
+             "ladder_pairs": sum(len(g["legs"]) * (len(g["legs"]) - 1) // 2 for g in groups if g["kind"] == "ladder"),
+             "universe_built": u["built_at"], "eligible": len(groups), "events": len(groups)}
     return found, stats
 
 
 if __name__ == "__main__":
-    opps, st = scan(min_profit_pct=0.0)
-    print(f"{st['events']} events, {st['eligible']} complete negRisk events, {len(opps)} with cost < payout")
-    for o in opps[:20]:
-        print(f"{o['profit_pct']:+.2%} {o['side']:3} {o['n_legs']:>2} legs  {o['days_to_end']:>6}d  "
-              f"depth {o.get('max_baskets_top_of_book')}  {o['event'][:60]}")
+    u = load_universe(force=True)
+    opps, st = scan(min_profit_pct=-0.01, universe=u)
+    print(st)
+    for o in opps[:25]:
+        print(f"{o['profit_pct']:+.2%} {o['kind']:7} {o['side']:3} {o['days_to_end']:>6}d "
+              f"depth {o['max_baskets_top_of_book']:>8}  {o['event'][:50]} | "
+              + " + ".join(f"{l['side']} {l['title']}@{l['price']:.3f}" for l in o['legs'][:3]))
