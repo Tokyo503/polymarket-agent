@@ -198,9 +198,53 @@ def _negrisk_group(e):
     return {"kind": "negrisk", "legs": legs}
 
 
+def _norm_question(q):
+    return re.sub(r"\s+", " ", re.sub(r"[^\w\s$%.,<>≥≤↑↓-]", "", (q or "").lower())).strip()
+
+
+def _duplicate_groups(events):
+    """The same question listed in two different events. Same normalised question, end dates within
+    a day of each other and near-identical resolution rules, or the pair is not trusted."""
+    import difflib
+    by_q = {}
+    for e in events:
+        tags = {(x.get("slug") or "").lower() for x in e.get("tags") or []}
+        if tags & SPORTS_TAGS or " vs" in (e.get("title") or "").lower():
+            continue  # generic match questions ("Games Total: O/U 2.5") repeat across different games
+        for m in e.get("markets") or []:
+            if not m.get("active") or m.get("closed"):
+                continue
+            by_q.setdefault(_norm_question(m.get("question")), []).append((e, m))
+    out = []
+    for q, items in by_q.items():
+        evs = {str(e["id"]) for e, _ in items}
+        if len(evs) != 2 or len(q) < 15:
+            continue  # a real duplicate is one question listed twice; more copies means a generic template
+        for i in range(len(items)):
+            for j in range(i + 1, len(items)):
+                (e1, m1), (e2, m2) = items[i], items[j]
+                if str(e1["id"]) == str(e2["id"]):
+                    continue
+                d1, d2 = _days(m1.get("endDate")), _days(m2.get("endDate"))
+                if d1 is None or d2 is None or abs(d1 - d2) > 1:
+                    continue
+                r = difflib.SequenceMatcher(None, m1.get("description") or "", m2.get("description") or "").ratio()
+                if r < 0.95:
+                    continue
+                l1, l2 = _leg(m1), _leg(m2)
+                if l1 and l2:
+                    l1["end"], l2["end"] = m1.get("endDate"), m2.get("endDate")
+                    out.append({"kind": "duplicate", "event_id": str(e1["id"]), "event": e1.get("title", ""),
+                                "slug": e1.get("slug", ""), "end": m1.get("endDate"),
+                                "other_event": e2.get("title", ""), "legs": [l1, l2]})
+    return out
+
+
 def build_universe(max_events=None):
     groups = []
-    for e in fetch_events(max_events):
+    events = fetch_events(max_events)
+    groups += _duplicate_groups(events)
+    for e in events:
         base = {"event_id": str(e["id"]), "event": e.get("title", ""), "slug": e.get("slug", ""),
                 "end": e.get("endDate")}
         g = _negrisk_group(e)
@@ -320,6 +364,31 @@ def _ladder_opps(g, books):
     return out
 
 
+def _duplicate_opps(g, books):
+    """Same question in two events: buy YES where it is cheap and NO where YES is dear.
+    Exactly one of the two legs pays $1, whatever happens."""
+    a, b = g["legs"]
+    out = []
+    for yes_leg, no_leg in ((a, b), (b, a)):
+        by, bn = books.get(yes_leg["yes_token"]), books.get(no_leg["yes_token"])
+        if not by or not bn or by["ask"] is None or bn["bid"] is None:
+            continue
+        p_yes, p_no = by["ask"][0], 1 - bn["bid"][0]
+        if p_yes + p_no >= 1.0:
+            continue
+        fees = taker_fee_per_share(yes_leg, p_yes) + taker_fee_per_share(no_leg, p_no)
+        ends = [d for d in (_days(yes_leg.get("end")), _days(no_leg.get("end"))) if d is not None]
+        out.append({"key": f"dup:{yes_leg['market_id']}:{no_leg['market_id']}", "kind": "duplicate",
+                    "side": "MIX", "cost": p_yes + p_no + fees, "fees": fees, "payout": 1.0,
+                    "depth": min(by["ask"][1], bn["bid"][1]),
+                    "legs": [{"market_id": yes_leg["market_id"], "title": yes_leg["question"][:60], "side": "YES",
+                              "price": p_yes},
+                             {"market_id": no_leg["market_id"], "title": no_leg["question"][:60], "side": "NO",
+                              "price": p_no}],
+                    "days_to_end": max(ends) if ends else None})
+    return out
+
+
 def scan(min_profit_pct=None, check_depth=True, max_events=None, universe=None):
     """Price every group in the universe and return baskets whose cost is below the guaranteed payout."""
     min_profit_pct = config.ARB_MIN_PROFIT_PCT if min_profit_pct is None else min_profit_pct
@@ -328,7 +397,7 @@ def scan(min_profit_pct=None, check_depth=True, max_events=None, universe=None):
     books = fetch_books([l["yes_token"] for g in groups for l in g["legs"]])
     found = []
     for g in groups:
-        opps = _negrisk_opps(g, books) if g["kind"] == "negrisk" else _ladder_opps(g, books)
+        opps = {"negrisk": _negrisk_opps, "ladder": _ladder_opps, "duplicate": _duplicate_opps}[g["kind"]](g, books)
         for o in opps:
             profit_pct = (o["payout"] - o["cost"]) / o["cost"]
             if profit_pct < min_profit_pct or o["days_to_end"] is None:
@@ -340,6 +409,7 @@ def scan(min_profit_pct=None, check_depth=True, max_events=None, universe=None):
     found.sort(key=lambda o: -o["profit_pct"])
     stats = {"groups": len(groups), "negrisk": sum(1 for g in groups if g["kind"] == "negrisk"),
              "ladders": sum(1 for g in groups if g["kind"] == "ladder"),
+             "duplicates": sum(1 for g in groups if g["kind"] == "duplicate"),
              "ladder_pairs": sum(len(g["legs"]) * (len(g["legs"]) - 1) // 2 for g in groups if g["kind"] == "ladder"),
              "universe_built": u["built_at"], "eligible": len(groups), "events": len(groups)}
     return found, stats

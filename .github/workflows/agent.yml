@@ -1,11 +1,13 @@
 name: agent-cycle
 
-# One cycle for each active agent in profiles.py (profiles.ACTIVE).
-# Hourly schedule. GitHub delays and drops scheduled runs under load (only 3-6 of 24 a day ran);
-# an external trigger (README, optional) can make it regular.
-# State and dashboards live on the `agent-state` branch. The first run after 18:00 UTC
-# (21:00 Riyadh) that finds no report from the last 20 hours posts the comparison report to the "Agent daily report" issue, mentioning the repo owner.
-# Without an ANTHROPIC_API_KEY secret the agents run in free mode (arbitrage + tracking).
+# Private repo: one cycle per run (Actions minutes are limited), hourly schedule.
+# Public repo: Actions minutes are free, so each run keeps scanning every 5 minutes for ~5h40m.
+# The hourly schedule queues the next run (concurrency keeps one waiting), so scanning is
+# close to continuous even though GitHub drops many scheduled runs.
+#
+# State lives on the agent-state branch (also served by GitHub Pages when enabled).
+# Trade alerts and the once-a-day report (first save after 18:00 UTC = 21:00 Riyadh) are posted
+# as comments on the "Agent daily report" issue, mentioning the repo owner.
 on:
   schedule:
     - cron: "17 * * * *"
@@ -15,6 +17,9 @@ on:
         description: "Post the daily report now"
         type: boolean
         default: false
+      max_minutes:
+        description: "Public repo only: how long this run keeps scanning"
+        default: "340"
 
 permissions:
   contents: write
@@ -27,10 +32,13 @@ concurrency:
 jobs:
   cycle:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 355
     env:
       SCAN_CACHE_DIR: /tmp/scan-cache
       ARB_UNIVERSE_FILE: /tmp/universe/universe.json
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      OWNER: ${{ github.repository_owner }}
     steps:
       - uses: actions/checkout@v4
 
@@ -58,71 +66,40 @@ jobs:
         with:
           path: /tmp/universe/universe.json
           # bump the version whenever group detection changes, so a stale universe is not reused
-          key: universe-v2-${{ steps.day.outputs.day }}
-          restore-keys: universe-v2-
+          key: universe-v3-${{ steps.day.outputs.day }}
+          restore-keys: universe-v3-
 
       - name: Safety tests (no trading if they fail)
         run: python tests/test_arbitrage.py
 
-      - name: Run every agent
+      - name: Scan
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          MAX_MINUTES: ${{ github.event.inputs.max_minutes || '340' }}
         run: |
-          for p in $(python -c "import profiles; print(' '.join(profiles.ACTIVE))"); do
-            echo "::group::agent $p"
-            python agent.py --profile "$p" || echo "::warning::agent $p failed"
+          private=$(gh api "repos/$REPO" --jq .private)
+          if [ "$private" = "true" ]; then budget=0; echo "private repo: one cycle"; else budget=$MAX_MINUTES; echo "public repo: scanning for $budget minutes"; fi
+          start=$(date +%s); n=0
+          while :; do
+            n=$((n + 1))
+            echo "::group::cycle $n $(date -u +%H:%M)"
+            bash scripts/cycle.sh
             echo "::endgroup::"
-          done
-          # retired agents still settle the positions they hold
-          for p in $(python -c "import profiles; print(' '.join(profiles.RETIRED_ON))"); do
-            if [ -f "state/$p.json" ] && python -c "import json,sys; sys.exit(0 if json.load(open('state/$p.json'))['positions'] else 1)"; then
-              python agent.py --profile "$p" --settle-only || echo "::warning::settling $p failed"
+            elapsed=$(( ($(date +%s) - start) / 60 ))
+            last=0; [ "$elapsed" -ge "$budget" ] && last=1
+            # save + alerts every 6th cycle (~30 min) and at the end; alerts sooner if a trade happened
+            if [ $((n % 6)) -eq 1 ] || [ "$last" = 1 ] || [ -s state/cache/alerts.json ]; then
+              bash scripts/save_state.sh || echo "::warning::save failed"
+              FORCE_REPORT=0 bash scripts/post.sh || echo "::warning::post failed"
             fi
+            [ "$last" = 1 ] && break
+            sleep $(( 300 - $(date +%s) % 300 ))   # next 5-minute mark
           done
-          python report.py > state/REPORT.md
-          cat state/REPORT.md >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Save state and dashboards
-        if: always()
-        run: |
-          [ -d state ] || exit 0
-          rm -rf /tmp/out && cp -r state /tmp/out
-          git config user.name "agent-bot"
-          git config user.email "agent-bot@users.noreply.github.com"
-          if git fetch --depth 1 origin agent-state 2>/dev/null; then
-            git checkout -q -f -B agent-state FETCH_HEAD
-          else
-            git checkout -q --orphan agent-state && git rm -rqf --cached . && git clean -fdqx
-          fi
-          git rm -q --ignore-unmatch state.json dashboard.html
-          rm -rf state && cp -r /tmp/out state
-          git add -A state
-          git diff --cached --quiet || git commit -qm "cycle $(date -u +%Y-%m-%dT%H:%MZ)"
-          for i in 1 2 3 4; do git push -q origin agent-state && exit 0; echo "push failed, retry $i"; sleep $((i * 10)); done
-          exit 1
+      - name: Post report now
+        if: ${{ github.event.inputs.post_report == 'true' }}
+        run: FORCE_REPORT=1 bash scripts/post.sh
 
-      - name: Post daily report
-        if: ${{ github.event.inputs.post_report == 'true' || github.event_name == 'schedule' }}
-        env:
-          GH_TOKEN: ${{ github.token }}
-          REPO: ${{ github.repository }}
-          OWNER: ${{ github.repository_owner }}
-        run: |
-          title="Agent daily report"
-          num=$(gh api "repos/$REPO/issues?state=open&per_page=100" --jq ".[] | select(.title == \"$title\") | .number" | head -1)
-          if [ "${{ github.event_name }}" != "workflow_dispatch" ]; then
-            # scheduled runs arrive at irregular hours: post once a day, after 18:00 UTC
-            [ "$(date -u +%H)" -ge 18 ] || exit 0
-            if [ -n "$num" ]; then
-              last=$(gh api "repos/$REPO/issues/$num/comments?per_page=100" --jq '.[-1].created_at // empty')
-              if [ -n "$last" ] && [ $(( $(date -u +%s) - $(date -u -d "$last" +%s) )) -lt 72000 ]; then
-                echo "report already posted at $last"; exit 0
-              fi
-            fi
-          fi
-          if [ -z "$num" ]; then
-            num=$(gh api "repos/$REPO/issues" -f title="$title" \
-              -f body="Daily comparison of the paper-trading agents. Each comment is one day." --jq .number)
-          fi
-          { cat /tmp/out/REPORT.md; echo; echo "@$OWNER"; } > /tmp/comment.md
-          gh api "repos/$REPO/issues/$num/comments" -F body=@/tmp/comment.md --jq .html_url
+      - name: Save on failure
+        if: failure()
+        run: bash scripts/save_state.sh

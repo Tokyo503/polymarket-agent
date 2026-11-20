@@ -47,6 +47,27 @@ def test_direction_check_rejects_a_ladder_the_market_orders_the_other_way():
     assert a._direction_agrees(g, rising)
 
 
+def test_duplicates_need_same_rules_and_dates():
+    rules = "This market resolves YES if the Fed cuts rates at its December meeting." * 3
+    def ev(eid, end, desc):
+        m = market(eid * 10, "Fed rate cut in December?", None, end)
+        m["description"] = desc
+        return {"id": eid, "title": f"event {eid}", "markets": [m]}
+    same = [ev(1, "2026-12-10T00:00:00Z", rules), ev(2, "2026-12-10T12:00:00Z", rules)]
+    assert len(a._duplicate_groups(same)) == 1
+    other_date = [ev(1, "2026-12-10T00:00:00Z", rules), ev(2, "2027-01-30T00:00:00Z", rules)]
+    assert a._duplicate_groups(other_date) == []
+    other_rules = [ev(1, "2026-12-10T00:00:00Z", rules),
+                   ev(2, "2026-12-10T00:00:00Z", "Resolves YES only on an emergency cut before the meeting.")]
+    assert a._duplicate_groups(other_rules) == []
+    # the 2026-11-20 near-miss: one generic question in many different esports matches
+    generic = [ev(i, "2026-12-10T00:00:00Z", rules) for i in range(1, 6)]
+    assert a._duplicate_groups(generic) == []
+    for e in same:
+        e["title"] = "Team A vs Team B"
+    assert a._duplicate_groups(same) == []
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):

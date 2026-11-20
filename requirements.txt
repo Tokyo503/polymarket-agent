@@ -1,3 +1,4 @@
 anthropic>=2.8
 requests>=2.31
 pydantic>=2
+markdown>=3.5

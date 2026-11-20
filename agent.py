@@ -10,6 +10,7 @@ import os
 import time
 from datetime import datetime, timedelta, timezone
 
+import alerts
 import arbitrage
 import config
 import dashboard
@@ -55,6 +56,8 @@ def settle_and_mark(s):
             s["closed"].append(p)
             log(s, f"SETTLED {p['result']} {p.get('kind', 'bet')} {p['side']} "
                    f"'{p.get('question', p.get('event', ''))[:60]}' pnl {pnl:+.2f}")
+            alerts.add(s.get("profile", "?"), f"حُسمت صفقة **{p.get('question', p.get('event', ''))[:70]}**: "
+                                              f"{'ربح' if pnl >= 0 else 'خسارة'} {pnl:+.2f}$ (المبلغ {p['stake']:.2f}$)")
         else:
             p["mark"] = sum(m["yes_price"] if l["side"] == "YES" else 1 - m["yes_price"]
                             for l, m in zip(legs, ms))
@@ -114,6 +117,12 @@ def run_arbitrage(s):
                          f"({o['profit_pct']:+.2%}, {o['days_to_end']} days)."})
         log(s, f"ARB {o['kind']} ${budget:.2f} on '{o['event'][:50]}' locks {o['profit_pct']:+.2%} "
                f"in {o['days_to_end']}d")
+        kind_ar = {"negrisk": "مجموع أسعار", "ladder": "تسلسل", "duplicate": "سؤال مكرر"}[o["kind"]]
+        alerts.add(s.get("profile", "?"),
+                   f"صفقة مراجحة جديدة ({kind_ar}) على **{o['event'][:70]}**: {budget:.2f}$، ربح مقفل "
+                   f"{o['profit_pct']:+.2%} خلال {o['days_to_end']:.0f} يومًا. الأرجل: "
+                   + "، ".join(f"{l['side']} {l['title'][:30]}" for l in o["legs"][:4])
+                   + f" — https://polymarket.com/event/{o['slug']}")
 
 
 def evaluate_forecasts(s, limit=20):
