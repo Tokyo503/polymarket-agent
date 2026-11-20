@@ -1,6 +1,6 @@
 {
  "created": "2026-11-19T09:28:41+00:00",
- "cash": 0.3999999999999999,
+ "cash": 40.01,
  "status": "alive",
  "api_cost_total": 0.0,
  "searches_total": 0,
@@ -36,156 +36,6 @@
    "opened_at": "2026-11-20T01:47:40+00:00",
    "reasoning": "Ladder arbitrage (YES ↑ $585 + NO ↑ $600): 2 legs cost 0.9877 incl. 0.0007 fees, pay at least 1 at resolution (+1.24%, 11.1 days).",
    "mark": 0.9954999999999999
-  },
-  {
-   "kind": "arb",
-   "arb_kind": "ladder",
-   "arb_key": "ld:7180223:7181001",
-   "event_id": "1323814",
-   "event": "Pelicans vs. Thunder",
-   "question": "Pelicans vs. Thunder",
-   "url": "https://polymarket.com/event/nba-nop-okc-2026-11-20",
-   "side": "MIX",
-   "legs": [
-    {
-     "market_id": "7181001",
-     "side": "YES",
-     "title": "Spread -40.5"
-    },
-    {
-     "market_id": "7180223",
-     "side": "NO",
-     "title": "Spread -12.5"
-    }
-   ],
-   "stake": 8.01,
-   "shares": 10.0,
-   "entry_price": 0.8012,
-   "edge": 0.2481,
-   "est_prob": null,
-   "end_date": null,
-   "opened_at": "2026-11-20T10:09:26+00:00",
-   "reasoning": "Ladder arbitrage (YES Spread -40.5 + NO Spread -12.5): 2 legs cost 0.8012 incl. 0.0212 fees, pay at least 1 at resolution (+24.81%, 0.6 days)."
-  },
-  {
-   "kind": "arb",
-   "arb_kind": "ladder",
-   "arb_key": "ld:7180243:7180504",
-   "event_id": "1323814",
-   "event": "Pelicans vs. Thunder",
-   "question": "Pelicans vs. Thunder",
-   "url": "https://polymarket.com/event/nba-nop-okc-2026-11-20",
-   "side": "MIX",
-   "legs": [
-    {
-     "market_id": "7180504",
-     "side": "YES",
-     "title": "Spread -20.5"
-    },
-    {
-     "market_id": "7180243",
-     "side": "NO",
-     "title": "Spread -11.5"
-    }
-   ],
-   "stake": 10.02,
-   "shares": 12.487,
-   "entry_price": 0.8021,
-   "edge": 0.2467,
-   "est_prob": null,
-   "end_date": null,
-   "opened_at": "2026-11-20T10:09:26+00:00",
-   "reasoning": "Ladder arbitrage (YES Spread -20.5 + NO Spread -11.5): 2 legs cost 0.8021 incl. 0.0221 fees, pay at least 1 at resolution (+24.67%, 0.6 days)."
-  },
-  {
-   "kind": "arb",
-   "arb_kind": "ladder",
-   "arb_key": "ld:7180468:7180934",
-   "event_id": "1323814",
-   "event": "Pelicans vs. Thunder",
-   "question": "Pelicans vs. Thunder",
-   "url": "https://polymarket.com/event/nba-nop-okc-2026-11-20",
-   "side": "MIX",
-   "legs": [
-    {
-     "market_id": "7180934",
-     "side": "YES",
-     "title": "Spread -34.5"
-    },
-    {
-     "market_id": "7180468",
-     "side": "NO",
-     "title": "Spread -18.5"
-    }
-   ],
-   "stake": 10.02,
-   "shares": 12.4776,
-   "entry_price": 0.8027,
-   "edge": 0.2458,
-   "est_prob": null,
-   "end_date": null,
-   "opened_at": "2026-11-20T10:09:26+00:00",
-   "reasoning": "Ladder arbitrage (YES Spread -34.5 + NO Spread -18.5): 2 legs cost 0.8027 incl. 0.0127 fees, pay at least 1 at resolution (+24.58%, 0.6 days)."
-  },
-  {
-   "kind": "arb",
-   "arb_kind": "ladder",
-   "arb_key": "ld:7180287:7180468",
-   "event_id": "1323814",
-   "event": "Pelicans vs. Thunder",
-   "question": "Pelicans vs. Thunder",
-   "url": "https://polymarket.com/event/nba-nop-okc-2026-11-20",
-   "side": "MIX",
-   "legs": [
-    {
-     "market_id": "7180468",
-     "side": "YES",
-     "title": "Spread -18.5"
-    },
-    {
-     "market_id": "7180287",
-     "side": "NO",
-     "title": "Spread -10.5"
-    }
-   ],
-   "stake": 10.02,
-   "shares": 12.4699,
-   "entry_price": 0.8032,
-   "edge": 0.2451,
-   "est_prob": null,
-   "end_date": null,
-   "opened_at": "2026-11-20T10:09:26+00:00",
-   "reasoning": "Ladder arbitrage (YES Spread -18.5 + NO Spread -10.5): 2 legs cost 0.8032 incl. 0.0232 fees, pay at least 1 at resolution (+24.51%, 0.6 days)."
-  },
-  {
-   "kind": "arb",
-   "arb_kind": "ladder",
-   "arb_key": "ld:7180331:7180432",
-   "event_id": "1323814",
-   "event": "Pelicans vs. Thunder",
-   "question": "Pelicans vs. Thunder",
-   "url": "https://polymarket.com/event/nba-nop-okc-2026-11-20",
-   "side": "MIX",
-   "legs": [
-    {
-     "market_id": "7180432",
-     "side": "YES",
-     "title": "Spread -17.5"
-    },
-    {
-     "market_id": "7180331",
-     "side": "NO",
-     "title": "Spread -9.5"
-    }
-   ],
-   "stake": 1.54,
-   "shares": 1.9172,
-   "entry_price": 0.8036,
-   "edge": 0.2444,
-   "est_prob": null,
-   "end_date": null,
-   "opened_at": "2026-11-20T10:09:26+00:00",
-   "reasoning": "Ladder arbitrage (YES Spread -17.5 + NO Spread -9.5): 2 legs cost 0.8036 incl. 0.0236 fees, pay at least 1 at resolution (+24.44%, 0.6 days)."
   }
  ],
  "closed": [],
@@ -207,7 +57,8 @@
   "2026-11-20T10:09:26+00:00  ARB ladder $10.02 on 'Pelicans vs. Thunder' locks +24.67% in 0.6d",
   "2026-11-20T10:09:26+00:00  ARB ladder $10.02 on 'Pelicans vs. Thunder' locks +24.58% in 0.6d",
   "2026-11-20T10:09:26+00:00  ARB ladder $10.02 on 'Pelicans vs. Thunder' locks +24.51% in 0.6d",
-  "2026-11-20T10:09:26+00:00  ARB ladder $1.54 on 'Pelicans vs. Thunder' locks +24.44% in 0.6d"
+  "2026-11-20T10:09:26+00:00  ARB ladder $1.54 on 'Pelicans vs. Thunder' locks +24.44% in 0.6d",
+  "2026-11-20T11:05:06+00:00  VOIDED 5 Pelicans vs. Thunder 'ladder' baskets ($39.61 refunded): detection bug, fixed in arbitrage.py; they were never riskless"
  ],
  "profile": "arb",
  "equity_history": [
@@ -243,5 +94,167 @@
    "2026-11-20T10:09:26+00:00",
    50.079
   ]
+ ],
+ "voided": [
+  {
+   "kind": "arb",
+   "arb_kind": "ladder",
+   "arb_key": "ld:7180223:7181001",
+   "event_id": "1323814",
+   "event": "Pelicans vs. Thunder",
+   "question": "Pelicans vs. Thunder",
+   "url": "https://polymarket.com/event/nba-nop-okc-2026-11-20",
+   "side": "MIX",
+   "legs": [
+    {
+     "market_id": "7181001",
+     "side": "YES",
+     "title": "Spread -40.5"
+    },
+    {
+     "market_id": "7180223",
+     "side": "NO",
+     "title": "Spread -12.5"
+    }
+   ],
+   "stake": 8.01,
+   "shares": 10.0,
+   "entry_price": 0.8012,
+   "edge": 0.2481,
+   "est_prob": null,
+   "end_date": null,
+   "opened_at": "2026-11-20T10:09:26+00:00",
+   "reasoning": "Ladder arbitrage (YES Spread -40.5 + NO Spread -12.5): 2 legs cost 0.8012 incl. 0.0212 fees, pay at least 1 at resolution (+24.81%, 0.6 days).",
+   "voided_at": "2026-11-20T11:05:06+00:00",
+   "void_reason": "bug: point spreads read as a ladder in the wrong direction ('under' matched inside 'Thunder'); not an arbitrage. Stake refunded."
+  },
+  {
+   "kind": "arb",
+   "arb_kind": "ladder",
+   "arb_key": "ld:7180243:7180504",
+   "event_id": "1323814",
+   "event": "Pelicans vs. Thunder",
+   "question": "Pelicans vs. Thunder",
+   "url": "https://polymarket.com/event/nba-nop-okc-2026-11-20",
+   "side": "MIX",
+   "legs": [
+    {
+     "market_id": "7180504",
+     "side": "YES",
+     "title": "Spread -20.5"
+    },
+    {
+     "market_id": "7180243",
+     "side": "NO",
+     "title": "Spread -11.5"
+    }
+   ],
+   "stake": 10.02,
+   "shares": 12.487,
+   "entry_price": 0.8021,
+   "edge": 0.2467,
+   "est_prob": null,
+   "end_date": null,
+   "opened_at": "2026-11-20T10:09:26+00:00",
+   "reasoning": "Ladder arbitrage (YES Spread -20.5 + NO Spread -11.5): 2 legs cost 0.8021 incl. 0.0221 fees, pay at least 1 at resolution (+24.67%, 0.6 days).",
+   "voided_at": "2026-11-20T11:05:06+00:00",
+   "void_reason": "bug: point spreads read as a ladder in the wrong direction ('under' matched inside 'Thunder'); not an arbitrage. Stake refunded."
+  },
+  {
+   "kind": "arb",
+   "arb_kind": "ladder",
+   "arb_key": "ld:7180468:7180934",
+   "event_id": "1323814",
+   "event": "Pelicans vs. Thunder",
+   "question": "Pelicans vs. Thunder",
+   "url": "https://polymarket.com/event/nba-nop-okc-2026-11-20",
+   "side": "MIX",
+   "legs": [
+    {
+     "market_id": "7180934",
+     "side": "YES",
+     "title": "Spread -34.5"
+    },
+    {
+     "market_id": "7180468",
+     "side": "NO",
+     "title": "Spread -18.5"
+    }
+   ],
+   "stake": 10.02,
+   "shares": 12.4776,
+   "entry_price": 0.8027,
+   "edge": 0.2458,
+   "est_prob": null,
+   "end_date": null,
+   "opened_at": "2026-11-20T10:09:26+00:00",
+   "reasoning": "Ladder arbitrage (YES Spread -34.5 + NO Spread -18.5): 2 legs cost 0.8027 incl. 0.0127 fees, pay at least 1 at resolution (+24.58%, 0.6 days).",
+   "voided_at": "2026-11-20T11:05:06+00:00",
+   "void_reason": "bug: point spreads read as a ladder in the wrong direction ('under' matched inside 'Thunder'); not an arbitrage. Stake refunded."
+  },
+  {
+   "kind": "arb",
+   "arb_kind": "ladder",
+   "arb_key": "ld:7180287:7180468",
+   "event_id": "1323814",
+   "event": "Pelicans vs. Thunder",
+   "question": "Pelicans vs. Thunder",
+   "url": "https://polymarket.com/event/nba-nop-okc-2026-11-20",
+   "side": "MIX",
+   "legs": [
+    {
+     "market_id": "7180468",
+     "side": "YES",
+     "title": "Spread -18.5"
+    },
+    {
+     "market_id": "7180287",
+     "side": "NO",
+     "title": "Spread -10.5"
+    }
+   ],
+   "stake": 10.02,
+   "shares": 12.4699,
+   "entry_price": 0.8032,
+   "edge": 0.2451,
+   "est_prob": null,
+   "end_date": null,
+   "opened_at": "2026-11-20T10:09:26+00:00",
+   "reasoning": "Ladder arbitrage (YES Spread -18.5 + NO Spread -10.5): 2 legs cost 0.8032 incl. 0.0232 fees, pay at least 1 at resolution (+24.51%, 0.6 days).",
+   "voided_at": "2026-11-20T11:05:06+00:00",
+   "void_reason": "bug: point spreads read as a ladder in the wrong direction ('under' matched inside 'Thunder'); not an arbitrage. Stake refunded."
+  },
+  {
+   "kind": "arb",
+   "arb_kind": "ladder",
+   "arb_key": "ld:7180331:7180432",
+   "event_id": "1323814",
+   "event": "Pelicans vs. Thunder",
+   "question": "Pelicans vs. Thunder",
+   "url": "https://polymarket.com/event/nba-nop-okc-2026-11-20",
+   "side": "MIX",
+   "legs": [
+    {
+     "market_id": "7180432",
+     "side": "YES",
+     "title": "Spread -17.5"
+    },
+    {
+     "market_id": "7180331",
+     "side": "NO",
+     "title": "Spread -9.5"
+    }
+   ],
+   "stake": 1.54,
+   "shares": 1.9172,
+   "entry_price": 0.8036,
+   "edge": 0.2444,
+   "est_prob": null,
+   "end_date": null,
+   "opened_at": "2026-11-20T10:09:26+00:00",
+   "reasoning": "Ladder arbitrage (YES Spread -17.5 + NO Spread -9.5): 2 legs cost 0.8036 incl. 0.0236 fees, pay at least 1 at resolution (+24.44%, 0.6 days).",
+   "voided_at": "2026-11-20T11:05:06+00:00",
+   "void_reason": "bug: point spreads read as a ladder in the wrong direction ('under' matched inside 'Thunder'); not an arbitrage. Stake refunded."
+  }
  ]
 }
