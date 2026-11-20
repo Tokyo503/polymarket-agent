@@ -93,8 +93,11 @@ UNIVERSE_FILE = os.environ.get("ARB_UNIVERSE_FILE") or os.path.join("state", "ca
 MONTHS = "January|February|March|April|May|June|July|August|September|October|November|December"
 DATE_RE = re.compile(rf"\b({MONTHS})\s+\d{{1,2}}(?:,\s*\d{{4}})?", re.I)
 NUM_RE = re.compile(r"[$€£]?\d[\d,]*(?:\.\d+)?\s?(?:[kmbt](?![a-z])|%)?", re.I)
-UP_WORDS = ("above", "over ", "greater", "more than", "reach", "hit ", "at least", "exceed", "↑", "higher")
-DOWN_WORDS = ("below", "under ", "less than", "dip", "fall", "drop", "↓", "lower")
+# Whole words only: a substring test once found "under" inside the team name "Thunder".
+UP_RE = re.compile(r"\b(above|over|greater than|more than|reach(?:es)?|hit|at least|exceeds?|higher)\b|↑|≥", re.I)
+DOWN_RE = re.compile(r"\b(below|under|less than|dips?|falls?|drops?|lower)\b|↓|≤", re.I)
+SPORTS_TAGS = {"sports", "games", "nba", "nfl", "mlb", "nhl", "soccer", "basketball", "football", "tennis",
+               "esports", "ufc", "boxing", "cricket", "golf", "f1"}
 
 
 def _template(question):
@@ -137,6 +140,9 @@ def _parse_num(text):
 def _ladder_groups(e):
     """Groups of markets in one event that differ only by a date or a number, with direction:
     +1 = probability must rise with the value, -1 = must fall."""
+    tags = {(x.get("slug") or "").lower() for x in e.get("tags") or []}
+    if tags & SPORTS_TAGS or " vs" in (e.get("title") or "").lower():
+        return []  # spreads, totals and handicaps have sign conventions a template cannot read safely
     ms = [m for m in e.get("markets") or [] if m.get("active") and not m.get("closed")]
     groups = {}
     for m in ms:
@@ -156,10 +162,10 @@ def _ladder_groups(e):
             vals = [_parse_date(m.get("groupItemTitle") or m["question"], m.get("endDate")) or
                     _parse_date(m["question"], m.get("endDate")) for m in members]
         else:
-            if tmpl.count("<n>") != 1:
-                continue
+            if tmpl.count("<n>") != 1 or "-<n>" in tmpl or "(<n>" in tmpl:
+                continue  # signed numbers (spreads, handicaps) are ambiguous
             words = tmpl + " " + " ".join((m.get("groupItemTitle") or "") for m in members)
-            up, down = any(w in words for w in UP_WORDS), any(w in words for w in DOWN_WORDS)
+            up, down = bool(UP_RE.search(words)), bool(DOWN_RE.search(words))
             if up == down:
                 continue
             direction = -1 if up else 1
@@ -265,10 +271,32 @@ def _negrisk_opps(g, books):
     return out
 
 
+def _direction_agrees(g, books):
+    """Sanity check on our reading of the ladder: across all pairs, the market's own mid prices
+    must mostly order the legs the way we claim. If most pairs disagree, our direction (or the
+    whole 'ladder') is wrong - a real arbitrage is a rare exception, not the majority."""
+    mids = []
+    for l in g["legs"]:
+        b = books.get(l["yes_token"])
+        if not b or b["bid"] is None or b["ask"] is None:
+            return False
+        mids.append((b["bid"][0] + b["ask"][0]) / 2)
+    agree = disagree = 0
+    for i in range(len(mids)):
+        for j in range(i + 1, len(mids)):
+            d = (mids[j] - mids[i]) * g["direction"]
+            if abs(d) < 0.01:
+                continue
+            agree, disagree = agree + (d > 0), disagree + (d < 0)
+    return agree + disagree > 0 and disagree <= 0.2 * (agree + disagree)
+
+
 def _ladder_opps(g, books):
     """For each pair where the looser leg (B) must be at least as likely as the stricter (A):
     buy YES on B at its ask and NO on A at 1 - A's bid; worth >= $1 whatever happens."""
     legs, out = g["legs"], []
+    if not _direction_agrees(g, books):
+        return out
     for i in range(len(legs)):
         for j in range(i + 1, len(legs)):
             lo, hi = legs[i], legs[j]

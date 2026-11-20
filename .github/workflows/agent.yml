@@ -57,8 +57,12 @@ jobs:
       - uses: actions/cache@v4
         with:
           path: /tmp/universe/universe.json
-          key: universe-${{ steps.day.outputs.day }}
-          restore-keys: universe-
+          # bump the version whenever group detection changes, so a stale universe is not reused
+          key: universe-v2-${{ steps.day.outputs.day }}
+          restore-keys: universe-v2-
+
+      - name: Safety tests (no trading if they fail)
+        run: python tests/test_arbitrage.py
 
       - name: Run every agent
         env:

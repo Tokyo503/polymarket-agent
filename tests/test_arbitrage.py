@@ -1,0 +1,54 @@
+"""Regression tests for ladder detection. Run: python -m pytest tests -q (or python tests/test_arbitrage.py)."""
+import os
+import sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
+
+import arbitrage as a  # noqa: E402
+
+
+def market(mid, question, title, end, bid=0.4, ask=0.41):
+    return {"id": mid, "question": question, "groupItemTitle": title, "endDate": end, "active": True,
+            "closed": False, "clobTokenIds": f'["y{mid}", "n{mid}"]', "bestBid": bid, "bestAsk": ask}
+
+
+def test_sports_spreads_are_not_ladders():
+    # The bug of 2026-11-20: "under" was found inside "Thunder" and spreads became a reversed ladder.
+    e = {"title": "Pelicans vs. Thunder", "tags": [{"slug": "nba"}], "markets": [
+        market(1, "Spread: Thunder (-12.5)", "Spread -12.5", "2026-11-21T00:00:00Z"),
+        market(2, "Spread: Thunder (-40.5)", "Spread -40.5", "2026-11-21T00:00:00Z")]}
+    assert a._ladder_groups(e) == []
+    e["tags"], e["title"] = [], "Thunder spreads"  # even without sports tags: signed numbers are refused
+    assert a._ladder_groups(e) == []
+
+
+def test_reach_threshold_direction():
+    e = {"title": "What price will Bitcoin hit in November?", "markets": [
+        market(1, "Will Bitcoin reach $90,000 in November?", "↑ 90,000", "2026-12-01T00:00:00Z"),
+        market(2, "Will Bitcoin reach $95,000 in November?", "↑ 95,000", "2026-12-01T00:00:00Z")]}
+    (g,) = a._ladder_groups(e)
+    assert g["direction"] == -1 and [l["value"] for l in g["legs"]] == [90000, 95000]
+
+
+def test_dates_without_year_take_their_own_market_year():
+    # The bug of 2026-11-19: "November 30" took the event's year (2027) and sorted after June 2027.
+    e = {"title": "Iran leadership change by...?", "endDate": "2027-07-01T00:00:00Z", "markets": [
+        market(1, "Iran leadership change by November 30?", "November 30", "2026-12-01T04:00:00Z"),
+        market(2, "Iran leadership change by June 30, 2027?", "June 30, 2027", "2027-07-01T04:00:00Z")]}
+    (g,) = a._ladder_groups(e)
+    assert g["direction"] == 1 and [l["title"] for l in g["legs"]] == ["November 30", "June 30, 2027"]
+
+
+def test_direction_check_rejects_a_ladder_the_market_orders_the_other_way():
+    g = {"direction": 1, "legs": [{"yes_token": f"y{i}"} for i in range(4)]}
+    falling = {f"y{i}": {"bid": (0.8 - 0.2 * i, 10), "ask": (0.81 - 0.2 * i, 10)} for i in range(4)}
+    rising = {f"y{i}": {"bid": (0.1 + 0.2 * i, 10), "ask": (0.11 + 0.2 * i, 10)} for i in range(4)}
+    assert not a._direction_agrees(g, falling)
+    assert a._direction_agrees(g, rising)
+
+
+if __name__ == "__main__":
+    for name, fn in list(globals().items()):
+        if name.startswith("test_"):
+            fn()
+            print("ok", name)

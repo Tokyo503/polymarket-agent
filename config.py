@@ -51,7 +51,7 @@ ARB_MIN_PROFIT_PCT = 0.01        # after fees
 ARB_MAX_DAYS = 90                # capital is locked until resolution
 ARB_EXCLUDE_TAG_IDS = [100639, 102127]  # single sports games and crypto up-or-down: floods of short
                                  # binary markets that crowd out the multi-outcome events
-ARB_MAX_PROFIT_PCT = 0.25          # bigger gaps are almost always a parsing or rules surprise:
+ARB_MAX_PROFIT_PCT = 0.10          # bigger gaps are almost always a parsing or rules surprise:
                                  # logged as suspicious, never traded
 ARB_UNIVERSE_MAX_AGE_H = 24       # rebuild the list of candidate groups once a day
 ARB_MIN_ANNUALIZED = 0.15        # and the lock must pay at least 15% a year (e.g. 1% needs <= 24 days)
