@@ -1,11 +1,42 @@
 {
  "created": "2026-11-19T09:28:41+00:00",
- "cash": 50.0,
+ "cash": 40.0,
  "status": "alive",
  "api_cost_total": 0.0,
  "searches_total": 0,
- "cycles": 6,
- "positions": [],
+ "cycles": 7,
+ "positions": [
+  {
+   "kind": "arb",
+   "arb_kind": "ladder",
+   "arb_key": "ld:6171179:6171181",
+   "event_id": "1250156",
+   "event": "What will Microsoft Corporation (MSFT) hit in November 2026?",
+   "question": "What will Microsoft Corporation (MSFT) hit in November 2026?",
+   "url": "https://polymarket.com/event/what-price-will-msft-hit-in-november-2026",
+   "side": "MIX",
+   "legs": [
+    {
+     "market_id": "6171181",
+     "side": "YES",
+     "title": "↑ $585"
+    },
+    {
+     "market_id": "6171179",
+     "side": "NO",
+     "title": "↑ $600"
+    }
+   ],
+   "stake": 10.0,
+   "shares": 10.1245,
+   "entry_price": 0.9877,
+   "edge": 0.0124,
+   "est_prob": null,
+   "end_date": null,
+   "opened_at": "2026-11-20T01:47:40+00:00",
+   "reasoning": "Ladder arbitrage (YES ↑ $585 + NO ↑ $600): 2 legs cost 0.9877 incl. 0.0007 fees, pay at least 1 at resolution (+1.24%, 11.1 days)."
+  }
+ ],
  "closed": [],
  "analyses": [],
  "log": [
@@ -14,7 +45,9 @@
   "2026-11-19T09:39:55+00:00  arbitrage: 683 multi-outcome events + 242 ladders (4244 pairs), 4 gaps >= 0%, 0 usable",
   "2026-11-19T09:41:05+00:00  arbitrage: 686 multi-outcome events + 242 ladders (4244 pairs), 4 gaps >= 0%, 0 usable",
   "2026-11-19T09:41:42+00:00  arbitrage: 686 multi-outcome events + 242 ladders (4244 pairs), 4 gaps >= 0%, 0 usable",
-  "2026-11-19T19:31:08+00:00  arbitrage: 686 multi-outcome events + 242 ladders (4244 pairs), 8 gaps >= 0%, 0 usable"
+  "2026-11-19T19:31:08+00:00  arbitrage: 686 multi-outcome events + 242 ladders (4244 pairs), 8 gaps >= 0%, 0 usable",
+  "2026-11-20T01:47:40+00:00  arbitrage: 686 multi-outcome events + 242 ladders (4244 pairs), 13 gaps >= 0%, 1 usable",
+  "2026-11-20T01:47:40+00:00  ARB ladder $10.00 on 'What will Microsoft Corporation (MSFT) hit in Nove' locks +1.24% in 11.1d"
  ],
  "profile": "arb",
  "equity_history": [
@@ -40,6 +73,10 @@
   ],
   [
    "2026-11-19T19:31:08+00:00",
+   50.0
+  ],
+  [
+   "2026-11-20T01:47:40+00:00",
    50.0
   ]
  ]
