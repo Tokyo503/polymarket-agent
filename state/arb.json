@@ -4,7 +4,7 @@
  "status": "alive",
  "api_cost_total": 0.0,
  "searches_total": 0,
- "cycles": 8,
+ "cycles": 9,
  "positions": [
   {
    "kind": "arb",
@@ -58,7 +58,8 @@
   "2026-11-20T10:09:26+00:00  ARB ladder $10.02 on 'Pelicans vs. Thunder' locks +24.58% in 0.6d",
   "2026-11-20T10:09:26+00:00  ARB ladder $10.02 on 'Pelicans vs. Thunder' locks +24.51% in 0.6d",
   "2026-11-20T10:09:26+00:00  ARB ladder $1.54 on 'Pelicans vs. Thunder' locks +24.44% in 0.6d",
-  "2026-11-20T11:05:06+00:00  VOIDED 5 Pelicans vs. Thunder 'ladder' baskets ($39.61 refunded): detection bug, fixed in arbitrage.py; they were never riskless"
+  "2026-11-20T11:05:06+00:00  VOIDED 5 Pelicans vs. Thunder 'ladder' baskets ($39.61 refunded): detection bug, fixed in arbitrage.py; they were never riskless",
+  "2026-11-20T11:06:31+00:00  arbitrage: 748 multi-outcome events + 233 ladders (4177 pairs), 12 gaps >= 0%, 0 usable"
  ],
  "profile": "arb",
  "equity_history": [
@@ -93,6 +94,10 @@
   [
    "2026-11-20T10:09:26+00:00",
    50.079
+  ],
+  [
+   "2026-11-20T11:06:31+00:00",
+   50.0889
   ]
  ],
  "voided": [
