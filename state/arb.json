@@ -1,10 +1,10 @@
 {
  "created": "2026-11-19T09:28:41+00:00",
- "cash": 40.01,
+ "cash": 30.013473499999996,
  "status": "alive",
  "api_cost_total": 0.0,
  "searches_total": 0,
- "cycles": 13,
+ "cycles": 14,
  "positions": [
   {
    "kind": "arb",
@@ -35,7 +35,72 @@
    "end_date": null,
    "opened_at": "2026-11-20T01:47:40+00:00",
    "reasoning": "Ladder arbitrage (YES ↑ $585 + NO ↑ $600): 2 legs cost 0.9877 incl. 0.0007 fees, pay at least 1 at resolution (+1.24%, 11.1 days).",
-   "mark": 0.9805
+   "mark": 0.985
+  },
+  {
+   "kind": "arb",
+   "arb_kind": "negrisk",
+   "arb_key": "nr:150178:YES",
+   "event_id": "150178",
+   "event": "China Annual Inflation 2026",
+   "question": "China Annual Inflation 2026",
+   "url": "https://polymarket.com/event/china-annual-inflation-2026",
+   "side": "YES",
+   "legs": [
+    {
+     "market_id": "1132791",
+     "side": "YES",
+     "title": "<-1.0%"
+    },
+    {
+     "market_id": "1132792",
+     "side": "YES",
+     "title": "-0.9 – -0.5%"
+    },
+    {
+     "market_id": "1132793",
+     "side": "YES",
+     "title": "-0.4 – 0.0%"
+    },
+    {
+     "market_id": "1132794",
+     "side": "YES",
+     "title": "0.1 – 0.5%"
+    },
+    {
+     "market_id": "1132795",
+     "side": "YES",
+     "title": "0.6 – 1.0%"
+    },
+    {
+     "market_id": "1132796",
+     "side": "YES",
+     "title": "1.1 – 1.5%"
+    },
+    {
+     "market_id": "1132797",
+     "side": "YES",
+     "title": "1.6 – 2.0%"
+    },
+    {
+     "market_id": "1132798",
+     "side": "YES",
+     "title": "2.5%+"
+    },
+    {
+     "market_id": "1237148",
+     "side": "YES",
+     "title": "2.0-2.4%"
+    }
+   ],
+   "stake": 10.0,
+   "shares": 10.3046,
+   "entry_price": 0.9701,
+   "edge": 0.0309,
+   "est_prob": null,
+   "end_date": null,
+   "opened_at": "2026-11-21T16:51:53+00:00",
+   "reasoning": "Sum-of-prices arbitrage: 9 legs cost 0.9701 incl. 0.0061 fees, pay at least 1 at resolution (+3.09%, 50.5 days)."
   }
  ],
  "closed": [],
@@ -63,7 +128,9 @@
   "2026-11-20T11:15:58+00:00  arbitrage: 750 multi-outcome events + 231 ladders (4175 pairs), 10 gaps >= 0%, 0 usable",
   "2026-11-20T18:39:40+00:00  arbitrage: 750 multi-outcome events + 231 ladders (4175 pairs), 8 gaps >= 0%, 0 usable",
   "2026-11-21T00:51:59+00:00  arbitrage: 750 multi-outcome events + 231 ladders (4175 pairs), 8 gaps >= 0%, 0 usable",
-  "2026-11-21T08:21:09+00:00  arbitrage: 750 multi-outcome events + 231 ladders (4175 pairs), 12 gaps >= 0%, 0 usable"
+  "2026-11-21T08:21:09+00:00  arbitrage: 750 multi-outcome events + 231 ladders (4175 pairs), 12 gaps >= 0%, 0 usable",
+  "2026-11-21T16:51:53+00:00  arbitrage: 863 multi-outcome events + 205 ladders (3905 pairs), 9 gaps >= 0%, 1 usable",
+  "2026-11-21T16:51:53+00:00  ARB negrisk $10.00 on 'China Annual Inflation 2026' locks +3.09% in 50.5d"
  ],
  "profile": "arb",
  "equity_history": [
@@ -118,6 +185,10 @@
   [
    "2026-11-21T08:21:09+00:00",
    49.9371
+  ],
+  [
+   "2026-11-21T16:51:53+00:00",
+   49.9826
   ]
  ],
  "voided": [
