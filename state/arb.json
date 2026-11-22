@@ -1,10 +1,10 @@
 {
  "created": "2026-11-19T09:28:41+00:00",
- "cash": 30.013473499999996,
+ "cash": 25.148973499999997,
  "status": "alive",
  "api_cost_total": 0.0,
  "searches_total": 0,
- "cycles": 16,
+ "cycles": 17,
  "positions": [
   {
    "kind": "arb",
@@ -35,7 +35,7 @@
    "end_date": null,
    "opened_at": "2026-11-20T01:47:40+00:00",
    "reasoning": "Ladder arbitrage (YES ↑ $585 + NO ↑ $600): 2 legs cost 0.9877 incl. 0.0007 fees, pay at least 1 at resolution (+1.24%, 11.1 days).",
-   "mark": 0.9815
+   "mark": 0.9794999999999999
   },
   {
    "kind": "arb",
@@ -101,7 +101,52 @@
    "end_date": null,
    "opened_at": "2026-11-21T16:51:53+00:00",
    "reasoning": "Sum-of-prices arbitrage: 9 legs cost 0.9701 incl. 0.0061 fees, pay at least 1 at resolution (+3.09%, 50.5 days).",
-   "mark": 0.9675
+   "mark": 0.975
+  },
+  {
+   "kind": "arb",
+   "arb_kind": "negrisk",
+   "arb_key": "nr:1280273:YES",
+   "event_id": "1280273",
+   "event": "Bank of Israel Decision in January?",
+   "question": "Bank of Israel Decision in January?",
+   "url": "https://polymarket.com/event/bank-of-israel-decision-in-january-2027",
+   "side": "YES",
+   "legs": [
+    {
+     "market_id": "6403131",
+     "side": "YES",
+     "title": "50+ bps decrease"
+    },
+    {
+     "market_id": "6403132",
+     "side": "YES",
+     "title": "25 bps decrease"
+    },
+    {
+     "market_id": "6403133",
+     "side": "YES",
+     "title": "No Change"
+    },
+    {
+     "market_id": "6403134",
+     "side": "YES",
+     "title": "25 bps increase"
+    },
+    {
+     "market_id": "6403135",
+     "side": "YES",
+     "title": "50+ bps increase"
+    }
+   ],
+   "stake": 4.86,
+   "shares": 5.0,
+   "entry_price": 0.9729,
+   "edge": 0.0279,
+   "est_prob": null,
+   "end_date": null,
+   "opened_at": "2026-11-22T11:38:02+00:00",
+   "reasoning": "Sum-of-prices arbitrage: 5 legs cost 0.9729 incl. 0.0059 fees, pay at least 1 at resolution (+2.79%, 43.5 days)."
   }
  ],
  "closed": [],
@@ -133,7 +178,9 @@
   "2026-11-21T16:51:53+00:00  arbitrage: 863 multi-outcome events + 205 ladders (3905 pairs), 9 gaps >= 0%, 1 usable",
   "2026-11-21T16:51:53+00:00  ARB negrisk $10.00 on 'China Annual Inflation 2026' locks +3.09% in 50.5d",
   "2026-11-21T22:14:14+00:00  arbitrage: 728 multi-outcome events + 231 ladders (4047 pairs), 14 gaps >= 0%, 0 usable",
-  "2026-11-22T02:20:59+00:00  arbitrage: 708 multi-outcome events + 234 ladders (4223 pairs), 10 gaps >= 0%, 0 usable"
+  "2026-11-22T02:20:59+00:00  arbitrage: 708 multi-outcome events + 234 ladders (4223 pairs), 10 gaps >= 0%, 0 usable",
+  "2026-11-22T11:38:02+00:00  arbitrage: 708 multi-outcome events + 234 ladders (4223 pairs), 16 gaps >= 0%, 1 usable",
+  "2026-11-22T11:38:02+00:00  ARB negrisk $4.86 on 'Bank of Israel Decision in January?' locks +2.79% in 43.5d"
  ],
  "profile": "arb",
  "equity_history": [
@@ -200,6 +247,10 @@
   [
    "2026-11-22T02:20:59+00:00",
    49.9204
+  ],
+  [
+   "2026-11-22T11:38:02+00:00",
+   49.9774
   ]
  ],
  "voided": [
