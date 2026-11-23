@@ -58,7 +58,7 @@
    "end_date": null,
    "opened_at": "2026-11-17T04:37:47+00:00",
    "reasoning": "Sum-of-prices arbitrage: 7 legs cost 0.9532 incl. 0.0132 fees, pay 1 at resolution (+4.91%, 55.0 days).",
-   "mark": 0.961
+   "mark": 0.97
   }
  ],
  "closed": [],
@@ -255,6 +255,10 @@
   [
    "2026-11-23T00:57:19+00:00",
    50.0445
+  ],
+  [
+   "2026-11-23T09:13:08+00:00",
+   50.0958
   ]
  ]
 }
