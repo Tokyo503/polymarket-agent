@@ -1,10 +1,10 @@
 {
  "created": "2026-11-19T09:28:41+00:00",
- "cash": 24.161673499999996,
+ "cash": 23.205473499999997,
  "status": "alive",
  "api_cost_total": 0.0,
  "searches_total": 0,
- "cycles": 27,
+ "cycles": 28,
  "positions": [
   {
    "kind": "arb",
@@ -101,7 +101,7 @@
    "end_date": null,
    "opened_at": "2026-11-21T16:51:53+00:00",
    "reasoning": "Sum-of-prices arbitrage: 9 legs cost 0.9701 incl. 0.0061 fees, pay at least 1 at resolution (+3.09%, 50.5 days).",
-   "mark": 1.0335
+   "mark": 1.0255
   },
   {
    "kind": "arb",
@@ -194,6 +194,61 @@
    "opened_at": "2026-11-22T19:49:16+00:00",
    "reasoning": "Sum-of-prices arbitrage: 5 legs cost 0.9873 incl. 0.0023 fees, pay at least 1 at resolution (+1.28%, 25.2 days).",
    "mark": 1.0015
+  },
+  {
+   "kind": "arb",
+   "arb_kind": "negrisk",
+   "arb_key": "nr:1405125:YES",
+   "event_id": "1405125",
+   "event": "2028 presidential odds leader on December 31?",
+   "question": "2028 presidential odds leader on December 31?",
+   "url": "https://polymarket.com/event/2028-presidential-odds-leader-on-december-31",
+   "side": "YES",
+   "legs": [
+    {
+     "market_id": "7104763",
+     "side": "YES",
+     "title": "Jon Ossoff"
+    },
+    {
+     "market_id": "7104764",
+     "side": "YES",
+     "title": "JD Vance"
+    },
+    {
+     "market_id": "7104765",
+     "side": "YES",
+     "title": "Marco Rubio"
+    },
+    {
+     "market_id": "7104766",
+     "side": "YES",
+     "title": "Alexandria Ocasio-Cortez"
+    },
+    {
+     "market_id": "7104767",
+     "side": "YES",
+     "title": "Gavin Newsom"
+    },
+    {
+     "market_id": "7104768",
+     "side": "YES",
+     "title": "Ron DeSantis"
+    },
+    {
+     "market_id": "7104769",
+     "side": "YES",
+     "title": "Other"
+    }
+   ],
+   "stake": 0.96,
+   "shares": 1.0,
+   "entry_price": 0.9562,
+   "edge": 0.0458,
+   "est_prob": null,
+   "end_date": null,
+   "opened_at": "2026-11-26T15:26:18+00:00",
+   "reasoning": "Sum-of-prices arbitrage: 7 legs cost 0.9562 incl. 0.0042 fees, pay at least 1 at resolution (+4.58%, 35.1 days)."
   }
  ],
  "closed": [],
@@ -238,7 +293,9 @@
   "2026-11-25T02:34:53+00:00  arbitrage: 686 multi-outcome events + 230 ladders (4220 pairs), 6 gaps >= 0%, 0 usable",
   "2026-11-25T13:09:33+00:00  arbitrage: 706 multi-outcome events + 255 ladders (4719 pairs), 4 gaps >= 0%, 0 usable",
   "2026-11-25T22:37:31+00:00  arbitrage: 651 multi-outcome events + 272 ladders (5004 pairs), 8 gaps >= 0%, 0 usable",
-  "2026-11-26T05:10:22+00:00  arbitrage: 636 multi-outcome events + 273 ladders (4817 pairs), 7 gaps >= 0%, 0 usable"
+  "2026-11-26T05:10:22+00:00  arbitrage: 636 multi-outcome events + 273 ladders (4817 pairs), 7 gaps >= 0%, 0 usable",
+  "2026-11-26T15:26:18+00:00  arbitrage: 636 multi-outcome events + 273 ladders (4817 pairs), 5 gaps >= 0%, 1 usable",
+  "2026-11-26T15:26:18+00:00  ARB negrisk $0.96 on '2028 presidential odds leader on December 31?' locks +4.58% in 35.1d"
  ],
  "profile": "arb",
  "equity_history": [
@@ -349,6 +406,10 @@
   [
    "2026-11-26T05:10:22+00:00",
    51.0197
+  ],
+  [
+   "2026-11-26T15:26:18+00:00",
+   50.9373
   ]
  ],
  "voided": [
