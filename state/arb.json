@@ -4,7 +4,7 @@
  "status": "alive",
  "api_cost_total": 0.0,
  "searches_total": 0,
- "cycles": 36,
+ "cycles": 42,
  "positions": [
   {
    "kind": "arb",
@@ -101,7 +101,7 @@
    "end_date": null,
    "opened_at": "2026-11-21T16:51:53+00:00",
    "reasoning": "Sum-of-prices arbitrage: 9 legs cost 0.9701 incl. 0.0061 fees, pay at least 1 at resolution (+3.09%, 50.5 days).",
-   "mark": 0.9714999999999999
+   "mark": 0.9665
   },
   {
    "kind": "arb",
@@ -147,7 +147,7 @@
    "end_date": null,
    "opened_at": "2026-11-22T11:38:02+00:00",
    "reasoning": "Sum-of-prices arbitrage: 5 legs cost 0.9729 incl. 0.0059 fees, pay at least 1 at resolution (+2.79%, 43.5 days).",
-   "mark": 1.014
+   "mark": 1.016
   },
   {
    "kind": "arb",
@@ -304,7 +304,13 @@
   "2026-11-27T01:45:11+00:00  arbitrage: 697 multi-outcome events + 247 ladders (4350 pairs), 12 gaps >= 0%, 0 usable",
   "2026-11-27T01:50:13+00:00  arbitrage: 697 multi-outcome events + 247 ladders (4350 pairs), 10 gaps >= 0%, 0 usable",
   "2026-11-27T01:55:09+00:00  arbitrage: 697 multi-outcome events + 247 ladders (4350 pairs), 12 gaps >= 0%, 0 usable",
-  "2026-11-27T02:00:12+00:00  arbitrage: 697 multi-outcome events + 247 ladders (4350 pairs), 11 gaps >= 0%, 0 usable"
+  "2026-11-27T02:00:12+00:00  arbitrage: 697 multi-outcome events + 247 ladders (4350 pairs), 11 gaps >= 0%, 0 usable",
+  "2026-11-27T02:05:12+00:00  arbitrage: 697 multi-outcome events + 247 ladders (4350 pairs), 12 gaps >= 0%, 0 usable",
+  "2026-11-27T02:10:09+00:00  arbitrage: 697 multi-outcome events + 247 ladders (4350 pairs), 13 gaps >= 0%, 0 usable",
+  "2026-11-27T02:15:12+00:00  arbitrage: 697 multi-outcome events + 247 ladders (4350 pairs), 13 gaps >= 0%, 0 usable",
+  "2026-11-27T02:20:14+00:00  arbitrage: 697 multi-outcome events + 247 ladders (4350 pairs), 13 gaps >= 0%, 0 usable",
+  "2026-11-27T02:25:10+00:00  arbitrage: 697 multi-outcome events + 247 ladders (4350 pairs), 12 gaps >= 0%, 0 usable",
+  "2026-11-27T02:30:13+00:00  arbitrage: 697 multi-outcome events + 247 ladders (4350 pairs), 11 gaps >= 0%, 0 usable"
  ],
  "profile": "arb",
  "equity_history": [
@@ -451,6 +457,30 @@
   [
    "2026-11-27T02:00:12+00:00",
    50.3576
+  ],
+  [
+   "2026-11-27T02:05:12+00:00",
+   50.6327
+  ],
+  [
+   "2026-11-27T02:10:09+00:00",
+   50.6276
+  ],
+  [
+   "2026-11-27T02:15:12+00:00",
+   50.3565
+  ],
+  [
+   "2026-11-27T02:20:14+00:00",
+   50.2403
+  ],
+  [
+   "2026-11-27T02:25:10+00:00",
+   50.2403
+  ],
+  [
+   "2026-11-27T02:30:13+00:00",
+   50.3161
   ]
  ],
  "voided": [
