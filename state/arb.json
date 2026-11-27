@@ -4,7 +4,7 @@
  "status": "alive",
  "api_cost_total": 0.0,
  "searches_total": 0,
- "cycles": 30,
+ "cycles": 36,
  "positions": [
   {
    "kind": "arb",
@@ -101,7 +101,7 @@
    "end_date": null,
    "opened_at": "2026-11-21T16:51:53+00:00",
    "reasoning": "Sum-of-prices arbitrage: 9 legs cost 0.9701 incl. 0.0061 fees, pay at least 1 at resolution (+3.09%, 50.5 days).",
-   "mark": 1.006
+   "mark": 0.9714999999999999
   },
   {
    "kind": "arb",
@@ -147,7 +147,7 @@
    "end_date": null,
    "opened_at": "2026-11-22T11:38:02+00:00",
    "reasoning": "Sum-of-prices arbitrage: 5 legs cost 0.9729 incl. 0.0059 fees, pay at least 1 at resolution (+2.79%, 43.5 days).",
-   "mark": 1.013
+   "mark": 1.014
   },
   {
    "kind": "arb",
@@ -298,7 +298,13 @@
   "2026-11-26T15:26:18+00:00  arbitrage: 636 multi-outcome events + 273 ladders (4817 pairs), 5 gaps >= 0%, 1 usable",
   "2026-11-26T15:26:18+00:00  ARB negrisk $0.96 on '2028 presidential odds leader on December 31?' locks +4.58% in 35.1d",
   "2026-11-27T00:39:49+00:00  arbitrage: 636 multi-outcome events + 273 ladders (4817 pairs), 8 gaps >= 0%, 0 usable",
-  "2026-11-27T01:32:53+00:00  arbitrage: 697 multi-outcome events + 247 ladders (4350 pairs), 6 gaps >= 0%, 0 usable"
+  "2026-11-27T01:32:53+00:00  arbitrage: 697 multi-outcome events + 247 ladders (4350 pairs), 6 gaps >= 0%, 0 usable",
+  "2026-11-27T01:35:09+00:00  arbitrage: 697 multi-outcome events + 247 ladders (4350 pairs), 8 gaps >= 0%, 0 usable",
+  "2026-11-27T01:40:12+00:00  arbitrage: 697 multi-outcome events + 247 ladders (4350 pairs), 8 gaps >= 0%, 0 usable",
+  "2026-11-27T01:45:11+00:00  arbitrage: 697 multi-outcome events + 247 ladders (4350 pairs), 12 gaps >= 0%, 0 usable",
+  "2026-11-27T01:50:13+00:00  arbitrage: 697 multi-outcome events + 247 ladders (4350 pairs), 10 gaps >= 0%, 0 usable",
+  "2026-11-27T01:55:09+00:00  arbitrage: 697 multi-outcome events + 247 ladders (4350 pairs), 12 gaps >= 0%, 0 usable",
+  "2026-11-27T02:00:12+00:00  arbitrage: 697 multi-outcome events + 247 ladders (4350 pairs), 11 gaps >= 0%, 0 usable"
  ],
  "profile": "arb",
  "equity_history": [
@@ -421,6 +427,30 @@
   [
    "2026-11-27T01:32:53+00:00",
    50.7082
+  ],
+  [
+   "2026-11-27T01:35:09+00:00",
+   50.703
+  ],
+  [
+   "2026-11-27T01:40:12+00:00",
+   50.6869
+  ],
+  [
+   "2026-11-27T01:45:11+00:00",
+   50.6921
+  ],
+  [
+   "2026-11-27T01:50:13+00:00",
+   50.6424
+  ],
+  [
+   "2026-11-27T01:55:09+00:00",
+   50.6424
+  ],
+  [
+   "2026-11-27T02:00:12+00:00",
+   50.3576
   ]
  ],
  "voided": [
