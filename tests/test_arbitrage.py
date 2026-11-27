@@ -68,6 +68,37 @@ def test_duplicates_need_same_rules_and_dates():
     assert a._duplicate_groups(same) == []
 
 
+def _nr_event(markets):
+    return {"id": 1, "title": "Who wins?", "negRisk": True, "markets": markets}
+
+
+def test_negrisk_skips_outcomes_already_resolved_no():
+    open1 = market(1, "Will A win?", "A", "2026-12-31T00:00:00Z")
+    open2 = market(2, "Will B win?", "B", "2026-12-31T00:00:00Z")
+    dropped = {**market(3, "Will C win?", "C", "2026-12-31T00:00:00Z"), "closed": True, "active": False,
+               "outcomePrices": '["0", "1"]'}
+    g = a._negrisk_group(_nr_event([open1, open2, dropped]))
+    assert g and [l["market_id"] for l in g["legs"]] == ["1", "2"] and g["resolved_no"] == 1
+
+
+def test_negrisk_rejects_event_with_a_closed_yes_or_unclear_outcome():
+    open1 = market(1, "Will A win?", "A", "2026-12-31T00:00:00Z")
+    open2 = market(2, "Will B win?", "B", "2026-12-31T00:00:00Z")
+    for prices in ('["1", "0"]', '["0.5", "0.5"]', None):
+        closed = {**market(3, "Will C win?", "C", "2026-12-31T00:00:00Z"), "closed": True,
+                  "outcomePrices": prices}
+        assert a._negrisk_group(_nr_event([open1, open2, closed])) is None, prices
+
+
+def test_negrisk_needs_two_open_outcomes_and_no_augmented_events():
+    open1 = market(1, "Will A win?", "A", "2026-12-31T00:00:00Z")
+    dropped = {**market(3, "Will C win?", "C", "2026-12-31T00:00:00Z"), "closed": True,
+               "outcomePrices": '["0", "1"]'}
+    assert a._negrisk_group(_nr_event([open1, dropped])) is None
+    open2 = market(2, "Will B win?", "B", "2026-12-31T00:00:00Z")
+    assert a._negrisk_group({**_nr_event([open1, open2]), "negRiskAugmented": True}) is None
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):

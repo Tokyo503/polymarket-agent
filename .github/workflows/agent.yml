@@ -66,15 +66,16 @@ jobs:
         with:
           path: /tmp/universe/universe.json
           # bump the version whenever group detection changes, so a stale universe is not reused
-          key: universe-v3-${{ steps.day.outputs.day }}
-          restore-keys: universe-v3-
+          key: universe-v4-${{ steps.day.outputs.day }}
+          restore-keys: universe-v4-
 
       - name: Safety tests (no trading if they fail)
         run: python tests/test_arbitrage.py
 
       - name: Scan
+        # No ANTHROPIC_API_KEY: the project runs free (only the arb agent is active), and without
+        # the key agent.py falls back to free mode for every profile.
         env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           MAX_MINUTES: ${{ github.event.inputs.max_minutes || '340' }}
         run: |
           private=$(gh api "repos/$REPO" --jq .private)

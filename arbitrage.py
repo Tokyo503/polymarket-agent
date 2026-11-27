@@ -189,13 +189,34 @@ def _negrisk_group(e):
     if not e.get("negRisk") or e.get("negRiskAugmented"):
         return None
     ms = e.get("markets") or []
-    if len(ms) < 2 or any(m.get("closed") or not m.get("active") or not m.get("acceptingOrders", True)
-                          for m in ms):
+    # Outcomes that already resolved NO (a candidate who dropped out, a range that is no longer
+    # possible) pay nothing whichever way the event ends, so the basket is the outcomes still open.
+    # Any other closed market (resolved YES, or not cleanly 0/1) means the event is settled or odd.
+    open_ms, resolved_no = [], 0
+    for m in ms:
+        if m.get("closed"):
+            if _closed_no(m):
+                resolved_no += 1
+                continue
+            return None
+        if not m.get("active") or not m.get("acceptingOrders", True):
+            return None
+        open_ms.append(m)
+    if len(open_ms) < 2:
         return None
-    legs = [_leg(m) for m in ms]
+    legs = [_leg(m) for m in open_ms]
     if any(l is None for l in legs):
         return None
-    return {"kind": "negrisk", "legs": legs}
+    return {"kind": "negrisk", "legs": legs, "resolved_no": resolved_no}
+
+
+def _closed_no(m):
+    """True only for a closed market whose final price is a clean NO (YES <= 1c)."""
+    try:
+        yes = float(json.loads(m.get("outcomePrices") or "[]")[0])
+    except (ValueError, TypeError, IndexError):
+        return False
+    return yes <= 0.01
 
 
 def _norm_question(q):
