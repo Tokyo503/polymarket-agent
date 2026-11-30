@@ -1,10 +1,10 @@
 {
  "created": "2026-11-19T09:28:41+00:00",
- "cash": 3.2453327599999966,
+ "cash": 0.3999999999999999,
  "status": "alive",
  "api_cost_total": 0.0,
  "searches_total": 0,
- "cycles": 242,
+ "cycles": 243,
  "positions": [
   {
    "kind": "arb",
@@ -35,7 +35,7 @@
    "end_date": null,
    "opened_at": "2026-11-20T01:47:40+00:00",
    "reasoning": "Ladder arbitrage (YES ↑ $585 + NO ↑ $600): 2 legs cost 0.9877 incl. 0.0007 fees, pay at least 1 at resolution (+1.24%, 11.1 days).",
-   "mark": 0.992
+   "mark": 0.9944999999999999
   },
   {
    "kind": "arb",
@@ -101,7 +101,7 @@
    "end_date": null,
    "opened_at": "2026-11-21T16:51:53+00:00",
    "reasoning": "Sum-of-prices arbitrage: 9 legs cost 0.9701 incl. 0.0061 fees, pay at least 1 at resolution (+3.09%, 50.5 days).",
-   "mark": 0.869
+   "mark": 0.891
   },
   {
    "kind": "arb",
@@ -371,7 +371,77 @@
    "end_date": null,
    "opened_at": "2026-11-29T20:25:08+00:00",
    "reasoning": "Sum-of-prices arbitrage: 10 legs cost 0.9799 incl. 0.0059 fees, pay at least 1 at resolution (+2.05%, 52.4 days).",
-   "mark": 0.8879999999999999
+   "mark": 0.889
+  },
+  {
+   "kind": "arb",
+   "arb_kind": "negrisk",
+   "arb_key": "nr:181671:YES",
+   "event_id": "181671",
+   "event": "Brazil Annual Inflation 2026",
+   "question": "Brazil Annual Inflation 2026",
+   "url": "https://polymarket.com/event/brazil-annual-inflation-2026",
+   "side": "YES",
+   "legs": [
+    {
+     "market_id": "1243896",
+     "side": "YES",
+     "title": "<3.00%"
+    },
+    {
+     "market_id": "1243897",
+     "side": "YES",
+     "title": "3.00-3.49%"
+    },
+    {
+     "market_id": "1243898",
+     "side": "YES",
+     "title": "3.50-3.99%"
+    },
+    {
+     "market_id": "1243899",
+     "side": "YES",
+     "title": "4.00-4.49%"
+    },
+    {
+     "market_id": "1243900",
+     "side": "YES",
+     "title": "4.50-4.99%"
+    },
+    {
+     "market_id": "1243901",
+     "side": "YES",
+     "title": "5.00-5.49%"
+    },
+    {
+     "market_id": "1243902",
+     "side": "YES",
+     "title": "5.50-5.99%"
+    },
+    {
+     "market_id": "1243903",
+     "side": "YES",
+     "title": "6.00-6.49%"
+    },
+    {
+     "market_id": "1243904",
+     "side": "YES",
+     "title": "6.50-6.99%"
+    },
+    {
+     "market_id": "1243905",
+     "side": "YES",
+     "title": "7.00%+"
+    }
+   ],
+   "stake": 2.85,
+   "shares": 2.9031,
+   "entry_price": 0.9801,
+   "edge": 0.0203,
+   "est_prob": null,
+   "end_date": null,
+   "opened_at": "2026-11-30T00:55:09+00:00",
+   "reasoning": "Sum-of-prices arbitrage: 10 legs cost 0.9801 incl. 0.0061 fees, pay at least 1 at resolution (+2.03%, 44.2 days)."
   }
  ],
  "closed": [],
@@ -654,7 +724,9 @@
   "2026-11-30T00:35:07+00:00  arbitrage: 781 multi-outcome events + 264 ladders (5017 pairs), 9 gaps >= 0%, 0 usable",
   "2026-11-30T00:40:09+00:00  arbitrage: 781 multi-outcome events + 264 ladders (5017 pairs), 9 gaps >= 0%, 0 usable",
   "2026-11-30T00:45:08+00:00  arbitrage: 781 multi-outcome events + 264 ladders (5017 pairs), 8 gaps >= 0%, 0 usable",
-  "2026-11-30T00:50:09+00:00  arbitrage: 781 multi-outcome events + 264 ladders (5017 pairs), 8 gaps >= 0%, 0 usable"
+  "2026-11-30T00:50:09+00:00  arbitrage: 781 multi-outcome events + 264 ladders (5017 pairs), 8 gaps >= 0%, 0 usable",
+  "2026-11-30T00:55:09+00:00  arbitrage: 781 multi-outcome events + 264 ladders (5017 pairs), 9 gaps >= 0%, 1 usable",
+  "2026-11-30T00:55:09+00:00  ARB negrisk $2.85 on 'Brazil Annual Inflation 2026' locks +2.03% in 44.2d"
  ],
  "profile": "arb",
  "equity_history": [
@@ -1625,6 +1697,10 @@
   [
    "2026-11-30T00:50:09+00:00",
    48.6887
+  ],
+  [
+   "2026-11-30T00:55:09+00:00",
+   48.951
   ]
  ],
  "voided": [
