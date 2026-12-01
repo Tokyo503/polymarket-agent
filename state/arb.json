@@ -1,42 +1,11 @@
 {
  "created": "2026-11-19T09:28:41+00:00",
- "cash": 0.3999999999999999,
+ "cash": 10.5245,
  "status": "alive",
  "api_cost_total": 0.0,
  "searches_total": 0,
- "cycles": 316,
+ "cycles": 317,
  "positions": [
-  {
-   "kind": "arb",
-   "arb_kind": "ladder",
-   "arb_key": "ld:6171179:6171181",
-   "event_id": "1250156",
-   "event": "What will Microsoft Corporation (MSFT) hit in November 2026?",
-   "question": "What will Microsoft Corporation (MSFT) hit in November 2026?",
-   "url": "https://polymarket.com/event/what-price-will-msft-hit-in-november-2026",
-   "side": "MIX",
-   "legs": [
-    {
-     "market_id": "6171181",
-     "side": "YES",
-     "title": "↑ $585"
-    },
-    {
-     "market_id": "6171179",
-     "side": "NO",
-     "title": "↑ $600"
-    }
-   ],
-   "stake": 10.0,
-   "shares": 10.1245,
-   "entry_price": 0.9877,
-   "edge": 0.0124,
-   "est_prob": null,
-   "end_date": null,
-   "opened_at": "2026-11-20T01:47:40+00:00",
-   "reasoning": "Ladder arbitrage (YES ↑ $585 + NO ↑ $600): 2 legs cost 0.9877 incl. 0.0007 fees, pay at least 1 at resolution (+1.24%, 11.1 days).",
-   "mark": 0.995
-  },
   {
    "kind": "arb",
    "arb_kind": "negrisk",
@@ -101,7 +70,7 @@
    "end_date": null,
    "opened_at": "2026-11-21T16:51:53+00:00",
    "reasoning": "Sum-of-prices arbitrage: 9 legs cost 0.9701 incl. 0.0061 fees, pay at least 1 at resolution (+3.09%, 50.5 days).",
-   "mark": 1.056
+   "mark": 1.018
   },
   {
    "kind": "arb",
@@ -147,7 +116,7 @@
    "end_date": null,
    "opened_at": "2026-11-22T11:38:02+00:00",
    "reasoning": "Sum-of-prices arbitrage: 5 legs cost 0.9729 incl. 0.0059 fees, pay at least 1 at resolution (+2.79%, 43.5 days).",
-   "mark": 1.018
+   "mark": 1.037
   },
   {
    "kind": "arb",
@@ -193,7 +162,7 @@
    "end_date": null,
    "opened_at": "2026-11-22T19:49:16+00:00",
    "reasoning": "Sum-of-prices arbitrage: 5 legs cost 0.9873 incl. 0.0023 fees, pay at least 1 at resolution (+1.28%, 25.2 days).",
-   "mark": 1.008
+   "mark": 1.0015
   },
   {
    "kind": "arb",
@@ -249,7 +218,7 @@
    "end_date": null,
    "opened_at": "2026-11-26T15:26:18+00:00",
    "reasoning": "Sum-of-prices arbitrage: 7 legs cost 0.9562 incl. 0.0042 fees, pay at least 1 at resolution (+4.58%, 35.1 days).",
-   "mark": 1.0185
+   "mark": 1.027
   },
   {
    "kind": "arb",
@@ -300,7 +269,7 @@
    "end_date": null,
    "opened_at": "2026-11-28T11:57:53+00:00",
    "reasoning": "Sum-of-prices arbitrage: 6 legs cost 0.9868 incl. 0.0038 fees, pay at least 1 at resolution (+1.34%, 6.2 days).",
-   "mark": 0.9974999999999999
+   "mark": 0.996
   },
   {
    "kind": "arb",
@@ -371,7 +340,7 @@
    "end_date": null,
    "opened_at": "2026-11-29T20:25:08+00:00",
    "reasoning": "Sum-of-prices arbitrage: 10 legs cost 0.9799 incl. 0.0059 fees, pay at least 1 at resolution (+2.05%, 52.4 days).",
-   "mark": 0.9450000000000001
+   "mark": 0.9510000000000001
   },
   {
    "kind": "arb",
@@ -442,14 +411,48 @@
    "end_date": null,
    "opened_at": "2026-11-30T00:55:09+00:00",
    "reasoning": "Sum-of-prices arbitrage: 10 legs cost 0.9801 incl. 0.0061 fees, pay at least 1 at resolution (+2.03%, 44.2 days).",
-   "mark": 1.0145
+   "mark": 1.0210000000000001
   }
  ],
- "closed": [],
+ "closed": [
+  {
+   "kind": "arb",
+   "arb_kind": "ladder",
+   "arb_key": "ld:6171179:6171181",
+   "event_id": "1250156",
+   "event": "What will Microsoft Corporation (MSFT) hit in November 2026?",
+   "question": "What will Microsoft Corporation (MSFT) hit in November 2026?",
+   "url": "https://polymarket.com/event/what-price-will-msft-hit-in-november-2026",
+   "side": "MIX",
+   "legs": [
+    {
+     "market_id": "6171181",
+     "side": "YES",
+     "title": "↑ $585"
+    },
+    {
+     "market_id": "6171179",
+     "side": "NO",
+     "title": "↑ $600"
+    }
+   ],
+   "stake": 10.0,
+   "shares": 10.1245,
+   "entry_price": 0.9877,
+   "edge": 0.0124,
+   "est_prob": null,
+   "end_date": null,
+   "opened_at": "2026-11-20T01:47:40+00:00",
+   "reasoning": "Ladder arbitrage (YES ↑ $585 + NO ↑ $600): 2 legs cost 0.9877 incl. 0.0007 fees, pay at least 1 at resolution (+1.24%, 11.1 days).",
+   "mark": 0.995,
+   "closed_at": "2026-12-01T02:30:15+00:00",
+   "payout": 10.1245,
+   "pnl": 0.1245,
+   "result": "WIN"
+  }
+ ],
  "analyses": [],
  "log": [
-  "2026-11-27T02:20:14+00:00  arbitrage: 697 multi-outcome events + 247 ladders (4350 pairs), 13 gaps >= 0%, 0 usable",
-  "2026-11-27T02:25:10+00:00  arbitrage: 697 multi-outcome events + 247 ladders (4350 pairs), 12 gaps >= 0%, 0 usable",
   "2026-11-27T02:30:13+00:00  arbitrage: 697 multi-outcome events + 247 ladders (4350 pairs), 11 gaps >= 0%, 0 usable",
   "2026-11-27T02:35:10+00:00  arbitrage: 697 multi-outcome events + 247 ladders (4350 pairs), 10 gaps >= 0%, 0 usable",
   "2026-11-27T02:40:12+00:00  arbitrage: 697 multi-outcome events + 247 ladders (4350 pairs), 11 gaps >= 0%, 0 usable",
@@ -747,7 +750,9 @@
   "2026-11-30T07:30:07+00:00  cash $0.40 too low to think; waiting for open positions to settle",
   "2026-11-30T07:35:08+00:00  cash $0.40 too low to think; waiting for open positions to settle",
   "2026-11-30T07:40:08+00:00  cash $0.40 too low to think; waiting for open positions to settle",
-  "2026-11-30T11:49:51+00:00  cash $0.40 too low to think; waiting for open positions to settle"
+  "2026-11-30T11:49:51+00:00  cash $0.40 too low to think; waiting for open positions to settle",
+  "2026-12-01T02:30:15+00:00  SETTLED WIN arb MIX 'What will Microsoft Corporation (MSFT) hit in November 2026?' pnl +0.12",
+  "2026-12-01T02:30:54+00:00  arbitrage: 687 multi-outcome events + 270 ladders (3442 pairs), 6 gaps >= 0%, 0 usable"
  ],
  "profile": "arb",
  "equity_history": [
@@ -2014,6 +2019,10 @@
   [
    "2026-11-30T11:49:51+00:00",
    51.125
+  ],
+  [
+   "2026-12-01T02:30:54+00:00",
+   50.9467
   ]
  ],
  "voided": [
