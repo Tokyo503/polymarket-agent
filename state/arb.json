@@ -1,10 +1,10 @@
 {
  "created": "2026-11-19T09:28:41+00:00",
- "cash": 10.5245,
+ "cash": 9.460987,
  "status": "alive",
  "api_cost_total": 0.0,
  "searches_total": 0,
- "cycles": 320,
+ "cycles": 321,
  "positions": [
   {
    "kind": "arb",
@@ -162,7 +162,7 @@
    "end_date": null,
    "opened_at": "2026-11-22T19:49:16+00:00",
    "reasoning": "Sum-of-prices arbitrage: 5 legs cost 0.9873 incl. 0.0023 fees, pay at least 1 at resolution (+1.28%, 25.2 days).",
-   "mark": 0.9924999999999999
+   "mark": 0.993
   },
   {
    "kind": "arb",
@@ -269,7 +269,7 @@
    "end_date": null,
    "opened_at": "2026-11-28T11:57:53+00:00",
    "reasoning": "Sum-of-prices arbitrage: 6 legs cost 0.9868 incl. 0.0038 fees, pay at least 1 at resolution (+1.34%, 6.2 days).",
-   "mark": 0.996
+   "mark": 1.001
   },
   {
    "kind": "arb",
@@ -340,7 +340,7 @@
    "end_date": null,
    "opened_at": "2026-11-29T20:25:08+00:00",
    "reasoning": "Sum-of-prices arbitrage: 10 legs cost 0.9799 incl. 0.0059 fees, pay at least 1 at resolution (+2.05%, 52.4 days).",
-   "mark": 0.9420000000000001
+   "mark": 0.9415
   },
   {
    "kind": "arb",
@@ -411,7 +411,102 @@
    "end_date": null,
    "opened_at": "2026-11-30T00:55:09+00:00",
    "reasoning": "Sum-of-prices arbitrage: 10 legs cost 0.9801 incl. 0.0061 fees, pay at least 1 at resolution (+2.03%, 44.2 days).",
-   "mark": 0.979
+   "mark": 0.977
+  },
+  {
+   "kind": "arb",
+   "arb_kind": "negrisk",
+   "arb_key": "nr:1418268:YES",
+   "event_id": "1418268",
+   "event": "How many GTA VI units sold reported before 2027?",
+   "question": "How many GTA VI units sold reported before 2027?",
+   "url": "https://polymarket.com/event/how-many-gta-vi-units-sold-reported-before-2027",
+   "side": "YES",
+   "legs": [
+    {
+     "market_id": "7150902",
+     "side": "YES",
+     "title": "<9M"
+    },
+    {
+     "market_id": "7150903",
+     "side": "YES",
+     "title": "9M to 12M"
+    },
+    {
+     "market_id": "7150904",
+     "side": "YES",
+     "title": "12M to 15M"
+    },
+    {
+     "market_id": "7150905",
+     "side": "YES",
+     "title": "15M to 18M"
+    },
+    {
+     "market_id": "7150906",
+     "side": "YES",
+     "title": "18M to 21M"
+    },
+    {
+     "market_id": "7150907",
+     "side": "YES",
+     "title": "21M to 24M"
+    },
+    {
+     "market_id": "7150908",
+     "side": "YES",
+     "title": "24M to 27M"
+    },
+    {
+     "market_id": "7150909",
+     "side": "YES",
+     "title": "27M to 30M"
+    },
+    {
+     "market_id": "7150910",
+     "side": "YES",
+     "title": "30M to 33M"
+    },
+    {
+     "market_id": "7150911",
+     "side": "YES",
+     "title": "33M to 36M"
+    },
+    {
+     "market_id": "7150912",
+     "side": "YES",
+     "title": "36M to 39M"
+    },
+    {
+     "market_id": "7150913",
+     "side": "YES",
+     "title": "39M to 42M"
+    },
+    {
+     "market_id": "7150914",
+     "side": "YES",
+     "title": "42M to 45M"
+    },
+    {
+     "market_id": "7150915",
+     "side": "YES",
+     "title": "45M to 48M"
+    },
+    {
+     "market_id": "7150916",
+     "side": "YES",
+     "title": "48M+"
+    }
+   ],
+   "stake": 1.06,
+   "shares": 1.09,
+   "entry_price": 0.9757,
+   "edge": 0.025,
+   "est_prob": null,
+   "end_date": null,
+   "opened_at": "2026-12-03T17:43:51+00:00",
+   "reasoning": "Sum-of-prices arbitrage: 15 legs cost 0.9757 incl. 0.0067 fees, pay at least 1 at resolution (+2.50%, 28.5 days)."
   }
  ],
  "closed": [
@@ -453,8 +548,6 @@
  ],
  "analyses": [],
  "log": [
-  "2026-11-27T02:45:09+00:00  arbitrage: 697 multi-outcome events + 247 ladders (4350 pairs), 11 gaps >= 0%, 0 usable",
-  "2026-11-27T02:50:13+00:00  arbitrage: 697 multi-outcome events + 247 ladders (4350 pairs), 10 gaps >= 0%, 0 usable",
   "2026-11-27T02:55:10+00:00  arbitrage: 697 multi-outcome events + 247 ladders (4350 pairs), 9 gaps >= 0%, 0 usable",
   "2026-11-27T03:00:12+00:00  arbitrage: 697 multi-outcome events + 247 ladders (4350 pairs), 9 gaps >= 0%, 0 usable",
   "2026-11-27T03:05:15+00:00  arbitrage: 697 multi-outcome events + 247 ladders (4350 pairs), 10 gaps >= 0%, 0 usable",
@@ -752,7 +845,9 @@
   "2026-12-01T02:30:54+00:00  arbitrage: 687 multi-outcome events + 270 ladders (3442 pairs), 6 gaps >= 0%, 0 usable",
   "2026-12-01T21:28:04+00:00  arbitrage: 687 multi-outcome events + 270 ladders (3442 pairs), 5 gaps >= 0%, 0 usable",
   "2026-12-02T17:34:00+00:00  arbitrage: 553 multi-outcome events + 246 ladders (2919 pairs), 1 gaps >= 0%, 0 usable",
-  "2026-12-03T17:37:09+00:00  arbitrage: 461 multi-outcome events + 253 ladders (3087 pairs), 10 gaps >= 0%, 0 usable"
+  "2026-12-03T17:37:09+00:00  arbitrage: 461 multi-outcome events + 253 ladders (3087 pairs), 10 gaps >= 0%, 0 usable",
+  "2026-12-03T17:43:51+00:00  arbitrage: 461 multi-outcome events + 253 ladders (3087 pairs), 12 gaps >= 0%, 1 usable",
+  "2026-12-03T17:43:51+00:00  ARB negrisk $1.06 on 'How many GTA VI units sold reported before 2027?' locks +2.50% in 28.5d"
  ],
  "profile": "arb",
  "equity_history": [
@@ -2035,6 +2130,10 @@
   [
    "2026-12-03T17:37:09+00:00",
    50.2839
+  ],
+  [
+   "2026-12-03T17:43:51+00:00",
+   50.3235
   ]
  ],
  "voided": [
