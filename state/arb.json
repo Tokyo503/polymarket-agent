@@ -1,10 +1,10 @@
 {
  "created": "2026-11-19T09:28:41+00:00",
- "cash": 4.666486999999999,
+ "cash": 0.40000000000000036,
  "status": "alive",
  "api_cost_total": 0.0,
  "searches_total": 0,
- "cycles": 391,
+ "cycles": 393,
  "positions": [
   {
    "kind": "arb",
@@ -162,7 +162,7 @@
    "end_date": null,
    "opened_at": "2026-11-22T19:49:16+00:00",
    "reasoning": "Sum-of-prices arbitrage: 5 legs cost 0.9873 incl. 0.0023 fees, pay at least 1 at resolution (+1.28%, 25.2 days).",
-   "mark": 0.9844999999999999
+   "mark": 0.985
   },
   {
    "kind": "arb",
@@ -340,7 +340,7 @@
    "end_date": null,
    "opened_at": "2026-11-29T20:25:08+00:00",
    "reasoning": "Sum-of-prices arbitrage: 10 legs cost 0.9799 incl. 0.0059 fees, pay at least 1 at resolution (+2.05%, 52.4 days).",
-   "mark": 0.7905
+   "mark": 0.8475
   },
   {
    "kind": "arb",
@@ -411,7 +411,7 @@
    "end_date": null,
    "opened_at": "2026-11-30T00:55:09+00:00",
    "reasoning": "Sum-of-prices arbitrage: 10 legs cost 0.9801 incl. 0.0061 fees, pay at least 1 at resolution (+2.03%, 44.2 days).",
-   "mark": 0.9815
+   "mark": 0.9805
   },
   {
    "kind": "arb",
@@ -507,7 +507,7 @@
    "end_date": null,
    "opened_at": "2026-12-03T17:43:51+00:00",
    "reasoning": "Sum-of-prices arbitrage: 15 legs cost 0.9757 incl. 0.0067 fees, pay at least 1 at resolution (+2.50%, 28.5 days).",
-   "mark": 1.054
+   "mark": 1.0545
   },
   {
    "kind": "arb",
@@ -564,6 +564,61 @@
    "opened_at": "2026-12-03T18:40:10+00:00",
    "reasoning": "Sum-of-prices arbitrage: 7 legs cost 0.9589 incl. 0.0079 fees, pay at least 1 at resolution (+4.29%, 73.4 days).",
    "mark": 0.9380000000000001
+  },
+  {
+   "kind": "arb",
+   "arb_kind": "negrisk",
+   "arb_key": "nr:1464214:YES",
+   "event_id": "1464214",
+   "event": "\"The Hunger Games: Sunrise on the Reaping\" total domestic gross by December 31?",
+   "question": "\"The Hunger Games: Sunrise on the Reaping\" total domestic gross by December 31?",
+   "url": "https://polymarket.com/event/the-hunger-games-sunrise-on-the-reaping-total-domestic-gross-by-december-31",
+   "side": "YES",
+   "legs": [
+    {
+     "market_id": "7371818",
+     "side": "YES",
+     "title": "<300M"
+    },
+    {
+     "market_id": "7371819",
+     "side": "YES",
+     "title": "300-320M"
+    },
+    {
+     "market_id": "7371820",
+     "side": "YES",
+     "title": "320-340M"
+    },
+    {
+     "market_id": "7371821",
+     "side": "YES",
+     "title": "340-360M"
+    },
+    {
+     "market_id": "7371822",
+     "side": "YES",
+     "title": "360-380M"
+    },
+    {
+     "market_id": "7371823",
+     "side": "YES",
+     "title": "380-400M"
+    },
+    {
+     "market_id": "7371824",
+     "side": "YES",
+     "title": "400M+"
+    }
+   ],
+   "stake": 4.27,
+   "shares": 4.3625,
+   "entry_price": 0.978,
+   "edge": 0.0225,
+   "est_prob": null,
+   "end_date": null,
+   "opened_at": "2026-12-03T23:35:22+00:00",
+   "reasoning": "Sum-of-prices arbitrage: 7 legs cost 0.9780 incl. 0.0060 fees, pay at least 1 at resolution (+2.25%, 28.2 days)."
   }
  ],
  "closed": [
@@ -605,9 +660,6 @@
  ],
  "analyses": [],
  "log": [
-  "2026-11-27T07:15:12+00:00  arbitrage: 697 multi-outcome events + 247 ladders (4350 pairs), 8 gaps >= 0%, 0 usable",
-  "2026-11-27T07:15:12+00:00  SUSPICIOUS gap +10.2% on 'Apple’s Market Cap end of 2026?' (negrisk): not traded, likely a parsing or rules surprise",
-  "2026-11-27T09:45:00+00:00  arbitrage: 697 multi-outcome events + 247 ladders (4350 pairs), 11 gaps >= 0%, 0 usable",
   "2026-11-27T19:30:44+00:00  arbitrage: 697 multi-outcome events + 247 ladders (4350 pairs), 7 gaps >= 0%, 0 usable",
   "2026-11-28T02:47:19+00:00  arbitrage: 754 multi-outcome events + 267 ladders (5291 pairs), 5 gaps >= 0%, 0 usable",
   "2026-11-28T02:50:11+00:00  arbitrage: 754 multi-outcome events + 267 ladders (5291 pairs), 5 gaps >= 0%, 0 usable",
@@ -904,7 +956,10 @@
   "2026-12-03T23:15:21+00:00  arbitrage: 461 multi-outcome events + 253 ladders (3087 pairs), 8 gaps >= 0%, 0 usable",
   "2026-12-03T23:20:21+00:00  arbitrage: 461 multi-outcome events + 253 ladders (3087 pairs), 7 gaps >= 0%, 0 usable",
   "2026-12-03T23:25:10+00:00  arbitrage: 461 multi-outcome events + 253 ladders (3087 pairs), 8 gaps >= 0%, 0 usable",
-  "2026-12-03T23:25:54+00:00  arbitrage: 461 multi-outcome events + 253 ladders (3087 pairs), 8 gaps >= 0%, 0 usable"
+  "2026-12-03T23:25:54+00:00  arbitrage: 461 multi-outcome events + 253 ladders (3087 pairs), 8 gaps >= 0%, 0 usable",
+  "2026-12-03T23:30:10+00:00  arbitrage: 461 multi-outcome events + 253 ladders (3087 pairs), 9 gaps >= 0%, 0 usable",
+  "2026-12-03T23:35:22+00:00  arbitrage: 461 multi-outcome events + 253 ladders (3087 pairs), 8 gaps >= 0%, 1 usable",
+  "2026-12-03T23:35:22+00:00  ARB negrisk $4.27 on '\"The Hunger Games: Sunrise on the Reaping\" total d' locks +2.25% in 28.2d"
  ],
  "profile": "arb",
  "equity_history": [
@@ -2471,6 +2526,14 @@
   [
    "2026-12-03T23:25:54+00:00",
    48.9194
+  ],
+  [
+   "2026-12-03T23:30:10+00:00",
+   48.9194
+  ],
+  [
+   "2026-12-03T23:35:22+00:00",
+   49.5046
   ]
  ],
  "voided": [
