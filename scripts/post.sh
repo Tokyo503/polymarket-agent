@@ -3,7 +3,12 @@
 # Needs GH_TOKEN, REPO, OWNER. FORCE_REPORT=1 posts the report now.
 set -u
 title="Agent daily report"
-num=$(gh api "repos/$REPO/issues?state=open&per_page=100" --jq ".[] | select(.title == \"$title\") | .number" | head -1)
+# the oldest open issue with this title; never create one when the listing itself failed
+# (a failed listing during the 2026-11-28 long runs created a duplicate, issue #5)
+if ! list=$(gh api "repos/$REPO/issues?state=open&per_page=100" --jq ".[] | select(.title == \"$title\") | .number"); then
+  echo "could not list issues; skipping posts this time"; exit 0
+fi
+num=$(echo "$list" | sort -n | head -1)
 if [ -z "$num" ]; then
   num=$(gh api "repos/$REPO/issues" -f title="$title" \
     -f body="Daily comparison of the paper-trading agents, plus instant trade alerts." --jq .number)
