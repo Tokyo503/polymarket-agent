@@ -4,7 +4,7 @@
  "status": "alive",
  "api_cost_total": 0.0,
  "searches_total": 0,
- "cycles": 321,
+ "cycles": 327,
  "positions": [
   {
    "kind": "arb",
@@ -70,7 +70,7 @@
    "end_date": null,
    "opened_at": "2026-11-21T16:51:53+00:00",
    "reasoning": "Sum-of-prices arbitrage: 9 legs cost 0.9701 incl. 0.0061 fees, pay at least 1 at resolution (+3.09%, 50.5 days).",
-   "mark": 1.0175
+   "mark": 1.0165
   },
   {
    "kind": "arb",
@@ -162,7 +162,7 @@
    "end_date": null,
    "opened_at": "2026-11-22T19:49:16+00:00",
    "reasoning": "Sum-of-prices arbitrage: 5 legs cost 0.9873 incl. 0.0023 fees, pay at least 1 at resolution (+1.28%, 25.2 days).",
-   "mark": 0.993
+   "mark": 0.997
   },
   {
    "kind": "arb",
@@ -269,7 +269,7 @@
    "end_date": null,
    "opened_at": "2026-11-28T11:57:53+00:00",
    "reasoning": "Sum-of-prices arbitrage: 6 legs cost 0.9868 incl. 0.0038 fees, pay at least 1 at resolution (+1.34%, 6.2 days).",
-   "mark": 1.001
+   "mark": 0.9810000000000001
   },
   {
    "kind": "arb",
@@ -340,7 +340,7 @@
    "end_date": null,
    "opened_at": "2026-11-29T20:25:08+00:00",
    "reasoning": "Sum-of-prices arbitrage: 10 legs cost 0.9799 incl. 0.0059 fees, pay at least 1 at resolution (+2.05%, 52.4 days).",
-   "mark": 0.9415
+   "mark": 0.9430000000000001
   },
   {
    "kind": "arb",
@@ -411,7 +411,7 @@
    "end_date": null,
    "opened_at": "2026-11-30T00:55:09+00:00",
    "reasoning": "Sum-of-prices arbitrage: 10 legs cost 0.9801 incl. 0.0061 fees, pay at least 1 at resolution (+2.03%, 44.2 days).",
-   "mark": 0.977
+   "mark": 0.973
   },
   {
    "kind": "arb",
@@ -506,7 +506,8 @@
    "est_prob": null,
    "end_date": null,
    "opened_at": "2026-12-03T17:43:51+00:00",
-   "reasoning": "Sum-of-prices arbitrage: 15 legs cost 0.9757 incl. 0.0067 fees, pay at least 1 at resolution (+2.50%, 28.5 days)."
+   "reasoning": "Sum-of-prices arbitrage: 15 legs cost 0.9757 incl. 0.0067 fees, pay at least 1 at resolution (+2.50%, 28.5 days).",
+   "mark": 0.8455
   }
  ],
  "closed": [
@@ -548,12 +549,6 @@
  ],
  "analyses": [],
  "log": [
-  "2026-11-27T02:55:10+00:00  arbitrage: 697 multi-outcome events + 247 ladders (4350 pairs), 9 gaps >= 0%, 0 usable",
-  "2026-11-27T03:00:12+00:00  arbitrage: 697 multi-outcome events + 247 ladders (4350 pairs), 9 gaps >= 0%, 0 usable",
-  "2026-11-27T03:05:15+00:00  arbitrage: 697 multi-outcome events + 247 ladders (4350 pairs), 10 gaps >= 0%, 0 usable",
-  "2026-11-27T03:10:10+00:00  arbitrage: 697 multi-outcome events + 247 ladders (4350 pairs), 9 gaps >= 0%, 0 usable",
-  "2026-11-27T03:15:13+00:00  arbitrage: 697 multi-outcome events + 247 ladders (4350 pairs), 10 gaps >= 0%, 0 usable",
-  "2026-11-27T03:20:14+00:00  arbitrage: 697 multi-outcome events + 247 ladders (4350 pairs), 11 gaps >= 0%, 0 usable",
   "2026-11-27T03:25:09+00:00  arbitrage: 697 multi-outcome events + 247 ladders (4350 pairs), 12 gaps >= 0%, 0 usable",
   "2026-11-27T03:30:14+00:00  arbitrage: 697 multi-outcome events + 247 ladders (4350 pairs), 9 gaps >= 0%, 0 usable",
   "2026-11-27T03:35:09+00:00  arbitrage: 697 multi-outcome events + 247 ladders (4350 pairs), 11 gaps >= 0%, 0 usable",
@@ -847,7 +842,13 @@
   "2026-12-02T17:34:00+00:00  arbitrage: 553 multi-outcome events + 246 ladders (2919 pairs), 1 gaps >= 0%, 0 usable",
   "2026-12-03T17:37:09+00:00  arbitrage: 461 multi-outcome events + 253 ladders (3087 pairs), 10 gaps >= 0%, 0 usable",
   "2026-12-03T17:43:51+00:00  arbitrage: 461 multi-outcome events + 253 ladders (3087 pairs), 12 gaps >= 0%, 1 usable",
-  "2026-12-03T17:43:51+00:00  ARB negrisk $1.06 on 'How many GTA VI units sold reported before 2027?' locks +2.50% in 28.5d"
+  "2026-12-03T17:43:51+00:00  ARB negrisk $1.06 on 'How many GTA VI units sold reported before 2027?' locks +2.50% in 28.5d",
+  "2026-12-03T17:45:13+00:00  arbitrage: 461 multi-outcome events + 253 ladders (3087 pairs), 11 gaps >= 0%, 0 usable",
+  "2026-12-03T17:50:20+00:00  arbitrage: 461 multi-outcome events + 253 ladders (3087 pairs), 11 gaps >= 0%, 0 usable",
+  "2026-12-03T17:55:12+00:00  arbitrage: 461 multi-outcome events + 253 ladders (3087 pairs), 11 gaps >= 0%, 0 usable",
+  "2026-12-03T18:00:21+00:00  arbitrage: 461 multi-outcome events + 253 ladders (3087 pairs), 12 gaps >= 0%, 0 usable",
+  "2026-12-03T18:05:10+00:00  arbitrage: 461 multi-outcome events + 253 ladders (3087 pairs), 11 gaps >= 0%, 0 usable",
+  "2026-12-03T18:10:20+00:00  arbitrage: 461 multi-outcome events + 253 ladders (3087 pairs), 12 gaps >= 0%, 0 usable"
  ],
  "profile": "arb",
  "equity_history": [
@@ -2134,6 +2135,30 @@
   [
    "2026-12-03T17:43:51+00:00",
    50.3235
+  ],
+  [
+   "2026-12-03T17:45:13+00:00",
+   50.1739
+  ],
+  [
+   "2026-12-03T17:50:20+00:00",
+   49.9242
+  ],
+  [
+   "2026-12-03T17:55:12+00:00",
+   50.0732
+  ],
+  [
+   "2026-12-03T18:00:21+00:00",
+   50.0319
+  ],
+  [
+   "2026-12-03T18:05:11+00:00",
+   50.0348
+  ],
+  [
+   "2026-12-03T18:10:20+00:00",
+   49.9791
   ]
  ],
  "voided": [
