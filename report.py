@@ -104,9 +104,9 @@ def build():
         if op["closed"]:
             L.append(f"- عمر الفرصة المعتاد: بين {op['median_life_min_h']:.1f} و{op['median_life_max_h']:.1f} ساعة "
                      f"({op['seen_once']} منها ظهرت في فحص واحد فقط)")
-        if op.get("usable_median_life_max_h") is not None:
-            L.append(f"- الفرص الصالحة للتداول تعيش عادةً بين {op['usable_median_life_min_h']:.1f} و"
-                     f"{op['usable_median_life_max_h']:.1f} ساعة (الصغيرة تختفي بسرعة، والصالحة تبقى أطول)")
+        if op.get("precise_big_n"):
+            L.append(f"- الفجوات 1% فأكثر المقيسة بدقة (فحوص متقاربة): {op['precise_big_n']}، "
+                     f"وعمرها المعتاد نحو {op['precise_big_median_life_h']:.1f} ساعة")
     else:
         L.append("- لا فحوصات مسجلة بعد.")
     L.append("")

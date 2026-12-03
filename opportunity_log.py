@@ -78,7 +78,10 @@ def summary(days=7):
             "median_life_min_h": med([e["lived_at_least_h"] for e in closed]),
             "median_life_max_h": med([e["lived_at_most_h"] for e in closed]),
             "seen_once": sum(1 for e in closed if e["scans"] == 1),
-            "usable_median_life_min_h": med([e["lived_at_least_h"] for e in closed if e["usable"]]),
-            "usable_median_life_max_h": med([e["lived_at_most_h"] for e in closed if e["usable"]]),
+            # Only lifetimes measured between scans <= 15 min apart are trustworthy: with hours between
+            # scans the upper bound is the scan gap, not the gap's life (this misled a 2026-12-03 reading).
+            "precise_big_n": len(precise := [e for e in closed if e["max_profit"] >= 0.01
+                                             and e["lived_at_most_h"] - e["lived_at_least_h"] <= 0.25]),
+            "precise_big_median_life_h": med([e["lived_at_most_h"] for e in precise]),
             "by_kind": {k: sum(1 for e in closed + list(log["open"].values()) if e["kind"] == k)
                         for k in ("negrisk", "ladder")}}
