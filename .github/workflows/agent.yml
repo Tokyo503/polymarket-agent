@@ -78,8 +78,13 @@ jobs:
         env:
           MAX_MINUTES: ${{ github.event.inputs.max_minutes || '340' }}
         run: |
-          private=$(gh api "repos/$REPO" --jq .private)
-          if [ "$private" = "true" ]; then budget=0; echo "private repo: one cycle"; else budget=$MAX_MINUTES; echo "public repo: scanning for $budget minutes"; fi
+          # Long scanning only when the API positively says the repo is public. Any error or odd
+          # answer means one cycle: on 2026-11-27..30 failed checks were read as 'public' and four
+          # private runs scanned for ~5.7 hours each (~1,375 Actions minutes).
+          private=""
+          for i in 1 2 3; do private=$(gh api "repos/$REPO" --jq .private 2>/dev/null) && break; sleep 5; done
+          echo "visibility check answered: '${private}'"
+          if [ "$private" = "false" ]; then budget=$MAX_MINUTES; echo "public repo: scanning for $budget minutes"; else budget=0; echo "private (or unknown): one cycle"; fi
           start=$(date +%s); n=0
           while :; do
             n=$((n + 1))
@@ -90,8 +95,10 @@ jobs:
             last=0; [ "$elapsed" -ge "$budget" ] && last=1
             # save + alerts every 6th cycle (~30 min) and at the end; alerts sooner if a trade happened
             if [ $((n % 6)) -eq 1 ] || [ "$last" = 1 ] || [ -s state/cache/alerts.json ]; then
-              bash scripts/save_state.sh || echo "::warning::save failed"
+              # post first: it consumes state/cache/alerts.json, so the saved state no longer holds
+              # alerts that were already sent (the old order re-sent one alert for 12 days)
               FORCE_REPORT=0 bash scripts/post.sh || echo "::warning::post failed"
+              bash scripts/save_state.sh || echo "::warning::save failed"
             fi
             [ "$last" = 1 ] && break
             sleep $(( 300 - $(date +%s) % 300 ))   # next 5-minute mark
