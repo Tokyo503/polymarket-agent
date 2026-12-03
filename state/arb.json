@@ -4,7 +4,7 @@
  "status": "alive",
  "api_cost_total": 0.0,
  "searches_total": 0,
- "cycles": 381,
+ "cycles": 387,
  "positions": [
   {
    "kind": "arb",
@@ -70,7 +70,7 @@
    "end_date": null,
    "opened_at": "2026-11-21T16:51:53+00:00",
    "reasoning": "Sum-of-prices arbitrage: 9 legs cost 0.9701 incl. 0.0061 fees, pay at least 1 at resolution (+3.09%, 50.5 days).",
-   "mark": 1.018
+   "mark": 1.0230000000000001
   },
   {
    "kind": "arb",
@@ -162,7 +162,7 @@
    "end_date": null,
    "opened_at": "2026-11-22T19:49:16+00:00",
    "reasoning": "Sum-of-prices arbitrage: 5 legs cost 0.9873 incl. 0.0023 fees, pay at least 1 at resolution (+1.28%, 25.2 days).",
-   "mark": 0.9874999999999999
+   "mark": 0.9834999999999999
   },
   {
    "kind": "arb",
@@ -411,7 +411,7 @@
    "end_date": null,
    "opened_at": "2026-11-30T00:55:09+00:00",
    "reasoning": "Sum-of-prices arbitrage: 10 legs cost 0.9801 incl. 0.0061 fees, pay at least 1 at resolution (+2.03%, 44.2 days).",
-   "mark": 0.9944999999999999
+   "mark": 0.9620000000000001
   },
   {
    "kind": "arb",
@@ -507,7 +507,7 @@
    "end_date": null,
    "opened_at": "2026-12-03T17:43:51+00:00",
    "reasoning": "Sum-of-prices arbitrage: 15 legs cost 0.9757 incl. 0.0067 fees, pay at least 1 at resolution (+2.50%, 28.5 days).",
-   "mark": 0.958
+   "mark": 1.048
   },
   {
    "kind": "arb",
@@ -563,7 +563,7 @@
    "end_date": null,
    "opened_at": "2026-12-03T18:40:10+00:00",
    "reasoning": "Sum-of-prices arbitrage: 7 legs cost 0.9589 incl. 0.0079 fees, pay at least 1 at resolution (+4.29%, 73.4 days).",
-   "mark": 0.8735
+   "mark": 0.928
   }
  ],
  "closed": [
@@ -605,12 +605,6 @@
  ],
  "analyses": [],
  "log": [
-  "2026-11-27T06:50:10+00:00  arbitrage: 697 multi-outcome events + 247 ladders (4350 pairs), 8 gaps >= 0%, 0 usable",
-  "2026-11-27T06:50:10+00:00  SUSPICIOUS gap +10.2% on 'Apple’s Market Cap end of 2026?' (negrisk): not traded, likely a parsing or rules surprise",
-  "2026-11-27T06:55:13+00:00  arbitrage: 697 multi-outcome events + 247 ladders (4350 pairs), 8 gaps >= 0%, 0 usable",
-  "2026-11-27T06:55:13+00:00  SUSPICIOUS gap +10.2% on 'Apple’s Market Cap end of 2026?' (negrisk): not traded, likely a parsing or rules surprise",
-  "2026-11-27T07:00:09+00:00  arbitrage: 697 multi-outcome events + 247 ladders (4350 pairs), 10 gaps >= 0%, 0 usable",
-  "2026-11-27T07:00:09+00:00  SUSPICIOUS gap +10.2% on 'Apple’s Market Cap end of 2026?' (negrisk): not traded, likely a parsing or rules surprise",
   "2026-11-27T07:05:12+00:00  arbitrage: 697 multi-outcome events + 247 ladders (4350 pairs), 8 gaps >= 0%, 0 usable",
   "2026-11-27T07:05:12+00:00  SUSPICIOUS gap +10.2% on 'Apple’s Market Cap end of 2026?' (negrisk): not traded, likely a parsing or rules surprise",
   "2026-11-27T07:10:08+00:00  arbitrage: 697 multi-outcome events + 247 ladders (4350 pairs), 8 gaps >= 0%, 0 usable",
@@ -904,7 +898,13 @@
   "2026-12-03T22:25:10+00:00  arbitrage: 461 multi-outcome events + 253 ladders (3087 pairs), 10 gaps >= 0%, 0 usable",
   "2026-12-03T22:30:21+00:00  arbitrage: 461 multi-outcome events + 253 ladders (3087 pairs), 10 gaps >= 0%, 0 usable",
   "2026-12-03T22:35:23+00:00  arbitrage: 461 multi-outcome events + 253 ladders (3087 pairs), 10 gaps >= 0%, 0 usable",
-  "2026-12-03T22:40:15+00:00  arbitrage: 461 multi-outcome events + 253 ladders (3087 pairs), 10 gaps >= 0%, 0 usable"
+  "2026-12-03T22:40:15+00:00  arbitrage: 461 multi-outcome events + 253 ladders (3087 pairs), 10 gaps >= 0%, 0 usable",
+  "2026-12-03T22:45:17+00:00  arbitrage: 461 multi-outcome events + 253 ladders (3087 pairs), 10 gaps >= 0%, 0 usable",
+  "2026-12-03T22:50:23+00:00  arbitrage: 461 multi-outcome events + 253 ladders (3087 pairs), 12 gaps >= 0%, 0 usable",
+  "2026-12-03T22:55:10+00:00  arbitrage: 461 multi-outcome events + 253 ladders (3087 pairs), 11 gaps >= 0%, 0 usable",
+  "2026-12-03T23:00:22+00:00  arbitrage: 461 multi-outcome events + 253 ladders (3087 pairs), 11 gaps >= 0%, 0 usable",
+  "2026-12-03T23:05:18+00:00  arbitrage: 461 multi-outcome events + 253 ladders (3087 pairs), 10 gaps >= 0%, 0 usable",
+  "2026-12-03T23:10:15+00:00  arbitrage: 461 multi-outcome events + 253 ladders (3087 pairs), 8 gaps >= 0%, 0 usable"
  ],
  "profile": "arb",
  "equity_history": [
@@ -2431,6 +2431,30 @@
   [
    "2026-12-03T22:40:15+00:00",
    49.9815
+  ],
+  [
+   "2026-12-03T22:45:17+00:00",
+   50.1227
+  ],
+  [
+   "2026-12-03T22:50:23+00:00",
+   50.282
+  ],
+  [
+   "2026-12-03T22:55:10+00:00",
+   50.282
+  ],
+  [
+   "2026-12-03T23:00:22+00:00",
+   50.1493
+  ],
+  [
+   "2026-12-03T23:05:18+00:00",
+   50.4478
+  ],
+  [
+   "2026-12-03T23:10:15+00:00",
+   50.3052
   ]
  ],
  "voided": [
