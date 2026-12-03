@@ -1,10 +1,10 @@
 {
  "created": "2026-11-19T09:28:41+00:00",
- "cash": 9.460987,
+ "cash": 4.666486999999999,
  "status": "alive",
  "api_cost_total": 0.0,
  "searches_total": 0,
- "cycles": 327,
+ "cycles": 333,
  "positions": [
   {
    "kind": "arb",
@@ -70,7 +70,7 @@
    "end_date": null,
    "opened_at": "2026-11-21T16:51:53+00:00",
    "reasoning": "Sum-of-prices arbitrage: 9 legs cost 0.9701 incl. 0.0061 fees, pay at least 1 at resolution (+3.09%, 50.5 days).",
-   "mark": 1.0165
+   "mark": 1.016
   },
   {
    "kind": "arb",
@@ -162,7 +162,7 @@
    "end_date": null,
    "opened_at": "2026-11-22T19:49:16+00:00",
    "reasoning": "Sum-of-prices arbitrage: 5 legs cost 0.9873 incl. 0.0023 fees, pay at least 1 at resolution (+1.28%, 25.2 days).",
-   "mark": 0.997
+   "mark": 0.9984999999999999
   },
   {
    "kind": "arb",
@@ -340,7 +340,7 @@
    "end_date": null,
    "opened_at": "2026-11-29T20:25:08+00:00",
    "reasoning": "Sum-of-prices arbitrage: 10 legs cost 0.9799 incl. 0.0059 fees, pay at least 1 at resolution (+2.05%, 52.4 days).",
-   "mark": 0.9430000000000001
+   "mark": 0.9410000000000001
   },
   {
    "kind": "arb",
@@ -411,7 +411,7 @@
    "end_date": null,
    "opened_at": "2026-11-30T00:55:09+00:00",
    "reasoning": "Sum-of-prices arbitrage: 10 legs cost 0.9801 incl. 0.0061 fees, pay at least 1 at resolution (+2.03%, 44.2 days).",
-   "mark": 0.973
+   "mark": 0.9725
   },
   {
    "kind": "arb",
@@ -507,7 +507,62 @@
    "end_date": null,
    "opened_at": "2026-12-03T17:43:51+00:00",
    "reasoning": "Sum-of-prices arbitrage: 15 legs cost 0.9757 incl. 0.0067 fees, pay at least 1 at resolution (+2.50%, 28.5 days).",
-   "mark": 0.8455
+   "mark": 0.8515
+  },
+  {
+   "kind": "arb",
+   "arb_kind": "negrisk",
+   "arb_key": "nr:1353477:YES",
+   "event_id": "1353477",
+   "event": "Big Game: Gatorade Shower Color",
+   "question": "Big Game: Gatorade Shower Color",
+   "url": "https://polymarket.com/event/super-bowl-lxi-gatorade-shower-color",
+   "side": "YES",
+   "legs": [
+    {
+     "market_id": "6920590",
+     "side": "YES",
+     "title": "Blue"
+    },
+    {
+     "market_id": "6920591",
+     "side": "YES",
+     "title": "Orange"
+    },
+    {
+     "market_id": "6920592",
+     "side": "YES",
+     "title": "Green/Yellow"
+    },
+    {
+     "market_id": "6920593",
+     "side": "YES",
+     "title": "Red/Pink"
+    },
+    {
+     "market_id": "6920594",
+     "side": "YES",
+     "title": "Purple"
+    },
+    {
+     "market_id": "6920595",
+     "side": "YES",
+     "title": "Clear/Water"
+    },
+    {
+     "market_id": "6920596",
+     "side": "YES",
+     "title": "No Gatorade Shower"
+    }
+   ],
+   "stake": 4.79,
+   "shares": 5.0,
+   "entry_price": 0.9589,
+   "edge": 0.0429,
+   "est_prob": null,
+   "end_date": null,
+   "opened_at": "2026-12-03T18:40:10+00:00",
+   "reasoning": "Sum-of-prices arbitrage: 7 legs cost 0.9589 incl. 0.0079 fees, pay at least 1 at resolution (+4.29%, 73.4 days)."
   }
  ],
  "closed": [
@@ -549,13 +604,6 @@
  ],
  "analyses": [],
  "log": [
-  "2026-11-27T03:25:09+00:00  arbitrage: 697 multi-outcome events + 247 ladders (4350 pairs), 12 gaps >= 0%, 0 usable",
-  "2026-11-27T03:30:14+00:00  arbitrage: 697 multi-outcome events + 247 ladders (4350 pairs), 9 gaps >= 0%, 0 usable",
-  "2026-11-27T03:35:09+00:00  arbitrage: 697 multi-outcome events + 247 ladders (4350 pairs), 11 gaps >= 0%, 0 usable",
-  "2026-11-27T03:40:12+00:00  arbitrage: 697 multi-outcome events + 247 ladders (4350 pairs), 10 gaps >= 0%, 0 usable",
-  "2026-11-27T03:45:10+00:00  arbitrage: 697 multi-outcome events + 247 ladders (4350 pairs), 11 gaps >= 0%, 0 usable",
-  "2026-11-27T03:50:13+00:00  arbitrage: 697 multi-outcome events + 247 ladders (4350 pairs), 12 gaps >= 0%, 0 usable",
-  "2026-11-27T03:55:10+00:00  arbitrage: 697 multi-outcome events + 247 ladders (4350 pairs), 12 gaps >= 0%, 0 usable",
   "2026-11-27T04:00:13+00:00  arbitrage: 697 multi-outcome events + 247 ladders (4350 pairs), 10 gaps >= 0%, 0 usable",
   "2026-11-27T04:05:12+00:00  arbitrage: 697 multi-outcome events + 247 ladders (4350 pairs), 10 gaps >= 0%, 0 usable",
   "2026-11-27T04:10:13+00:00  arbitrage: 697 multi-outcome events + 247 ladders (4350 pairs), 12 gaps >= 0%, 0 usable",
@@ -848,7 +896,14 @@
   "2026-12-03T17:55:12+00:00  arbitrage: 461 multi-outcome events + 253 ladders (3087 pairs), 11 gaps >= 0%, 0 usable",
   "2026-12-03T18:00:21+00:00  arbitrage: 461 multi-outcome events + 253 ladders (3087 pairs), 12 gaps >= 0%, 0 usable",
   "2026-12-03T18:05:10+00:00  arbitrage: 461 multi-outcome events + 253 ladders (3087 pairs), 11 gaps >= 0%, 0 usable",
-  "2026-12-03T18:10:20+00:00  arbitrage: 461 multi-outcome events + 253 ladders (3087 pairs), 12 gaps >= 0%, 0 usable"
+  "2026-12-03T18:10:20+00:00  arbitrage: 461 multi-outcome events + 253 ladders (3087 pairs), 12 gaps >= 0%, 0 usable",
+  "2026-12-03T18:15:10+00:00  arbitrage: 461 multi-outcome events + 253 ladders (3087 pairs), 12 gaps >= 0%, 0 usable",
+  "2026-12-03T18:20:20+00:00  arbitrage: 461 multi-outcome events + 253 ladders (3087 pairs), 11 gaps >= 0%, 0 usable",
+  "2026-12-03T18:25:12+00:00  arbitrage: 461 multi-outcome events + 253 ladders (3087 pairs), 12 gaps >= 0%, 0 usable",
+  "2026-12-03T18:30:21+00:00  arbitrage: 461 multi-outcome events + 253 ladders (3087 pairs), 11 gaps >= 0%, 0 usable",
+  "2026-12-03T18:35:21+00:00  arbitrage: 461 multi-outcome events + 253 ladders (3087 pairs), 11 gaps >= 0%, 0 usable",
+  "2026-12-03T18:40:10+00:00  arbitrage: 461 multi-outcome events + 253 ladders (3087 pairs), 11 gaps >= 0%, 1 usable",
+  "2026-12-03T18:40:10+00:00  ARB negrisk $4.79 on 'Big Game: Gatorade Shower Color' locks +4.29% in 73.4d"
  ],
  "profile": "arb",
  "equity_history": [
@@ -2159,6 +2214,30 @@
   [
    "2026-12-03T18:10:20+00:00",
    49.9791
+  ],
+  [
+   "2026-12-03T18:15:10+00:00",
+   49.9791
+  ],
+  [
+   "2026-12-03T18:20:20+00:00",
+   49.9832
+  ],
+  [
+   "2026-12-03T18:25:12+00:00",
+   49.9817
+  ],
+  [
+   "2026-12-03T18:30:21+00:00",
+   49.9497
+  ],
+  [
+   "2026-12-03T18:35:21+00:00",
+   49.9599
+  ],
+  [
+   "2026-12-03T18:40:10+00:00",
+   49.9599
   ]
  ],
  "voided": [
