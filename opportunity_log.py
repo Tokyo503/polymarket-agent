@@ -78,5 +78,7 @@ def summary(days=7):
             "median_life_min_h": med([e["lived_at_least_h"] for e in closed]),
             "median_life_max_h": med([e["lived_at_most_h"] for e in closed]),
             "seen_once": sum(1 for e in closed if e["scans"] == 1),
+            "usable_median_life_min_h": med([e["lived_at_least_h"] for e in closed if e["usable"]]),
+            "usable_median_life_max_h": med([e["lived_at_most_h"] for e in closed if e["usable"]]),
             "by_kind": {k: sum(1 for e in closed + list(log["open"].values()) if e["kind"] == k)
                         for k in ("negrisk", "ladder")}}

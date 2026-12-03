@@ -6,9 +6,12 @@
     python agent.py --focus politics,economy   # only these market categories
 """
 import argparse
+import json
 import os
 import time
 from datetime import datetime, timedelta, timezone
+
+import requests
 
 import alerts
 import arbitrage
@@ -63,6 +66,36 @@ def settle_and_mark(s):
                             for l, m in zip(legs, ms))
             still_open.append(p)
     s["positions"] = still_open
+
+
+def check_basket_coverage(s):
+    """A sum-of-prices basket is riskless only while it holds every outcome. Polymarket can add
+    outcomes to an event later (a new candidate, a new range); then the basket no longer covers
+    everything. Alert once per position when that happens."""
+    for p in s["positions"]:
+        if p.get("arb_kind") != "negrisk" or p.get("coverage_alerted"):
+            continue
+        try:
+            e = requests.get(f"https://gamma-api.polymarket.com/events/{p['event_id']}", timeout=30).json()
+        except Exception:
+            continue
+        held = {l["market_id"] for l in p["legs"]}
+        extra = []
+        for m in e.get("markets") or []:
+            if str(m["id"]) in held:
+                continue
+            try:
+                yes_price = float(json.loads(m.get("outcomePrices") or "[]")[0])
+            except (ValueError, IndexError, TypeError):
+                yes_price = None
+            if not (m.get("closed") and yes_price == 0.0):  # an outcome already resolved NO is harmless
+                extra.append(m.get("groupItemTitle") or m.get("question", "?"))
+        if extra or e.get("negRiskAugmented"):
+            p["coverage_alerted"] = ledger.now()
+            log(s, f"COVERAGE BROKEN on '{p['event'][:50]}': new outcomes {extra[:5]}")
+            alerts.add(s.get("profile", "?"),
+                       f"تحذير: حدث **{p['event'][:70]}** أضاف خيارات جديدة ({'، '.join(extra[:5])}). "
+                       f"صفقة المراجحة عليه ({p['stake']:.2f}$) لم تعد مضمونة.")
 
 
 def run_arbitrage(s):
@@ -240,6 +273,7 @@ def cycle(s, brain):
         return
 
     evaluate_forecasts(s)
+    check_basket_coverage(s)
     run_arbitrage(s)
     if brain is None:  # free mode
         return
