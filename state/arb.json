@@ -4,7 +4,7 @@
  "status": "alive",
  "api_cost_total": 0.0,
  "searches_total": 0,
- "cycles": 409,
+ "cycles": 415,
  "positions": [
   {
    "kind": "arb",
@@ -70,7 +70,7 @@
    "end_date": null,
    "opened_at": "2026-11-21T16:51:53+00:00",
    "reasoning": "Sum-of-prices arbitrage: 9 legs cost 0.9701 incl. 0.0061 fees, pay at least 1 at resolution (+3.09%, 50.5 days).",
-   "mark": 0.883
+   "mark": 0.9255
   },
   {
    "kind": "arb",
@@ -116,7 +116,7 @@
    "end_date": null,
    "opened_at": "2026-11-22T11:38:02+00:00",
    "reasoning": "Sum-of-prices arbitrage: 5 legs cost 0.9729 incl. 0.0059 fees, pay at least 1 at resolution (+2.79%, 43.5 days).",
-   "mark": 0.9550000000000001
+   "mark": 0.9665
   },
   {
    "kind": "arb",
@@ -162,7 +162,7 @@
    "end_date": null,
    "opened_at": "2026-11-22T19:49:16+00:00",
    "reasoning": "Sum-of-prices arbitrage: 5 legs cost 0.9873 incl. 0.0023 fees, pay at least 1 at resolution (+1.28%, 25.2 days).",
-   "mark": 0.988
+   "mark": 0.9855
   },
   {
    "kind": "arb",
@@ -340,7 +340,7 @@
    "end_date": null,
    "opened_at": "2026-11-29T20:25:08+00:00",
    "reasoning": "Sum-of-prices arbitrage: 10 legs cost 0.9799 incl. 0.0059 fees, pay at least 1 at resolution (+2.05%, 52.4 days).",
-   "mark": 0.9085
+   "mark": 0.905
   },
   {
    "kind": "arb",
@@ -411,7 +411,7 @@
    "end_date": null,
    "opened_at": "2026-11-30T00:55:09+00:00",
    "reasoning": "Sum-of-prices arbitrage: 10 legs cost 0.9801 incl. 0.0061 fees, pay at least 1 at resolution (+2.03%, 44.2 days).",
-   "mark": 0.9805
+   "mark": 0.952
   },
   {
    "kind": "arb",
@@ -563,7 +563,7 @@
    "end_date": null,
    "opened_at": "2026-12-03T18:40:10+00:00",
    "reasoning": "Sum-of-prices arbitrage: 7 legs cost 0.9589 incl. 0.0079 fees, pay at least 1 at resolution (+4.29%, 73.4 days).",
-   "mark": 0.9455
+   "mark": 0.9485
   },
   {
    "kind": "arb",
@@ -619,7 +619,7 @@
    "end_date": null,
    "opened_at": "2026-12-03T23:35:22+00:00",
    "reasoning": "Sum-of-prices arbitrage: 7 legs cost 0.9780 incl. 0.0060 fees, pay at least 1 at resolution (+2.25%, 28.2 days).",
-   "mark": 0.8715
+   "mark": 0.8665
   }
  ],
  "closed": [
@@ -661,12 +661,6 @@
  ],
  "analyses": [],
  "log": [
-  "2026-11-28T04:00:13+00:00  arbitrage: 754 multi-outcome events + 267 ladders (5291 pairs), 2 gaps >= 0%, 0 usable",
-  "2026-11-28T04:05:10+00:00  arbitrage: 754 multi-outcome events + 267 ladders (5291 pairs), 2 gaps >= 0%, 0 usable",
-  "2026-11-28T04:10:12+00:00  arbitrage: 754 multi-outcome events + 267 ladders (5291 pairs), 2 gaps >= 0%, 0 usable",
-  "2026-11-28T04:15:14+00:00  arbitrage: 754 multi-outcome events + 267 ladders (5291 pairs), 3 gaps >= 0%, 0 usable",
-  "2026-11-28T04:20:10+00:00  arbitrage: 754 multi-outcome events + 267 ladders (5291 pairs), 2 gaps >= 0%, 0 usable",
-  "2026-11-28T04:25:13+00:00  arbitrage: 754 multi-outcome events + 267 ladders (5291 pairs), 2 gaps >= 0%, 0 usable",
   "2026-11-28T04:30:13+00:00  arbitrage: 754 multi-outcome events + 267 ladders (5291 pairs), 2 gaps >= 0%, 0 usable",
   "2026-11-28T04:35:13+00:00  arbitrage: 754 multi-outcome events + 267 ladders (5291 pairs), 4 gaps >= 0%, 0 usable",
   "2026-11-28T04:40:09+00:00  arbitrage: 754 multi-outcome events + 267 ladders (5291 pairs), 4 gaps >= 0%, 0 usable",
@@ -960,7 +954,13 @@
   "2026-12-04T00:40:03+00:00  cash $0.40 too low to think; waiting for open positions to settle",
   "2026-12-04T00:45:14+00:00  cash $0.40 too low to think; waiting for open positions to settle",
   "2026-12-04T00:50:04+00:00  cash $0.40 too low to think; waiting for open positions to settle",
-  "2026-12-04T00:55:16+00:00  cash $0.40 too low to think; waiting for open positions to settle"
+  "2026-12-04T00:55:16+00:00  cash $0.40 too low to think; waiting for open positions to settle",
+  "2026-12-04T01:00:03+00:00  cash $0.40 too low to think; waiting for open positions to settle",
+  "2026-12-04T01:05:14+00:00  cash $0.40 too low to think; waiting for open positions to settle",
+  "2026-12-04T01:10:03+00:00  cash $0.40 too low to think; waiting for open positions to settle",
+  "2026-12-04T01:15:14+00:00  cash $0.40 too low to think; waiting for open positions to settle",
+  "2026-12-04T01:20:04+00:00  cash $0.40 too low to think; waiting for open positions to settle",
+  "2026-12-04T01:25:11+00:00  cash $0.40 too low to think; waiting for open positions to settle"
  ],
  "profile": "arb",
  "equity_history": [
@@ -2599,6 +2599,30 @@
   [
    "2026-12-04T00:55:16+00:00",
    48.1636
+  ],
+  [
+   "2026-12-04T01:00:03+00:00",
+   48.1676
+  ],
+  [
+   "2026-12-04T01:05:14+00:00",
+   48.54
+  ],
+  [
+   "2026-12-04T01:10:03+00:00",
+   48.54
+  ],
+  [
+   "2026-12-04T01:15:14+00:00",
+   48.246
+  ],
+  [
+   "2026-12-04T01:20:04+00:00",
+   48.2449
+  ],
+  [
+   "2026-12-04T01:25:11+00:00",
+   48.5309
   ]
  ],
  "voided": [
