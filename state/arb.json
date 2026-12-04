@@ -4,7 +4,7 @@
  "status": "alive",
  "api_cost_total": 0.0,
  "searches_total": 0,
- "cycles": 421,
+ "cycles": 427,
  "positions": [
   {
    "kind": "arb",
@@ -70,7 +70,7 @@
    "end_date": null,
    "opened_at": "2026-11-21T16:51:53+00:00",
    "reasoning": "Sum-of-prices arbitrage: 9 legs cost 0.9701 incl. 0.0061 fees, pay at least 1 at resolution (+3.09%, 50.5 days).",
-   "mark": 0.9465
+   "mark": 0.9355
   },
   {
    "kind": "arb",
@@ -162,7 +162,7 @@
    "end_date": null,
    "opened_at": "2026-11-22T19:49:16+00:00",
    "reasoning": "Sum-of-prices arbitrage: 5 legs cost 0.9873 incl. 0.0023 fees, pay at least 1 at resolution (+1.28%, 25.2 days).",
-   "mark": 0.9895
+   "mark": 1.001
   },
   {
    "kind": "arb",
@@ -411,7 +411,7 @@
    "end_date": null,
    "opened_at": "2026-11-30T00:55:09+00:00",
    "reasoning": "Sum-of-prices arbitrage: 10 legs cost 0.9801 incl. 0.0061 fees, pay at least 1 at resolution (+2.03%, 44.2 days).",
-   "mark": 0.951
+   "mark": 0.9355
   },
   {
    "kind": "arb",
@@ -507,7 +507,7 @@
    "end_date": null,
    "opened_at": "2026-12-03T17:43:51+00:00",
    "reasoning": "Sum-of-prices arbitrage: 15 legs cost 0.9757 incl. 0.0067 fees, pay at least 1 at resolution (+2.50%, 28.5 days).",
-   "mark": 1.044
+   "mark": 1.0435
   },
   {
    "kind": "arb",
@@ -619,7 +619,7 @@
    "end_date": null,
    "opened_at": "2026-12-03T23:35:22+00:00",
    "reasoning": "Sum-of-prices arbitrage: 7 legs cost 0.9780 incl. 0.0060 fees, pay at least 1 at resolution (+2.25%, 28.2 days).",
-   "mark": 0.9075
+   "mark": 0.888
   }
  ],
  "closed": [
@@ -661,12 +661,6 @@
  ],
  "analyses": [],
  "log": [
-  "2026-11-28T05:00:10+00:00  arbitrage: 754 multi-outcome events + 267 ladders (5291 pairs), 3 gaps >= 0%, 0 usable",
-  "2026-11-28T05:05:12+00:00  arbitrage: 754 multi-outcome events + 267 ladders (5291 pairs), 4 gaps >= 0%, 0 usable",
-  "2026-11-28T05:10:12+00:00  arbitrage: 754 multi-outcome events + 267 ladders (5291 pairs), 3 gaps >= 0%, 0 usable",
-  "2026-11-28T05:15:13+00:00  arbitrage: 754 multi-outcome events + 267 ladders (5291 pairs), 3 gaps >= 0%, 0 usable",
-  "2026-11-28T05:20:09+00:00  arbitrage: 754 multi-outcome events + 267 ladders (5291 pairs), 3 gaps >= 0%, 0 usable",
-  "2026-11-28T05:25:12+00:00  arbitrage: 754 multi-outcome events + 267 ladders (5291 pairs), 3 gaps >= 0%, 0 usable",
   "2026-11-28T05:30:13+00:00  arbitrage: 754 multi-outcome events + 267 ladders (5291 pairs), 3 gaps >= 0%, 0 usable",
   "2026-11-28T05:35:14+00:00  arbitrage: 754 multi-outcome events + 267 ladders (5291 pairs), 3 gaps >= 0%, 0 usable",
   "2026-11-28T05:40:09+00:00  arbitrage: 754 multi-outcome events + 267 ladders (5291 pairs), 3 gaps >= 0%, 0 usable",
@@ -960,7 +954,13 @@
   "2026-12-04T01:40:15+00:00  cash $0.40 too low to think; waiting for open positions to settle",
   "2026-12-04T01:45:05+00:00  cash $0.40 too low to think; waiting for open positions to settle",
   "2026-12-04T01:50:13+00:00  cash $0.40 too low to think; waiting for open positions to settle",
-  "2026-12-04T01:55:15+00:00  cash $0.40 too low to think; waiting for open positions to settle"
+  "2026-12-04T01:55:15+00:00  cash $0.40 too low to think; waiting for open positions to settle",
+  "2026-12-04T02:00:05+00:00  cash $0.40 too low to think; waiting for open positions to settle",
+  "2026-12-04T02:05:14+00:00  cash $0.40 too low to think; waiting for open positions to settle",
+  "2026-12-04T02:10:17+00:00  cash $0.40 too low to think; waiting for open positions to settle",
+  "2026-12-04T02:15:03+00:00  cash $0.40 too low to think; waiting for open positions to settle",
+  "2026-12-04T02:20:13+00:00  cash $0.40 too low to think; waiting for open positions to settle",
+  "2026-12-04T02:25:15+00:00  cash $0.40 too low to think; waiting for open positions to settle"
  ],
  "profile": "arb",
  "equity_history": [
@@ -2647,6 +2647,30 @@
   [
    "2026-12-04T01:55:15+00:00",
    48.9401
+  ],
+  [
+   "2026-12-04T02:00:05+00:00",
+   48.9386
+  ],
+  [
+   "2026-12-04T02:05:14+00:00",
+   48.8487
+  ],
+  [
+   "2026-12-04T02:10:17+00:00",
+   48.798
+  ],
+  [
+   "2026-12-04T02:15:03+00:00",
+   48.798
+  ],
+  [
+   "2026-12-04T02:20:13+00:00",
+   48.7221
+  ],
+  [
+   "2026-12-04T02:25:15+00:00",
+   48.7076
   ]
  ],
  "voided": [
