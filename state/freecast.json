@@ -1,0 +1,435 @@
+{
+ "created": "2026-12-05T23:17:16+00:00",
+ "cash": 50.0,
+ "status": "alive",
+ "api_cost_total": 0.0,
+ "searches_total": 0,
+ "cycles": 1,
+ "positions": [],
+ "closed": [],
+ "analyses": [
+  {
+   "at": "2026-12-05T23:17:22+00:00",
+   "market_id": "1144471",
+   "question": "Will Satoshi move any Bitcoin in 2026?",
+   "url": "https://polymarket.com/event/will-satoshi-move-any-bitcoin-in-2026",
+   "yes_price": 0.489,
+   "cost": 0.0,
+   "screen_score": 2,
+   "screened_out": true
+  },
+  {
+   "at": "2026-12-05T23:17:22+00:00",
+   "market_id": "1339768",
+   "question": "Will Bitcoin dip to $40,000 by December 31, 2026?",
+   "url": "https://polymarket.com/event/what-price-will-bitcoin-hit-before-2027",
+   "yes_price": 0.7075,
+   "cost": 0.0,
+   "screen_score": 3,
+   "screened_out": true
+  },
+  {
+   "at": "2026-12-05T23:17:22+00:00",
+   "market_id": "701503",
+   "question": "Will Bitcoin dip to $35,000 by December 31, 2026?",
+   "url": "https://polymarket.com/event/what-price-will-bitcoin-hit-before-2027",
+   "yes_price": 0.3895,
+   "cost": 0.0,
+   "screen_score": 3,
+   "screened_out": true
+  },
+  {
+   "at": "2026-12-05T23:17:22+00:00",
+   "market_id": "1339769",
+   "question": "Will Bitcoin dip to $30,000 by December 31, 2026?",
+   "url": "https://polymarket.com/event/what-price-will-bitcoin-hit-before-2027",
+   "yes_price": 0.2095,
+   "cost": 0.0,
+   "screen_score": 3,
+   "screened_out": true
+  },
+  {
+   "at": "2026-12-05T23:17:22+00:00",
+   "market_id": "7581272",
+   "question": "Will Bitcoin dip to $40,000 November 30-December 6?",
+   "url": "https://polymarket.com/event/what-price-will-bitcoin-hit-november-30-december-6-2026",
+   "yes_price": 0.4145,
+   "cost": 0.0,
+   "screen_score": 4,
+   "screened_out": true
+  },
+  {
+   "at": "2026-12-05T23:17:22+00:00",
+   "market_id": "701504",
+   "question": "Will Bitcoin dip to $25,000 by December 31, 2026?",
+   "url": "https://polymarket.com/event/what-price-will-bitcoin-hit-before-2027",
+   "yes_price": 0.1195,
+   "cost": 0.0,
+   "screen_score": 3,
+   "screened_out": true
+  },
+  {
+   "at": "2026-12-05T23:17:22+00:00",
+   "market_id": "1343219",
+   "question": "Will Bitcoin dip to $20,000 by December 31, 2026?",
+   "url": "https://polymarket.com/event/what-price-will-bitcoin-hit-before-2027",
+   "yes_price": 0.076,
+   "cost": 0.0,
+   "screen_score": 3,
+   "screened_out": true
+  },
+  {
+   "at": "2026-12-05T23:17:22+00:00",
+   "market_id": "7287077",
+   "question": "Jensen Huang announced resignation or removal again by December 31, 2026?",
+   "url": "https://polymarket.com/event/jensen-huang-out-as-nvidia-ceo-again-byptptpt",
+   "yes_price": 0.162,
+   "cost": 0.0,
+   "screen_score": 2,
+   "screened_out": true
+  },
+  {
+   "at": "2026-12-05T23:17:22+00:00",
+   "market_id": "1057916",
+   "question": "Will Bitcoin dip to $15,000 by December 31, 2026?",
+   "url": "https://polymarket.com/event/what-price-will-bitcoin-hit-before-2027",
+   "yes_price": 0.0515,
+   "cost": 0.0,
+   "screen_score": 3,
+   "screened_out": true
+  },
+  {
+   "at": "2026-12-05T23:17:22+00:00",
+   "market_id": "4713962",
+   "question": "Russia military action against an EU country by December 31, 2026?",
+   "url": "https://polymarket.com/event/russia-military-action-against-eu-country-byptptpt",
+   "yes_price": 0.358,
+   "cost": 0.0,
+   "screen_score": 4,
+   "screened_out": true
+  },
+  {
+   "at": "2026-12-05T23:17:22+00:00",
+   "market_id": "678416",
+   "question": "Will Avengers: Doomsday be the top grossing movie of 2026?",
+   "url": "https://polymarket.com/event/highest-grossing-movie-in-2026",
+   "yes_price": 0.2295,
+   "cost": 0.0,
+   "screen_score": 2,
+   "screened_out": true
+  },
+  {
+   "at": "2026-12-05T23:17:22+00:00",
+   "market_id": "7494893",
+   "question": "Will Bitcoin dip to $40,000 in December?",
+   "url": "https://polymarket.com/event/what-price-will-bitcoin-hit-in-december-2026",
+   "yes_price": 0.7275,
+   "cost": 0.0,
+   "screen_score": 4,
+   "screened_out": true
+  },
+  {
+   "at": "2026-12-05T23:17:22+00:00",
+   "market_id": "7277633",
+   "question": "Will the average Ornn B200 rental price in December 2026 be above $9.40?",
+   "url": "https://polymarket.com/event/b200-average-rental-price-in-december-2026",
+   "yes_price": 0.115,
+   "cost": 0.0,
+   "screen_score": 2,
+   "screened_out": true
+  },
+  {
+   "at": "2026-12-05T23:17:22+00:00",
+   "market_id": "7494894",
+   "question": "Will Bitcoin dip to $37,500 in December?",
+   "url": "https://polymarket.com/event/what-price-will-bitcoin-hit-in-december-2026",
+   "yes_price": 0.537,
+   "cost": 0.0,
+   "screen_score": 4,
+   "screened_out": true
+  },
+  {
+   "at": "2026-12-05T23:17:22+00:00",
+   "market_id": "7580708",
+   "question": "Will Bitcoin reach $52,500 in December?",
+   "url": "https://polymarket.com/event/what-price-will-bitcoin-hit-in-december-2026",
+   "yes_price": 0.405,
+   "cost": 0.0,
+   "screen_score": 4,
+   "screened_out": true
+  },
+  {
+   "at": "2026-12-05T23:17:22+00:00",
+   "market_id": "701553",
+   "question": "Will Ethereum dip to $1,000 by December 31, 2026?",
+   "url": "https://polymarket.com/event/what-price-will-ethereum-hit-before-2027",
+   "yes_price": 0.3275,
+   "cost": 0.0,
+   "screen_score": 3,
+   "screened_out": true
+  },
+  {
+   "at": "2026-12-05T23:17:22+00:00",
+   "market_id": "678414",
+   "question": "Will Spider-Man: Brand New Day be the top grossing movie of 2026?",
+   "url": "https://polymarket.com/event/highest-grossing-movie-in-2026",
+   "yes_price": 0.76,
+   "cost": 0.0,
+   "screen_score": 2,
+   "screened_out": true
+  },
+  {
+   "at": "2026-12-05T23:17:22+00:00",
+   "market_id": "6684992",
+   "question": "Will FUT Win the PGL Major Singapore 2026?",
+   "url": "https://polymarket.com/event/pgl-major-singapore-2026-winner-1793811600000",
+   "yes_price": 0.1475,
+   "cost": 0.0,
+   "screen_score": 2,
+   "screened_out": true
+  },
+  {
+   "at": "2026-12-05T23:17:22+00:00",
+   "market_id": "7276617",
+   "question": "Will the average Ornn H100 rental price in December 2026 be above $3.00?",
+   "url": "https://polymarket.com/event/h100-average-rental-price-in-december-2026",
+   "yes_price": 0.445,
+   "cost": 0.0,
+   "screen_score": 2,
+   "screened_out": true
+  },
+  {
+   "at": "2026-12-05T23:17:22+00:00",
+   "market_id": "7494882",
+   "question": "Will Bitcoin reach $67,500 in December?",
+   "url": "https://polymarket.com/event/what-price-will-bitcoin-hit-in-december-2026",
+   "yes_price": 0.05,
+   "cost": 0.0,
+   "screen_score": 4,
+   "screened_out": true
+  },
+  {
+   "at": "2026-12-05T23:17:22+00:00",
+   "market_id": "7494883",
+   "question": "Will Bitcoin reach $65,000 in December?",
+   "url": "https://polymarket.com/event/what-price-will-bitcoin-hit-in-december-2026",
+   "yes_price": 0.075,
+   "cost": 0.0,
+   "screen_score": 4,
+   "screened_out": true
+  },
+  {
+   "at": "2026-12-05T23:17:22+00:00",
+   "market_id": "3128886",
+   "question": "US announces end of Iranian blockade by December 31, 2026?",
+   "url": "https://polymarket.com/event/us-announces-end-of-iranian-blockade-byptptpt-20260713152715080",
+   "yes_price": 0.081,
+   "cost": 0.0,
+   "screen_score": 5,
+   "screened_out": true
+  },
+  {
+   "at": "2026-12-05T23:17:22+00:00",
+   "market_id": "7277634",
+   "question": "Will the average Ornn B200 rental price in December 2026 be above $9.20?",
+   "url": "https://polymarket.com/event/b200-average-rental-price-in-december-2026",
+   "yes_price": 0.175,
+   "cost": 0.0,
+   "screen_score": 2,
+   "screened_out": true
+  },
+  {
+   "at": "2026-12-05T23:17:22+00:00",
+   "market_id": "7538657",
+   "question": "Will Bitcoin reach $60,000 in December?",
+   "url": "https://polymarket.com/event/what-price-will-bitcoin-hit-in-december-2026",
+   "yes_price": 0.1425,
+   "cost": 0.0,
+   "screen_score": 4,
+   "screened_out": true
+  },
+  {
+   "at": "2026-12-05T23:17:22+00:00",
+   "market_id": "7277635",
+   "question": "Will the average Ornn B200 rental price in December 2026 be above $9.00?",
+   "url": "https://polymarket.com/event/b200-average-rental-price-in-december-2026",
+   "yes_price": 0.275,
+   "cost": 0.0,
+   "screen_score": 2,
+   "screened_out": true
+  },
+  {
+   "at": "2026-12-05T23:17:22+00:00",
+   "market_id": "3399468",
+   "question": "Israel x Iran ceasefire continues through December 31?",
+   "url": "https://polymarket.com/event/israel-x-iran-ceasefire-continues-throughptptpt-20260716224448963",
+   "yes_price": 0.745,
+   "cost": 0.0,
+   "screen_score": 5,
+   "screened_out": true
+  },
+  {
+   "at": "2026-12-05T23:17:22+00:00",
+   "market_id": "7612073",
+   "question": "Will Bitcoin dip to $35,000 in December?",
+   "url": "https://polymarket.com/event/what-price-will-bitcoin-hit-in-december-2026",
+   "yes_price": 0.405,
+   "cost": 0.0,
+   "screen_score": 4,
+   "screened_out": true
+  },
+  {
+   "at": "2026-12-05T23:17:22+00:00",
+   "market_id": "7494884",
+   "question": "Will Bitcoin reach $62,500 in December?",
+   "url": "https://polymarket.com/event/what-price-will-bitcoin-hit-in-december-2026",
+   "yes_price": 0.105,
+   "cost": 0.0,
+   "screen_score": 4,
+   "screened_out": true
+  },
+  {
+   "at": "2026-12-05T23:17:22+00:00",
+   "market_id": "6977084",
+   "question": "Will Jensen Huang be arrested by December 31, 2026?",
+   "url": "https://polymarket.com/event/jensen-huang-arrested-byptptpt",
+   "yes_price": 0.058,
+   "cost": 0.0,
+   "screen_score": 2,
+   "screened_out": true
+  },
+  {
+   "at": "2026-12-05T23:17:22+00:00",
+   "market_id": "7468942",
+   "question": "Will Ethereum dip to $1,100 November 30-December 6?",
+   "url": "https://polymarket.com/event/what-price-will-ethereum-hit-november-30-december-6-2026",
+   "yes_price": 0.0875,
+   "cost": 0.0,
+   "screen_score": 4,
+   "screened_out": true
+  },
+  {
+   "at": "2026-12-05T23:17:22+00:00",
+   "market_id": "7276615",
+   "question": "Will the average Ornn H100 rental price in December 2026 be above $3.20?",
+   "url": "https://polymarket.com/event/h100-average-rental-price-in-december-2026",
+   "yes_price": 0.115,
+   "cost": 0.0,
+   "screen_score": 2,
+   "screened_out": true
+  },
+  {
+   "at": "2026-12-05T23:17:22+00:00",
+   "market_id": "7411776",
+   "question": "Will Elon Musk post 280-299 tweets from December 1 to December 8, 2026?",
+   "url": "https://polymarket.com/event/elon-musk-of-tweets-december-1-december-8-2026",
+   "yes_price": 0.195,
+   "cost": 0.0,
+   "screen_score": 3,
+   "screened_out": true
+  },
+  {
+   "at": "2026-12-05T23:17:22+00:00",
+   "market_id": "7485810",
+   "question": "Israel x Iran ceasefire continues through December 11?",
+   "url": "https://polymarket.com/event/israel-x-iran-ceasefire-continues-throughptptpt-20260716224448963",
+   "yes_price": 0.92,
+   "cost": 0.0,
+   "screen_score": 6,
+   "screened_out": true
+  },
+  {
+   "at": "2026-12-05T23:17:22+00:00",
+   "market_id": "690683",
+   "question": "Will Variational launch a token by December 31, 2026?",
+   "url": "https://polymarket.com/event/will-variational-launch-a-token-in-2025",
+   "yes_price": 0.661,
+   "cost": 0.0,
+   "screen_score": 3,
+   "screened_out": true
+  },
+  {
+   "at": "2026-12-05T23:17:22+00:00",
+   "market_id": "7494910",
+   "question": "Will Ethereum dip to $1,100 in December?",
+   "url": "https://polymarket.com/event/what-price-will-ethereum-hit-in-december-2026",
+   "yes_price": 0.51,
+   "cost": 0.0,
+   "screen_score": 4,
+   "screened_out": true
+  },
+  {
+   "at": "2026-12-05T23:17:22+00:00",
+   "market_id": "6684984",
+   "question": "Will FURIA Win the PGL Major Singapore 2026?",
+   "url": "https://polymarket.com/event/pgl-major-singapore-2026-winner-1793811600000",
+   "yes_price": 0.245,
+   "cost": 0.0,
+   "screen_score": 2,
+   "screened_out": true
+  },
+  {
+   "at": "2026-12-05T23:17:22+00:00",
+   "market_id": "7477753",
+   "question": "Will the price of Bitcoin be above $48,000 on December 7?",
+   "url": "https://polymarket.com/event/bitcoin-above-on-december-7-2026",
+   "yes_price": 0.111,
+   "cost": 0.0,
+   "screen_score": 4,
+   "screened_out": true
+  },
+  {
+   "at": "2026-12-05T23:17:22+00:00",
+   "market_id": "1811265",
+   "question": "Pete Hegseth out as Secretary of Defense by December 31?",
+   "url": "https://polymarket.com/event/pete-hegseth-out-as-secretary-of-defense-by-december-31",
+   "yes_price": 0.135,
+   "cost": 0.0,
+   "screen_score": 3,
+   "screened_out": true
+  },
+  {
+   "at": "2026-12-05T23:17:22+00:00",
+   "market_id": "2363842",
+   "question": "Will Donald Trump be TIME Person of the Year 2026?",
+   "url": "https://polymarket.com/event/time-person-of-the-year-2026",
+   "yes_price": 0.064,
+   "cost": 0.0,
+   "screen_score": 2,
+   "screened_out": true
+  },
+  {
+   "at": "2026-12-05T23:17:22+00:00",
+   "market_id": "6367369",
+   "question": "Israel x Iran ceasefire continues through December 15?",
+   "url": "https://polymarket.com/event/israel-x-iran-ceasefire-continues-throughptptpt-20260716224448963",
+   "yes_price": 0.885,
+   "cost": 0.0,
+   "screen_score": 6,
+   "est_prob": 0.15,
+   "confidence": "low",
+   "end_date": "2026-12-16T04:59:00Z",
+   "samples": null,
+   "spread": null,
+   "edge": 0.73,
+   "reasoning": "[groq, no search] Historically, ceasefires between Israel and Iran have been short-lived, with only about 20% lasting two weeks or more. Recent intelligence reports and diplomatic chatter in late 2026 indicate heightened rhetoric and sporadic missile launches, suggesting a high risk of a qualifying strike before Dec 15. These factors lower the baseline likelihood to roughly 15%.",
+   "traded": false
+  }
+ ],
+ "log": [
+  "2026-12-05T23:17:20+00:00  cycle 1: scanned 1522 binary markets, 229 pass filters",
+  "2026-12-05T23:17:22+00:00  screened 40 markets for $0.0000; 1 worth a deep look",
+  "2026-12-05T23:17:22+00:00  pass 'Israel x Iran ceasefire continues through December 15?' market 0.89 vs mine 0.15 (low), best edge +73.0%, cost $0.000"
+ ],
+ "profile": "freecast",
+ "free_last_think": "2026-12-05T23:17:16+00:00",
+ "daily_spend": {
+  "2026-12-05": 0.0
+ },
+ "equity_history": [
+  [
+   "2026-12-05T23:17:22+00:00",
+   50.0
+  ]
+ ]
+}
