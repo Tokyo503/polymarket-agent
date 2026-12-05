@@ -70,13 +70,18 @@ jobs:
           restore-keys: universe-v4-
 
       - name: Safety tests (no trading if they fail)
-        run: python tests/test_arbitrage.py
+        run: python tests/test_arbitrage.py && python tests/test_freecast.py
 
       - name: Scan
         # No ANTHROPIC_API_KEY: the project runs free (only the arb agent is active), and without
         # the key agent.py falls back to free mode for every profile.
+        # The freecast agent thinks only when these free-tier secrets exist (Gemini key from an AI Studio
+        # project WITHOUT billing, Groq free key). Unset = it just waits; nothing paid is ever called.
         env:
           MAX_MINUTES: ${{ github.event.inputs.max_minutes || '340' }}
+          GEMINI_FREE_API_KEY: ${{ secrets.GEMINI_FREE_API_KEY }}
+          GEMINI_FREE_MODEL: ${{ vars.GEMINI_FREE_MODEL }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
         run: |
           # Long scanning only when the API positively says the repo is public. Any error or odd
           # answer means one cycle: on 2026-11-27..30 failed checks were read as 'public' and four

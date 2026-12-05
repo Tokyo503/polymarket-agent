@@ -236,6 +236,19 @@ def deep_budget(s):
     return config.ANALYZE_PER_CYCLE
 
 
+def free_gate(s, now=None):
+    """Free forecaster pacing: '' when it may think now, else why not. Pure apart from reading s."""
+    now = now or datetime.now(timezone.utc)
+    last = s.get("free_last_think")
+    if last and now - datetime.fromisoformat(last) < timedelta(minutes=config.FREE_MIN_GAP_MIN):
+        return "free forecaster: thought less than an hour ago, waiting"
+    today = now.strftime("%Y-%m-%d")
+    done = sum(1 for a in s["analyses"] if not a.get("screened_out") and a["at"][:10] == today)
+    if done >= config.FREE_MAX_ESTIMATES_PER_DAY:
+        return f"free forecaster: daily limit of {config.FREE_MAX_ESTIMATES_PER_DAY} analyses reached"
+    return ""
+
+
 def decide(s, m, est):
     """Return a trade dict or None. Buying at the ask, so the spread counts against the edge."""
     p = est["probability"]
@@ -277,6 +290,13 @@ def cycle(s, brain):
     run_arbitrage(s)
     if brain is None:  # free mode
         return
+
+    if getattr(config, "FREE_BRAIN", False):
+        wait = free_gate(s)
+        if wait:
+            print(wait)
+            return
+        s["free_last_think"] = ledger.now()
 
     budget = deep_budget(s)
     if budget == 0:
@@ -374,6 +394,11 @@ def main():
             config.DASHBOARD_FILE = config.DASHBOARD_FILE.replace(".html", ".mock.html")
         else:
             config.STATE_FILE, config.DASHBOARD_FILE = "state.mock.json", "dashboard.mock.html"
+    elif getattr(config, "FREE_BRAIN", False) and not args.free:
+        from brain_free import FreeBrain, available
+        brain = FreeBrain() if available() else None
+        if brain is None:
+            print("freecast: GEMINI_FREE_API_KEY / GROQ_API_KEY not set, so it only tracks positions")
     elif args.free or getattr(config, "FREE", False) or not os.environ.get("ANTHROPIC_API_KEY"):
         brain = None
         print("free mode: no ANTHROPIC_API_KEY (or --free), so arbitrage and position tracking only")
