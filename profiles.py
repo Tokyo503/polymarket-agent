@@ -26,6 +26,14 @@ PROFILES = {
         "ENSEMBLE_SAMPLES": 1,
         "BLIND": True,
     },
+    "freecast": {
+        "about": "متوقِّع مجاني: Gemini المجاني مع بحث Google (احتياطي Groq)، أعمى عن السعر، بلا مراجحة، حتى 20 تحليلًا يوميًا",
+        "FREE_BRAIN": True,
+        "BLIND": True,
+        "ENSEMBLE_SAMPLES": 1,
+        "ANALYZE_PER_CYCLE": 1,
+        "ARB_ENABLED": False,
+    },
     "arb": {
         "about": "مجاني بالكامل: صيد المراجحة فقط، بدون Claude",
         "FREE": True,
@@ -33,7 +41,7 @@ PROFILES = {
 }
 
 # Agents the workflow runs. The others keep their saved state as history.
-ACTIVE = ["arb"]
+ACTIVE = ["arb", "freecast"]   # freecast thinks only when its free keys are set; otherwise it just waits
 RETIRED_ON = {"ensemble": "2026-11-15", "geo": "2026-11-15", "single": "2026-11-19", "blind": "2026-11-19"}
 
 # Applies to every profile unless the profile sets its own value.

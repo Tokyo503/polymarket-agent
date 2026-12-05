@@ -63,3 +63,10 @@ ENSEMBLE_SAMPLES = 3             # deep-analysis samples per market; median is u
 
 # --- Blind forecasting: Claude does not see the market price (set per profile) ---
 BLIND = False
+
+# --- Free forecaster (profile "freecast", 2026-12-05): Gemini free key + Groq free, $0 per call ---
+FREE_BRAIN = False               # set by the profile; needs GEMINI_FREE_API_KEY and/or GROQ_API_KEY
+FREE_GEMINI_MODEL = "gemini-3.5-flash-lite"   # override with the GEMINI_FREE_MODEL environment variable
+FREE_GROQ_MODEL = "openai/gpt-oss-120b"
+FREE_MIN_GAP_MIN = 55            # think at most about once an hour (the loop cycles every 5 minutes)
+FREE_MAX_ESTIMATES_PER_DAY = 20  # stays far below the free daily caps the video fleet also uses
